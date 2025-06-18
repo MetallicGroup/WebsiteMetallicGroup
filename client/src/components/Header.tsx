@@ -74,7 +74,7 @@ const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] 
         <AnimatePresence>
           {isHovered && (
             <motion.div
-              className="absolute top-full left-0 w-56 py-3 mt-2 bg-mg-black/95 backdrop-blur-sm rounded-xl shadow-2xl border border-mg-yellow/20"
+              className="absolute top-full left-0 w-56 py-3 mt-2 bg-gray-800/90 backdrop-blur-sm rounded-xl shadow-2xl border border-mg-yellow/20"
               initial={{ opacity: 0, y: -10, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
@@ -84,7 +84,7 @@ const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] 
                 <motion.button
                   key={index}
                   onClick={item.onClick}
-                  className="block w-full text-left px-4 py-3 text-sm text-white hover:bg-mg-yellow/10 hover:text-mg-yellow transition-all duration-200 group/item"
+                  className="block w-full text-left px-4 py-3 text-sm text-white font-bold hover:bg-mg-yellow/10 hover:text-mg-yellow transition-all duration-200 group/item"
                   whileHover={{ x: 5 }}
                 >
                   <span className="transform group-hover/item:-skew-x-6 transition-transform duration-200 inline-block">
