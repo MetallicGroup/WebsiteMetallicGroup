@@ -17,10 +17,13 @@ import fresco2 from "@assets/564736354_1750245550334.webp";
 import fresco3 from "@assets/157202484_1750245550334.webp";
 import fresco4 from "@assets/413684688_1750245550334.webp";
 import fresco5 from "@assets/3984030669_1750245550335.webp";
-import lustro1 from "@assets/659611023_1750245740304.webp";
-import lustro2 from "@assets/2116807288_1750245740316.webp";
-import lustro3 from "@assets/659611023 (1)_1750245740317.webp";
-import lustro4 from "@assets/2478689536_1750245740317.webp";
+import lustro1 from "@assets/148400593_1750271889310.webp";
+import lustro2 from "@assets/184682608_1750271889310.webp";
+import lustro3 from "@assets/861716555_1750271889310.webp";
+import lustro4 from "@assets/1042448885_1750271889310.webp";
+import lustro5 from "@assets/3222019340_1750271889311.webp";
+import lustro6 from "@assets/3632249821 (1)_1750271889311.webp";
+import lustro7 from "@assets/3632249821_1750271889311.webp";
 
 // Imagini pentru carousel finisaj BRILIANT
 const briliantImages = [
@@ -45,7 +48,10 @@ const lustroImages = [
   lustro1,
   lustro2,
   lustro3,
-  lustro4
+  lustro4,
+  lustro5,
+  lustro6,
+  lustro7
 ];
 
 // Imagini pentru carousel
