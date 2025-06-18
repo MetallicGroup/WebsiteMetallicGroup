@@ -104,22 +104,20 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a 
-                href="#" 
+                href="https://www.facebook.com/MetallicGr0up/" 
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-mg-yellow rounded-full flex items-center justify-center text-mg-black hover:bg-yellow-300 transition-colors"
               >
                 <i className="fab fa-facebook-f"></i>
               </a>
               <a 
-                href="#" 
+                href="https://www.tiktok.com/@metallicgroup" 
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 bg-mg-yellow rounded-full flex items-center justify-center text-mg-black hover:bg-yellow-300 transition-colors"
               >
-                <i className="fab fa-instagram"></i>
-              </a>
-              <a 
-                href="#" 
-                className="w-10 h-10 bg-mg-yellow rounded-full flex items-center justify-center text-mg-black hover:bg-yellow-300 transition-colors"
-              >
-                <i className="fab fa-linkedin-in"></i>
+                <i className="fab fa-tiktok"></i>
               </a>
             </div>
           </motion.div>
