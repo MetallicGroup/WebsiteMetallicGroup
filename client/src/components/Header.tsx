@@ -32,15 +32,16 @@ export default function Header() {
         <nav className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <motion.div 
-            className="flex items-center space-x-2"
+            className="flex items-center"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="w-10 h-10 bg-mg-yellow rounded-lg flex items-center justify-center">
-              <i className="fas fa-industry text-mg-black text-xl"></i>
-            </div>
-            <span className="text-xl md:text-2xl font-bold text-mg-yellow">METALLIC GROUP</span>
+            <img 
+              src="/metallic-logo.png" 
+              alt="Metallic Group Logo" 
+              className="h-8 md:h-10 w-auto"
+            />
           </motion.div>
 
           {/* Desktop Navigation */}

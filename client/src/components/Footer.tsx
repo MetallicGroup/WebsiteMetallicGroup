@@ -90,11 +90,12 @@ export default function Footer() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="w-10 h-10 bg-mg-yellow rounded-lg flex items-center justify-center">
-                <i className="fas fa-industry text-mg-black text-xl"></i>
-              </div>
-              <span className="text-2xl font-bold text-mg-yellow">METALLIC GROUP</span>
+            <div className="flex items-center mb-6">
+              <img 
+                src="/metallic-logo.png" 
+                alt="Metallic Group Logo" 
+                className="h-10 w-auto"
+              />
             </div>
             <p className="text-gray-300 mb-6 max-w-md">
               Liderul pieței în soluții moderne pentru garduri metalice, țiglă metalică și tablă click. 
