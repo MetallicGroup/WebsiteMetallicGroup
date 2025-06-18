@@ -9,7 +9,6 @@ import TablaClick from "./TablaClick";
 import Statistics from "./Statistics";
 import ProfessionalServices from "./ProfessionalServices";
 import Testimonials from "./Testimonials";
-import ButtonDemo from "./ButtonDemo";
 import Footer from "./Footer";
 
 export default function Home() {
@@ -25,7 +24,6 @@ export default function Home() {
       <TablaClick />
       <Statistics />
       <ProfessionalServices />
-      <ButtonDemo />
       <Testimonials />
       <Footer />
     </div>
