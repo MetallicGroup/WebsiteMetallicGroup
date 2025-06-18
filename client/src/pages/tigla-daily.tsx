@@ -12,6 +12,15 @@ import briliant2 from "@assets/3124236375_1750245505510.webp";
 import briliant3 from "@assets/1251305845_1750245505510.webp";
 import briliant4 from "@assets/942104280_1750245505510.webp";
 import briliant5 from "@assets/3941219289_1750245505510.webp";
+import fresco1 from "@assets/322064494_1750245550320.webp";
+import fresco2 from "@assets/564736354_1750245550334.webp";
+import fresco3 from "@assets/157202484_1750245550334.webp";
+import fresco4 from "@assets/413684688_1750245550334.webp";
+import fresco5 from "@assets/3984030669_1750245550335.webp";
+import lustro1 from "@assets/659611023_1750245740304.webp";
+import lustro2 from "@assets/2116807288_1750245740316.webp";
+import lustro3 from "@assets/659611023 (1)_1750245740317.webp";
+import lustro4 from "@assets/2478689536_1750245740317.webp";
 
 // Imagini pentru carousel finisaj BRILIANT
 const briliantImages = [
@@ -20,6 +29,23 @@ const briliantImages = [
   briliant3,
   briliant4,
   briliant5
+];
+
+// Imagini pentru carousel finisaj FRESCO
+const frescoImages = [
+  fresco1,
+  fresco2,
+  fresco3,
+  fresco4,
+  fresco5
+];
+
+// Imagini pentru carousel finisaj LUSTRO
+const lustroImages = [
+  lustro1,
+  lustro2,
+  lustro3,
+  lustro4
 ];
 
 // Imagini pentru carousel
@@ -352,20 +378,7 @@ export default function TiglaDaily() {
               <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-mg-black to-transparent z-10"></div>
               <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-mg-black to-transparent z-10"></div>
               
-              {/* Container pentru carousel cu animație CSS */}
-              <style jsx>{`
-                @keyframes scroll {
-                  0% {
-                    transform: translateX(0);
-                  }
-                  100% {
-                    transform: translateX(-50%);
-                  }
-                }
-                .carousel-scroll {
-                  animation: scroll 20s linear infinite;
-                }
-              `}</style>
+
               
               <div className="flex space-x-8 carousel-scroll">
                 {/* Prima serie de imagini */}
@@ -403,6 +416,164 @@ export default function TiglaDaily() {
                       <img
                         src={image}
                         alt={`Țiglă BRILIANT ${index + 1}`}
+                        className="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-black/30 via-transparent to-mg-black/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Secțiunea Finisaj FRESCO */}
+      <section className="py-20 bg-gray-900">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            {/* Text Content */}
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-8">
+                FINISAJ FRESCO
+              </h2>
+              <div className="max-w-4xl mx-auto">
+                <p className="text-xl text-gray-300 leading-relaxed">
+                  Țigla metalică Daily cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp. Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm. Față de alte finisaje, acesta are o rezistență îmbunătățită la coroziune și decolorare.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Carousel Continuu FRESCO */}
+            <div className="relative overflow-hidden">
+              {/* Efect de fade la marginile carouselului */}
+              <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-gray-900 to-transparent z-10"></div>
+              <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-gray-900 to-transparent z-10"></div>
+              
+              <div className="flex space-x-8 carousel-scroll">
+                {/* Prima serie de imagini */}
+                {frescoImages.map((image, index) => (
+                  <motion.div
+                    key={`first-${index}`}
+                    className="flex-shrink-0 w-80"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <div className="relative group">
+                      <img
+                        src={image}
+                        alt={`Țiglă FRESCO ${index + 1}`}
+                        className="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 via-transparent to-gray-900/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </motion.div>
+                ))}
+                
+                {/* A doua serie de imagini pentru loop continuu */}
+                {frescoImages.map((image, index) => (
+                  <motion.div
+                    key={`second-${index}`}
+                    className="flex-shrink-0 w-80"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <div className="relative group">
+                      <img
+                        src={image}
+                        alt={`Țiglă FRESCO ${index + 1}`}
+                        className="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 via-transparent to-gray-900/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Secțiunea Finisaj LUSTRO */}
+      <section className="py-20 bg-mg-black">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            {/* Text Content */}
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-8">
+                FINISAJ LUSTRO
+              </h2>
+              <div className="max-w-4xl mx-auto">
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">
+                  Țigla metalică Daily cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
+                </p>
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">
+                  Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm.
+                </p>
+                <p className="text-xl text-gray-300 leading-relaxed">
+                  Când spunem LUSTRO, definim calitate. Acesta utilizează oțel DX51D protejat cu zinc 225-275 g/mp, asigurând durabilitatea și rezistența acoperișului.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Carousel Continuu LUSTRO */}
+            <div className="relative overflow-hidden">
+              {/* Efect de fade la marginile carouselului */}
+              <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-mg-black to-transparent z-10"></div>
+              <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-mg-black to-transparent z-10"></div>
+              
+              <div className="flex space-x-8 carousel-scroll">
+                {/* Prima serie de imagini */}
+                {lustroImages.map((image, index) => (
+                  <motion.div
+                    key={`first-${index}`}
+                    className="flex-shrink-0 w-80"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <div className="relative group">
+                      <img
+                        src={image}
+                        alt={`Țiglă LUSTRO ${index + 1}`}
+                        className="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-black/30 via-transparent to-mg-black/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </motion.div>
+                ))}
+                
+                {/* A doua serie de imagini pentru loop continuu */}
+                {lustroImages.map((image, index) => (
+                  <motion.div
+                    key={`second-${index}`}
+                    className="flex-shrink-0 w-80"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <div className="relative group">
+                      <img
+                        src={image}
+                        alt={`Țiglă LUSTRO ${index + 1}`}
                         className="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-mg-black/30 via-transparent to-mg-black/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

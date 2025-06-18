@@ -31,6 +31,20 @@
   --mg-light-gray: hsl(210, 17%, 98%);
 }
 
+/* Carousel animations */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.carousel-scroll {
+  animation: scroll 20s linear infinite;
+}
+
 .dark {
   --background: hsl(0, 0%, 0%);
   --foreground: hsl(0, 0%, 98%);
