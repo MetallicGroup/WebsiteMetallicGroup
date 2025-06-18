@@ -14,11 +14,11 @@ import briliant4 from "@assets/2796117970_1750248544174.webp";
 import briliant5 from "@assets/3839362362_1750248544174.webp";
 import briliant6 from "@assets/3987436293_1750248544174.webp";
 import briliant7 from "@assets/4115617574_1750248544174.webp";
-import fresco1 from "@assets/322064494_1750245550320.webp";
-import fresco2 from "@assets/564736354_1750245550334.webp";
-import fresco3 from "@assets/157202484_1750245550334.webp";
-import fresco4 from "@assets/413684688_1750245550334.webp";
-import fresco5 from "@assets/3984030669_1750245550335.webp";
+import fresco1 from "@assets/305938575_1750248594559.webp";
+import fresco2 from "@assets/442676079_1750248594570.webp";
+import fresco3 from "@assets/3159665056_1750248594570.webp";
+import fresco4 from "@assets/3961088535_1750248594571.webp";
+import fresco5 from "@assets/4269200975_1750248594571.webp";
 import lustro1 from "@assets/659611023_1750245740304.webp";
 import lustro2 from "@assets/2116807288_1750245740316.webp";
 import lustro3 from "@assets/659611023 (1)_1750245740317.webp";
@@ -515,9 +515,8 @@ export default function TiglaNobel() {
                 FINISAJ LUSTRO
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed mb-6">
-                  Țigla metalică Nobel cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
-                </p>
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">Pentru cei care caută un acoperiș care să radieze eleganță și rafinament, țigla metalică NOBEL cu finisaj LUSTRO este soluția ideală. Acest finisaj, cu o grosime de 0,50 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect lucios și luxos.
+                Țigla metalică NOBEL cu finisaj LUSTRO aduce un plus de sofisticare acoperișului dumneavoastră. Cu un aspect lucios și neted, acest finisaj conferă acoperișului un aspect estetic deosebit și o rezistență sporită la intemperii.</p>
                 <p className="text-xl text-gray-300 leading-relaxed mb-6">
                   Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm.
                 </p>
