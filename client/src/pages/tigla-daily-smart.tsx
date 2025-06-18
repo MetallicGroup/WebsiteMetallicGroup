@@ -7,11 +7,14 @@ import dailyImage from "@assets/daily smart_1750235384722.webp";
 import tiglaImage from "@assets/Daily-SMART-Finisaj-Brilian_24984937-1 (1)_1750247348992.webp";
 import gardImage from "@assets/Daily-SMART-Finisaj-Fresco_24984991_1750247395655.webp";
 import fereastraImage from "@assets/Daily-SMART-Finisaj-Brilian_24984937-1_1750247411058.webp";
-import briliant1 from "@assets/2018910840_1750245505500.webp";
-import briliant2 from "@assets/3124236375_1750245505510.webp";
-import briliant3 from "@assets/1251305845_1750245505510.webp";
-import briliant4 from "@assets/942104280_1750245505510.webp";
-import briliant5 from "@assets/3941219289_1750245505510.webp";
+import briliant1 from "@assets/prima poza_1750247473421.webp";
+import briliant2 from "@assets/4044516720_1750247473402.webp";
+import briliant3 from "@assets/3145204277_1750247473419.webp";
+import briliant4 from "@assets/3110274176_1750247473419.webp";
+import briliant5 from "@assets/1614971181_1750247473420.webp";
+import briliant6 from "@assets/1221171098_1750247473420.webp";
+import briliant7 from "@assets/652050976_1750247473420.webp";
+import briliant8 from "@assets/213862843_1750247473421.webp";
 import fresco1 from "@assets/322064494_1750245550320.webp";
 import fresco2 from "@assets/564736354_1750245550334.webp";
 import fresco3 from "@assets/157202484_1750245550334.webp";
@@ -28,7 +31,10 @@ const briliantImages = [
   briliant2,
   briliant3,
   briliant4,
-  briliant5
+  briliant5,
+  briliant6,
+  briliant7,
+  briliant8
 ];
 
 // Imagini pentru carousel finisaj FRESCO
