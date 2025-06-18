@@ -26,14 +26,6 @@ export default function Hero() {
 
       <div className="container mx-auto px-4 text-center relative z-20">
         <div className="max-w-5xl mx-auto space-y-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <p className="text-mg-yellow text-lg md:text-xl font-semibold mb-4">BUN VENIT ÎN PREZENT!</p>
-          </motion.div>
-          
           <motion.h1 
             className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight"
             initial={{ opacity: 0, y: 50 }}
