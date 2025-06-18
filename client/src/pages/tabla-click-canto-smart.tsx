@@ -109,7 +109,7 @@ function TablaClickCantoSmart() {
         {/* Content */}
         <div className="relative z-20 container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
               {/* Text Content - Left */}
               <motion.div
                 className="space-y-8"
@@ -386,7 +386,7 @@ function TablaClickCantoSmart() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-8">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-mg-yellow mb-6 sm:mb-8">
                 FINISAJ BRILIANT
               </h2>
               <div className="max-w-4xl mx-auto">
