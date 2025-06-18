@@ -15,15 +15,21 @@ import briliant5 from "@assets/1614971181_1750247473420.webp";
 import briliant6 from "@assets/1221171098_1750247473420.webp";
 import briliant7 from "@assets/652050976_1750247473420.webp";
 import briliant8 from "@assets/213862843_1750247473421.webp";
-import fresco1 from "@assets/322064494_1750245550320.webp";
-import fresco2 from "@assets/564736354_1750245550334.webp";
-import fresco3 from "@assets/157202484_1750245550334.webp";
-import fresco4 from "@assets/413684688_1750245550334.webp";
-import fresco5 from "@assets/3984030669_1750245550335.webp";
-import lustro1 from "@assets/659611023_1750245740304.webp";
-import lustro2 from "@assets/2116807288_1750245740316.webp";
-import lustro3 from "@assets/659611023 (1)_1750245740317.webp";
-import lustro4 from "@assets/2478689536_1750245740317.webp";
+import fresco1 from "@assets/736076163_1750247603600.webp";
+import fresco2 from "@assets/971088168_1750247603604.webp";
+import fresco3 from "@assets/1767856124_1750247603605.webp";
+import fresco4 from "@assets/1796616646_1750247603605.webp";
+import fresco5 from "@assets/1973787443_1750247603606.webp";
+import fresco6 from "@assets/3564741957_1750247603606.webp";
+import fresco7 from "@assets/3602316181_1750247603607.webp";
+import fresco8 from "@assets/3680437880_1750247603607.webp";
+import fresco9 from "@assets/3720364970_1750247603607.webp";
+import fresco10 from "@assets/3733340917_1750247603607.webp";
+import lustro1 from "@assets/1150251159_1750247619817.webp";
+import lustro2 from "@assets/1570249442_1750247619832.webp";
+import lustro3 from "@assets/1589202713_1750247619832.webp";
+import lustro4 from "@assets/3142759029_1750247619832.webp";
+import lustro5 from "@assets/3671278512_1750247619833.webp";
 
 // Imagini pentru carousel finisaj BRILIANT
 const briliantImages = [
@@ -43,7 +49,12 @@ const frescoImages = [
   fresco2,
   fresco3,
   fresco4,
-  fresco5
+  fresco5,
+  fresco6,
+  fresco7,
+  fresco8,
+  fresco9,
+  fresco10
 ];
 
 // Imagini pentru carousel finisaj LUSTRO
@@ -51,7 +62,8 @@ const lustroImages = [
   lustro1,
   lustro2,
   lustro3,
-  lustro4
+  lustro4,
+  lustro5
 ];
 
 // Imagini pentru carousel
