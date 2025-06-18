@@ -3,10 +3,10 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useCounter } from "../hooks/useCounter";
 
 const stats = [
-  { value: 14, label: "Ani de Experiență", suffix: "+" },
-  { value: 20000, label: "Proiecte Finalizate", suffix: "+" },
-  { value: 500, label: "Clienți Mulțumiți", suffix: "+" },
-  { value: 99, label: "% Satisfacție", suffix: "" }
+  { value: 14, label: "ani experiență", suffix: "+" },
+  { value: 20000, label: "proiecte realizate", suffix: "+" },
+  { value: 300000, label: "mp țiglă montată", suffix: "+" },
+  { value: 50, label: "profesioniști în echipă", suffix: "+" }
 ];
 
 export default function Statistics() {

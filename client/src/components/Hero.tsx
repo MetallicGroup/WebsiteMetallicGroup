@@ -21,26 +21,36 @@ export default function Hero() {
       </div>
 
       <div className="container mx-auto px-4 text-center relative z-10">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <motion.h1 
-            className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <span className="text-white">SOLUȚII MODERNE</span><br />
-            <span className="text-mg-yellow">GARDURI METALICE</span><br />
-            <span className="text-white">ȘI</span> <span className="text-mg-yellow">ȚIGLĂ METALICĂ</span>
-          </motion.h1>
-          
-          <motion.p 
-            className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
+        <div className="max-w-5xl mx-auto space-y-8">
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <p className="text-mg-yellow text-lg md:text-xl font-semibold mb-4">BUN VENIT ÎN PREZENT!</p>
+          </motion.div>
+          
+          <motion.h1 
+            className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight"
+            initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Producător de garduri metalice și țiglă metalică. Calitate superioară și servicii complete 
-            pentru proiectul dumneavoastră de construcție.
+            <span className="text-white">SOLUȚIILE MODERNE DE LA</span><br />
+            <span className="text-mg-yellow">METALLIC GROUP</span><br />
+            <span className="text-white">PENTRU UN CĂMIN CONFORTABIL ȘI PROTEJAT</span>
+          </motion.h1>
+          
+          <motion.p 
+            className="text-lg md:text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
+            Cu o gamă diversificată de produse de înaltă calitate, inclusiv garduri metalice, țiglă metalică și 
+            tablă click, suntem partenerul de încredere pentru toate nevoile dumneavoastră de construcție și amenajare. 
+            Echipa noastră de specialiști vă oferă soluții personalizate și servicii complete, de la consultanță și 
+            design până la transport și montaj profesional.
           </motion.p>
 
           <motion.div 

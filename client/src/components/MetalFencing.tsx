@@ -3,39 +3,39 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const fencingModels = [
   {
-    id: "casetate",
-    name: "CASETATE",
-    description: "Garduri metalice cu profil casetat, oferind o soluție robustă și estetică pentru orice tip de proprietate.",
+    id: "mx15-duo",
+    name: "MX 15 DUO",
+    description: "Gard metalic tip jaluzea cu sistem DUO pentru ventilație optimă și aspect modern.",
     image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
     features: [
-      "Profil casetat rezistent",
-      "Design modern și elegant",
-      "Montaj rapid și eficient",
-      "Rezistență superioară la intemperii"
+      "Sistem jaluzea DUO",
+      "Ventilație naturală",
+      "Design modern",
+      "Montaj profesional"
     ]
   },
   {
-    id: "duo",
-    name: "DUO",
-    description: "Garduri metalice tip jaluzea din gama DUO, combinând funcționalitatea cu aspectul estetic contemporan.",
+    id: "mx25-duo",
+    name: "MX 25 DUO",
+    description: "Gard metalic premium cu profil înalt și sistem de ventilație DUO pentru protecție completă.",
     image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
     features: [
-      "Sistem tip jaluzea",
-      "Ventilație optimă",
-      "Aspect modern și discret",
-      "Durabilitate excepțională"
+      "Profil înalt 25mm",
+      "Protecție maximă",
+      "Sistem DUO avançat",
+      "Durabilitate superioară"
     ]
   },
   {
-    id: "mx",
-    name: "MX",
-    description: "Garduri metalice tip jaluzea din gama MX, soluția perfectă pentru intimitate și protecție completă.",
+    id: "mc105-casetat",
+    name: "MC 105 Casetat",
+    description: "Gard metalic cu profil casetat pentru aspect elegant și rezistență excepțională.",
     image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
     features: [
-      "Intimitate completă",
-      "Protecție maximă",
-      "Design premium",
-      "Calitate superioară"
+      "Profil casetat MC 105",
+      "Aspect premium",
+      "Rezistență ridicată",
+      "Design elegant"
     ]
   }
 ];

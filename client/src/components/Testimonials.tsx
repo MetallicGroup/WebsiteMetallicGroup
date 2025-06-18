@@ -3,21 +3,21 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const testimonials = [
   {
-    name: "Alexandru Popescu",
-    location: "Cluj-Napoca",
-    text: "Super serioși și profesioniști! Am fost foarte mulțumit de calitatea gardului montat. Recomand cu încredere!",
+    name: "Mrr Bebe",
+    location: "",
+    text: "Super serioși, calitate super bună!",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100"
   },
   {
-    name: "Maria Ionescu",
-    location: "București",
-    text: "Calitate excelentă și montaj impecabil. Țigla metalică arată fantastic și sunt foarte mulțumită de rezultat.",
+    name: "Ciprian Iacoban",
+    location: "",
+    text: "Mulțumesc pentru colaborare!",
     image: "https://images.unsplash.com/photo-1494790108755-2616b60bf88b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100"
   },
   {
-    name: "Mihai Andreescu",
-    location: "Timișoara",
-    text: "Recomand cu încredere! Echipa foarte profesionistă, lucrare executată la timp și cu atenție la detalii.",
+    name: "Alexandra M.",
+    location: "",
+    text: "Profesionalism și calitate excepțională. Recomand cu încredere!",
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100"
   }
 ];

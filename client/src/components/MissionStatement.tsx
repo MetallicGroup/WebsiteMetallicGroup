@@ -4,23 +4,23 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 const benefits = [
   {
     icon: "fas fa-shield-alt",
-    title: "Rezistent la Intemperii",
-    description: "Materiale de cea mai înaltă calitate, testate pentru condiții meteorologice extreme."
+    title: "Rezistent la intemperii",
+    description: "Materiale de cea mai înaltă calitate care rezistă la toate condițiile meteorologice."
+  },
+  {
+    icon: "fas fa-cogs",
+    title: "Soluție modernă personalizabilă",
+    description: "Produse adaptate nevoilor specifice ale fiecărui client și proiect."
+  },
+  {
+    icon: "fas fa-credit-card",
+    title: "Sistem de plată în rate",
+    description: "Opțiuni flexibile de plată pentru a face produsele accesibile tuturor."
   },
   {
     icon: "fas fa-tools",
-    title: "Soluții Personalizabile",
-    description: "Adaptăm fiecare proiect la nevoile și preferințele specifice ale clientului."
-  },
-  {
-    icon: "fas fa-award",
-    title: "Calitate Premium",
-    description: "Certificări internaționale și standarde europene pentru toate produsele noastre."
-  },
-  {
-    icon: "fas fa-handshake",
-    title: "Servicii Complete",
-    description: "De la consultanță și proiectare până la transport și montaj profesional."
+    title: "Montare rapidă și ușoară",
+    description: "Echipă specializată pentru montaj profesional și eficient."
   }
 ];
 
@@ -37,11 +37,9 @@ export default function MissionStatement() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">De Ce Să Alegi Metallic Group?</h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Suntem specialiști în furnizarea celor mai moderne soluții pentru garduri și acoperișuri metalice, 
-            cu peste 14 ani de experiență în domeniu.
-          </p>
+          <blockquote className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-8 italic leading-relaxed">
+            "Scopul nostru este de a aduce în întâmpinarea clienților noștri cele mai bune soluții pentru locuința lor"
+          </blockquote>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">

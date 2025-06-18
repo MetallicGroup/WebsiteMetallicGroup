@@ -9,8 +9,78 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" className="bg-mg-gray py-16">
+    <footer id="contact" className="bg-mg-black py-16">
       <div className="container mx-auto px-4">
+        {/* Contact Form Section */}
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">Gata de schimbare?</h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-12">
+            Transformați casa într-un cămin confortabil și protejat cu produsele noastre de calitate superioară. 
+            Completați formularul pentru o consultanță gratuită.
+          </p>
+          
+          <div className="max-w-2xl mx-auto bg-mg-gray p-8 rounded-xl">
+            <form className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <input 
+                  type="text" 
+                  placeholder="Nume*" 
+                  className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                  required
+                />
+                <input 
+                  type="email" 
+                  placeholder="Email*" 
+                  className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                  required
+                />
+              </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <input 
+                  type="tel" 
+                  placeholder="Telefon*" 
+                  className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                  required
+                />
+                <input 
+                  type="text" 
+                  placeholder="Județ" 
+                  className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                />
+              </div>
+              <textarea 
+                placeholder="Mesajul dumneavoastră..." 
+                rows={5}
+                className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none resize-none"
+              ></textarea>
+              <div className="flex items-start space-x-3">
+                <input 
+                  type="checkbox" 
+                  id="gdpr" 
+                  className="mt-1 w-5 h-5 text-mg-yellow border-mg-yellow/30 rounded focus:ring-mg-yellow"
+                  required
+                />
+                <label htmlFor="gdpr" className="text-sm text-gray-300">
+                  Sunt de acord cu prelucrarea datelor personale în conformitate cu Politica de Confidențialitate 
+                  și Regulamentul GDPR.
+                </label>
+              </div>
+              <button 
+                type="submit"
+                className="w-full bg-mg-yellow text-mg-black py-4 rounded-lg text-lg font-bold hover:bg-yellow-300 hover:scale-105 transition-all duration-300"
+              >
+                TRIMITE MESAJUL
+              </button>
+            </form>
+          </div>
+        </motion.div>
+
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           {/* Company Info */}
           <motion.div 

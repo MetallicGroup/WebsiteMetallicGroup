@@ -5,31 +5,31 @@ const services = [
   {
     icon: "fas fa-comments",
     title: "Consultanță",
-    description: "Specialiștii noștri vă oferă consultanță gratuită pentru a identifica cea mai bună soluție pentru proiectul dumneavoastră.",
+    description: "Oferim consultanță profesională pentru a vă ajuta să alegeți cele mai potrivite soluții pentru proiectul dumneavoastră.",
     features: [
-      "Analiză tehnică detaliată",
-      "Recomandări personalizate",
-      "Estimare costuri"
+      "Consultanță gratuită",
+      "Experți în domeniu",
+      "Soluții personalizate"
     ]
   },
   {
     icon: "fas fa-truck",
-    title: "Transport",
-    description: "Asigurăm transportul rapid și sigur al materialelor direct la locația proiectului, cu echipament specializat.",
+    title: "Transport gratuit",
+    description: "Asigurăm transportul gratuit al produselor direct la locația dumneavoastră, cu echipament specializat.",
     features: [
-      "Livrare în toată țara",
-      "Echipament specializat",
-      "Programe flexibile"
+      "Transport gratuit",
+      "Livrare rapidă",
+      "Manipulare sigură"
     ]
   },
   {
-    icon: "fas fa-hard-hat",
-    title: "Montaj",
-    description: "Echipa noastră de montatori certificați realizează instalarea profesională, respectând cele mai înalte standarde de calitate.",
+    icon: "fas fa-tools",
+    title: "Montaj profesional",
+    description: "Echipa noastră de specialiști realizează montajul profesional, garantând calitatea și durabilitatea instalației.",
     features: [
       "Montatori certificați",
-      "Echipament profesional",
-      "Garanție montaj"
+      "Garanție montaj",
+      "Echipament profesional"
     ]
   }
 ];
