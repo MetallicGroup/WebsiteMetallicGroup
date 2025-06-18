@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -15,6 +15,18 @@ const dailyImages = [
 
 export default function TiglaDaily() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const sectionRef = useRef(null);
+  
+  // Scroll animations pentru secțiunea principală
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+  
+  // Transform pentru animațiile de scroll
+  const textX = useTransform(scrollYProgress, [0.2, 0.8], [0, -50]);
+  const imageX = useTransform(scrollYProgress, [0.2, 0.8], [0, 50]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.7, 1, 1, 0.7]);
 
   // Auto-rotație carousel
   useEffect(() => {
@@ -51,7 +63,7 @@ export default function TiglaDaily() {
       </section>
 
       {/* Secțiune Principală cu Carousel și Specificații */}
-      <section className="py-20 bg-mg-black">
+      <section ref={sectionRef} className="relative py-20 bg-mg-black">
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-16 items-start">
@@ -59,6 +71,7 @@ export default function TiglaDaily() {
               {/* Text Content - Left Side */}
               <motion.div
                 className="space-y-8"
+                style={{ x: textX, opacity }}
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8 }}
@@ -199,6 +212,7 @@ export default function TiglaDaily() {
               {/* Image Carousel - Right Side */}
               <motion.div
                 className="relative w-full max-w-full"
+                style={{ x: imageX, opacity }}
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
