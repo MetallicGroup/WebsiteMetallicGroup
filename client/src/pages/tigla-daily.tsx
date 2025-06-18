@@ -196,9 +196,7 @@ export default function TiglaDaily() {
                     ? "bg-mg-yellow text-mg-black shadow-lg scale-105"
                     : "bg-mg-black/60 text-white border border-mg-yellow/30 hover:border-mg-yellow hover:bg-mg-yellow/10"
                 }`}
-              >
-                Ferestre Mansardă
-              </button>
+              >Lustro</button>
             </motion.div>
 
             {/* Chenarele de conținut */}
