@@ -12,25 +12,34 @@ export default function Hero() {
   };
 
   useEffect(() => {
-    // Try to load the video and handle fallback
     const video = videoRef.current;
     if (video) {
-      video.addEventListener('error', () => {
-        console.log('Video failed to load, using fallback background');
-        const fallback = document.getElementById('hero-fallback');
-        if (fallback) {
-          fallback.style.display = 'block';
-          video.style.display = 'none';
+      // Forțează redarea videoclipului
+      const playVideo = async () => {
+        try {
+          await video.play();
+          console.log('Video playing successfully');
+          const fallback = document.getElementById('hero-fallback');
+          if (fallback) {
+            fallback.style.display = 'none';
+          }
+        } catch (error) {
+          console.error('Video play failed:', error);
+          const fallback = document.getElementById('hero-fallback');
+          if (fallback) {
+            fallback.style.display = 'block';
+            video.style.display = 'none';
+          }
         }
-      });
+      };
+
+      video.addEventListener('loadeddata', playVideo);
+      video.addEventListener('canplay', playVideo);
       
-      video.addEventListener('loadeddata', () => {
-        console.log('Video loaded successfully');
-        const fallback = document.getElementById('hero-fallback');
-        if (fallback) {
-          fallback.style.display = 'none';
-        }
-      });
+      // Încearcă să redea videoclipul imediat
+      if (video.readyState >= 3) {
+        playVideo();
+      }
     }
   }, []);
 
@@ -40,12 +49,20 @@ export default function Hero() {
       <video 
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover z-0"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
+        autoPlay={true}
+        muted={true}
+        loop={true}
+        playsInline={true}
+        preload="auto"
+        controls={false}
         style={{ display: 'block' }}
+        onLoadedMetadata={() => {
+          const video = videoRef.current;
+          if (video) {
+            video.currentTime = 0;
+            video.play().catch(console.error);
+          }
+        }}
       >
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
