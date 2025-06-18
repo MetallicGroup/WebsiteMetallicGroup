@@ -8,6 +8,14 @@ import Home from "./components/Home";
 import GarduriDuo from "./pages/garduri-duo";
 import GarduriMX from "./pages/garduri-mx";
 import GarduriCasetat from "./pages/garduri-casetat";
+import GardMC75 from "./pages/gard-mc-75";
+import GardMC105 from "./pages/gard-mc-105";
+import GardMX15Duo from "./pages/gard-mx-15-duo";
+import GardMX25Duo from "./pages/gard-mx-25-duo";
+import GardMX60Duo from "./pages/gard-mx-60-duo";
+import GardMX15 from "./pages/gard-mx-15";
+import GardMX25 from "./pages/gard-mx-25";
+import GardMX60 from "./pages/gard-mx-60";
 import TiglaDaily from "./pages/tigla-daily";
 import TiglaDailySmart from "./pages/tigla-daily-smart";
 import TiglaNobel from "./pages/tigla-nobel";
@@ -22,6 +30,14 @@ function Router() {
       <Route path="/garduri-duo" component={GarduriDuo} />
       <Route path="/garduri-mx" component={GarduriMX} />
       <Route path="/garduri-casetat" component={GarduriCasetat} />
+      <Route path="/gard-mc-75" component={GardMC75} />
+      <Route path="/gard-mc-105" component={GardMC105} />
+      <Route path="/gard-mx-15-duo" component={GardMX15Duo} />
+      <Route path="/gard-mx-25-duo" component={GardMX25Duo} />
+      <Route path="/gard-mx-60-duo" component={GardMX60Duo} />
+      <Route path="/gard-mx-15" component={GardMX15} />
+      <Route path="/gard-mx-25" component={GardMX25} />
+      <Route path="/gard-mx-60" component={GardMX60} />
       <Route path="/tigla-daily" component={TiglaDaily} />
       <Route path="/tigla-daily-smart" component={TiglaDailySmart} />
       <Route path="/tigla-nobel" component={TiglaNobel} />

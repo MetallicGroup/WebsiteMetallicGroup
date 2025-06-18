@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import mc75Image1 from "@assets/75_1750239121544.webp";
@@ -101,14 +102,16 @@ export default function GarduriCasetat() {
               </div>
               
               <div className="pt-6">
-                <EnhancedButton
-                  variant="primary"
-                  size="lg"
-                  icon="fas fa-eye"
-                  className="px-8"
-                >
-                  VEZI MODEL
-                </EnhancedButton>
+                <Link href="/gard-mc-75">
+                  <EnhancedButton
+                    variant="primary"
+                    size="lg"
+                    icon="fas fa-eye"
+                    className="px-8"
+                  >
+                    VEZI MODEL
+                  </EnhancedButton>
+                </Link>
               </div>
             </motion.div>
             
@@ -215,14 +218,16 @@ export default function GarduriCasetat() {
               </div>
               
               <div className="pt-6">
-                <EnhancedButton
-                  variant="primary"
-                  size="lg"
-                  icon="fas fa-eye"
-                  className="px-8"
-                >
-                  VEZI MODEL
-                </EnhancedButton>
+                <Link href="/gard-mc-105">
+                  <EnhancedButton
+                    variant="primary"
+                    size="lg"
+                    icon="fas fa-eye"
+                    className="px-8"
+                  >
+                    VEZI MODEL
+                  </EnhancedButton>
+                </Link>
               </div>
             </motion.div>
           </div>
