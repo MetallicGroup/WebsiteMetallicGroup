@@ -5,11 +5,29 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "./components/Home";
+import GarduriDuo from "./pages/garduri-duo";
+import GarduriMX from "./pages/garduri-mx";
+import GarduriCasetat from "./pages/garduri-casetat";
+import TiglaDaily from "./pages/tigla-daily";
+import TiglaDailySmart from "./pages/tigla-daily-smart";
+import TiglaNobel from "./pages/tigla-nobel";
+import TiglaNobelSmart from "./pages/tigla-nobel-smart";
+import TablaCanto from "./pages/tabla-canto";
+import TablaCantoSmart from "./pages/tabla-canto-smart";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/garduri-duo" component={GarduriDuo} />
+      <Route path="/garduri-mx" component={GarduriMX} />
+      <Route path="/garduri-casetat" component={GarduriCasetat} />
+      <Route path="/tigla-daily" component={TiglaDaily} />
+      <Route path="/tigla-daily-smart" component={TiglaDailySmart} />
+      <Route path="/tigla-nobel" component={TiglaNobel} />
+      <Route path="/tigla-nobel-smart" component={TiglaNobelSmart} />
+      <Route path="/tabla-canto" component={TablaCanto} />
+      <Route path="/tabla-canto-smart" component={TablaCantoSmart} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -202,9 +202,9 @@ export default function Header() {
               onClick={() => scrollToSection("garduri")}
               hasDropdown={true}
               dropdownItems={[
-                { text: "CASETATE", onClick: () => scrollToSection("casetate") },
-                { text: "DUO", onClick: () => scrollToSection("duo") },
-                { text: "MX", onClick: () => scrollToSection("mx") }
+                { text: "CASETAT", onClick: () => window.location.href = "/garduri-casetat" },
+                { text: "DUO", onClick: () => window.location.href = "/garduri-duo" },
+                { text: "MX", onClick: () => window.location.href = "/garduri-mx" }
               ]}
             />
             
@@ -216,10 +216,10 @@ export default function Header() {
               onClick={() => scrollToSection("tigla")}
               hasDropdown={true}
               dropdownItems={[
-                { text: "DAILY", onClick: () => scrollToSection("daily") },
-                { text: "DAILY SMART", onClick: () => scrollToSection("daily-smart") },
-                { text: "NOBEL", onClick: () => scrollToSection("nobel") },
-                { text: "NOBEL SMART", onClick: () => scrollToSection("nobel-smart") }
+                { text: "DAILY", onClick: () => window.location.href = "/tigla-daily" },
+                { text: "DAILY SMART", onClick: () => window.location.href = "/tigla-daily-smart" },
+                { text: "NOBEL", onClick: () => window.location.href = "/tigla-nobel" },
+                { text: "NOBEL SMART", onClick: () => window.location.href = "/tigla-nobel-smart" }
               ]}
             />
             
@@ -231,9 +231,8 @@ export default function Header() {
               onClick={() => scrollToSection("tabla")}
               hasDropdown={true}
               dropdownItems={[
-                { text: "MC 105 CASETAT", onClick: () => scrollToSection("mc105") },
-                { text: "MC 110 CASETAT", onClick: () => scrollToSection("mc110") },
-                { text: "MC 120 CASETAT", onClick: () => scrollToSection("mc120") }
+                { text: "CANTO", onClick: () => window.location.href = "/tabla-canto" },
+                { text: "CANTO SMART", onClick: () => window.location.href = "/tabla-canto-smart" }
               ]}
             />
             
