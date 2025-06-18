@@ -4,7 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/hero_1750271286937.webp";
-import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
+import tiglaImage from "@assets/briliant_1750271685526.webp";
 import gardImage from "@assets/fresco_1750245361928.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
 import briliant1 from "@assets/2018910840_1750245505500.webp";
@@ -308,9 +308,9 @@ function TablaClickCanto() {
                           FRESCO
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Tablă click Canto cu finisaj FRESCO oferă un aspect mat și rafinat pentru acoperișul tău. Acest finisaj adaugă valoare estetică imobilului, conferind un aspect plăcut și modern acoperișului în timp.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">FRESCO: Finisajul FRESCO al tablei Click – Canto aduce un plus de stil și personalitate acoperișului dumneavoastră. Cu un aspect irizant ușor texturat, acest finisaj conferă acoperișului un aspect estetic plăcut și o rezistență sporită la factorii de mediu.
+
+</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
