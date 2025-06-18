@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import dailyImage from "@assets/hero_1750271286937.webp";
 import tiglaImage from "@assets/briliant_1750271685526.webp";
 import gardImage from "@assets/fresco_1750271713206.webp";
-import fereastraImage from "@assets/lustro_1750245386519.jpg";
+import fereastraImage from "@assets/lustro_1750271751401.webp";
 import briliant1 from "@assets/2018910840_1750245505500.webp";
 import briliant2 from "@assets/3124236375_1750245505510.webp";
 import briliant3 from "@assets/1251305845_1750245505510.webp";
@@ -378,10 +378,7 @@ function TablaClickCanto() {
                 FINISAJ BRILIANT
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed mb-6">Tabla Click – Canto cu finisaj LUSTRO este soluția perfectă pentru cei care caută un acoperiș cu un aspect sofisticat și rafinat. Cu o grosime de 0,45 mm, acest finisaj este ideal pentru cei care doresc un acoperiș cu un aspect impecabil, fără a compromite durabilitatea.</p>
-                <p className="text-xl text-gray-300 leading-relaxed">
-                  Grosimea disponibilă pentru acest finisaj este de 0.60 mm. Această combinație asigură rezistența și durabilitatea acoperișului, oferindu-i o durată de viață de peste 50 de ani.
-                </p>
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">Tablă click Canto cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.</p>
               </div>
             </motion.div>
 
