@@ -46,7 +46,6 @@ export default function TiglaDaily() {
   return (
     <div className="bg-mg-black text-white min-h-screen">
       <Header />
-      
       {/* Hero Section */}
       <section className="pt-32 pb-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -65,7 +64,6 @@ export default function TiglaDaily() {
           </motion.div>
         </div>
       </section>
-
       {/* Secțiune Principală cu Carousel și Specificații */}
       <section ref={sectionRef} className="relative py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -144,7 +142,6 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaje Moderne */}
       <section className="py-20 bg-mg-gray/10">
         <div className="container mx-auto px-4">
@@ -181,9 +178,7 @@ export default function TiglaDaily() {
                     ? "bg-mg-yellow text-mg-black shadow-lg scale-105"
                     : "bg-mg-black/60 text-white border border-mg-yellow/30 hover:border-mg-yellow hover:bg-mg-yellow/10"
                 }`}
-              >
-                Țiglă Metalică
-              </button>
+              >Briliant</button>
               
               <button
                 onClick={() => setActiveTab("gard")}
@@ -357,7 +352,6 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
-
       <Footer />
     </div>
   );
