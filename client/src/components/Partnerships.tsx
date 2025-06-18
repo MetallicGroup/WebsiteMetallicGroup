@@ -1,0 +1,53 @@
+import { motion } from "framer-motion";
+import { useScrollReveal } from "../hooks/useScrollReveal";
+
+const partners = [
+  { name: "CARETTA", subtitle: "Premium Fencing" },
+  { name: "ROOFERS.RO", subtitle: "Roofing Solutions" },
+  { name: "MONTATORI", subtitle: "Professional Install" },
+  { name: "FAKRO", subtitle: "Windows & Doors", color: "text-blue-600" },
+  { name: "VELUX", subtitle: "Roof Windows", color: "text-red-600" }
+];
+
+export default function Partnerships() {
+  const { ref, isVisible } = useScrollReveal();
+
+  return (
+    <section className="py-20 bg-mg-gray">
+      <div className="container mx-auto px-4">
+        <motion.div 
+          ref={ref}
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+          transition={{ duration: 0.8 }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">Explorați Gama Noastră</h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Lucrăm cu cei mai respectați parteneri din industrie pentru a vă oferi 
+            produse și servicii de cea mai înaltă calitate.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
+          {partners.map((partner, index) => (
+            <motion.div 
+              key={index}
+              className="flex items-center justify-center p-6 bg-white rounded-xl hover:scale-110 transition-all duration-300 shadow-lg"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+            >
+              <div className="text-center">
+                <div className={`text-2xl md:text-3xl font-bold mb-2 ${partner.color || 'text-gray-800'}`}>
+                  {partner.name}
+                </div>
+                <div className="text-sm text-gray-600">{partner.subtitle}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
