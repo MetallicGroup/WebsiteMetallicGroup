@@ -86,7 +86,7 @@ function TablaClickCanto() {
     <div className="min-h-screen bg-mg-black text-white">
       <Header />
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 sm:pt-24 md:pt-16">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 sm:pt-32 md:pt-24">
         {/* Background video or image */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-b from-mg-black/50 via-mg-black/30 to-mg-black z-10"></div>
