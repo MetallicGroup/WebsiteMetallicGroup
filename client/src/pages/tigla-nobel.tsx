@@ -4,7 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/Daily-SMART-Finisaj-Fresco_24984991-1_1750247938588.webp";
-import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
+import tiglaImage from "@assets/Nobel-Finisaj-Brilian_24985062_1750248469398.webp";
 import gardImage from "@assets/fresco_1750245361928.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
 import briliant1 from "@assets/2018910840_1750245505500.webp";
