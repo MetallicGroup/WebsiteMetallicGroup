@@ -1,9 +1,6 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
 
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  
   const scrollToContact = () => {
     const element = document.getElementById("contact");
     if (element) {
@@ -11,55 +8,23 @@ export default function Hero() {
     }
   };
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      // Forțează redarea video-ului la încărcare
-      const playVideo = async () => {
-        try {
-          video.muted = true;
-          video.currentTime = 0;
-          await video.play();
-          console.log('Video este acum în redare');
-        } catch (error) {
-          console.error('Eroare la redarea video:', error);
-        }
-      };
-
-      // Încarcă și redă video-ul
-      if (video.readyState >= 2) {
-        playVideo();
-      } else {
-        video.addEventListener('loadeddata', playVideo);
-        video.addEventListener('canplay', playVideo);
-      }
-
-      // Cleanup
-      return () => {
-        video.removeEventListener('loadeddata', playVideo);
-        video.removeEventListener('canplay', playVideo);
-      };
-    }
-  }, []);
-
   return (
-    <section className="min-h-screen flex items-center justify-center video-background relative">
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Video Background */}
       <video 
-        ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover z-0"
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
-        controls={false}
+        className="absolute top-0 left-0 w-full h-full object-cover"
       >
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-mg-black/60 z-10"></div>
+      
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black/60"></div>
 
-      <div className="container mx-auto px-4 text-center relative z-20">
+      <div className="container mx-auto px-4 text-center relative z-10">
         <div className="max-w-5xl mx-auto space-y-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
