@@ -234,8 +234,8 @@ export default function Header() {
               onClick={() => scrollToSection("tabla")}
               hasDropdown={true}
               dropdownItems={[
-                { text: "CANTO", onClick: () => window.location.href = "/tabla-canto" },
-                { text: "CANTO SMART", onClick: () => window.location.href = "/tabla-canto-smart" }
+                { text: "CANTO", onClick: () => window.location.href = "/tabla-click-canto" },
+                { text: "CANTO SMART", onClick: () => window.location.href = "/tabla-click-canto-smart" }
               ]}
             />
             
