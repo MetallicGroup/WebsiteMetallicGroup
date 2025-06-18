@@ -200,15 +200,15 @@ export default function OwnerStatement() {
                 NE ANGAJĂM SĂ OFERIM UN SERVICIU DE EXCEPȚIE. DE LA MOMENTUL CONSULTĂRII INIȚIALE PÂNĂ LA INSTALAREA FINALĂ ȘI DINCOLO DE ACEASTA.
               </motion.h2>
               
-              <p className="text-xl">
+              <p className="text-lg">
                 Sistemul de învelitori, de exemplu, este mai mult decât un simplu material de acoperiș. Este rezultatul a ani de cercetare și dezvoltare, conceput pentru a oferi o performanță de neegalat în ceea ce privește durabilitatea și rezistența la intemperii.
               </p>
               
-              <p className="text-xl">
+              <p className="text-lg">
                 Dar nu ne oprim aici. Continuăm să inovăm și să îmbunătățim produsele noastre, pentru a ne asigura că fiecare familie poate avea încredere în acoperișul lor, an după an.
               </p>
               
-              <p className="text-xl">
+              <p className="text-lg">
                 Aceasta este promisiunea noastră pentru fiecare client Metallic Group – un produs sigur, durabil și de înaltă calitate, care transformă orice casă într-un cămin.
               </p>
             </motion.div>
