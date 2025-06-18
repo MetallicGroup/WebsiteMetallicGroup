@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/hero_1750271286937.webp";
 import tiglaImage from "@assets/briliant_1750271685526.webp";
-import gardImage from "@assets/fresco_1750245361928.webp";
+import gardImage from "@assets/fresco_1750271713206.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
 import briliant1 from "@assets/2018910840_1750245505500.webp";
 import briliant2 from "@assets/3124236375_1750245505510.webp";
@@ -343,9 +343,7 @@ function TablaClickCanto() {
                           LUSTRO
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Tablă click Canto cu finisaj LUSTRO oferă un aspect elegant și premium pentru acoperișul tău. Suprafața netedă este ușor de întreținut și curățat, adăugând un plus de eleganță construcției tale.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">LUSTRO: Tabla Click – CANTO cu finisaj LUSTRO este soluția perfectă pentru cei care caută un acoperiș cu un aspect sofisticat și rafinat. Cu o grosime de 0,45 mm, acest finisaj este ideal pentru cei care doresc un acoperiș cu un aspect impecabil, fără a compromite durabilitatea.</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
