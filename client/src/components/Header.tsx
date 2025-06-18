@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
 import { EnhancedButton } from "./ui/enhanced-button";
 import gardIcon from "@assets/gard transparent_1750229118019.png";
 import tiglaIcon from "@assets/Untitled design_1750230051391.png";
@@ -168,18 +169,20 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <nav className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <motion.div 
-            className="flex items-center"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <img 
-              src="/metallic-logo.png" 
-              alt="Metallic Group Logo" 
-              className="h-8 md:h-10 w-auto"
-            />
-          </motion.div>
+          <Link href="/">
+            <motion.div 
+              className="flex items-center cursor-pointer hover:opacity-80 transition-opacity duration-300"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <img 
+                src="/metallic-logo.png" 
+                alt="Metallic Group Logo" 
+                className="h-8 md:h-10 w-auto"
+              />
+            </motion.div>
+          </Link>
 
           {/* Desktop Navigation */}
           <motion.div 
