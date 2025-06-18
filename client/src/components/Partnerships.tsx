@@ -13,7 +13,9 @@ export default function Partnerships() {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section className="py-20 bg-mg-gray">
+    <section className="py-20 relative bg-cover bg-center" style={{
+      backgroundImage: "linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80')"
+    }}>
       <div className="container mx-auto px-4">
         <motion.div 
           ref={ref}
