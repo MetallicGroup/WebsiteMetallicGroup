@@ -62,6 +62,17 @@ const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] 
               }}
               transition={{ duration: 0.5 }}
             />
+          ) : icon === "tabla-custom" ? (
+            <motion.img 
+              src={tablaIcon}
+              alt="Tabla click"
+              className="w-5 h-5 object-contain"
+              animate={{ 
+                rotate: isHovered ? [0, -10, 10, 0] : 0,
+                scale: isHovered ? 1.1 : 1 
+              }}
+              transition={{ duration: 0.5 }}
+            />
           ) : (
             <motion.i 
               className={`${icon} text-mg-yellow`}
