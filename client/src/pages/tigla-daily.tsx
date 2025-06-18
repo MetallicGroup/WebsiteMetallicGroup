@@ -262,8 +262,8 @@ export default function TiglaDaily() {
                     <div className="relative">
                       <img 
                         src={gardImage} 
-                        alt="Garduri Metalice" 
-                        className="w-full h-80 object-contain rounded-xl bg-mg-gray/20 p-4"
+                        alt="Finisaj FRESCO" 
+                        className="w-full h-80 object-cover rounded-xl"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-mg-black/20 via-transparent to-mg-black/20 rounded-xl"></div>
                     </div>
@@ -297,8 +297,8 @@ export default function TiglaDaily() {
                     <div className="relative">
                       <img 
                         src={fereastraImage} 
-                        alt="Ferestre Mansardă" 
-                        className="w-full h-80 object-contain rounded-xl bg-mg-gray/20 p-4"
+                        alt="Finisaj LUSTRO" 
+                        className="w-full h-80 object-cover rounded-xl"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-mg-black/20 via-transparent to-mg-black/20 rounded-xl"></div>
                     </div>
