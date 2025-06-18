@@ -9,241 +9,242 @@ import carettaImage from "@assets/caretta_1750234313214.png";
 const casetatModels = [
   {
     id: 1,
-    name: "CARETTA",
+    name: "MC 75 Casetat",
     image: carettaImage,
-    description: "Gard metalic tip casetat cu design modern și funcționalitate superioară.",
-    height: "183 cm",
-    width: "250 cm",
-    material: "Oțel galvanizat și vopsit în câmp electrostatic",
-    thickness: "0.75 mm",
-    coating: "Poliester mat",
-    resistance: "Clasa de coroziune C4-C5",
-    warranty: "15 ani",
-    colors: ["RAL 7016 - Gri antracit", "RAL 6005 - Verde", "RAL 8017 - Maro ciocolatiu", "RAL 9005 - Negru"],
-    features: [
-      "Design casetat elegant și modern",
-      "Montaj rapid prin sistem de clipsare",
-      "Rezistență superioară la intemperii",
-      "Vopsea în câmp electrostatic pentru durabilitate maximă",
-      "Structură robustă din oțel galvanizat",
-      "Întreținere minimă necesară",
-      "Garanție extinsă de 15 ani",
-      "Certificat de conformitate CE"
-    ]
+    description: "MC 75 Casetat combină eleganța și durabilitatea, oferind o soluție de protecție și intimitate de înaltă calitate. Fabricat din oțel DX51D, certificat CE, acest gard este rezistent la coroziune și decolorare. Sistemul de lamele casetate și clemele de rigidizare asigură un montaj rapid și eficient. Disponibil în 24 de culori RAL, acest gard oferă o durată de viață de până la 60 de ani.",
+    subtitle: "Gard metalic tip jaluzea"
+  },
+  {
+    id: 2,
+    name: "MC 105 Casetat", 
+    image: carettaImage,
+    description: "MC 105 Casetat aduce un design robust și durabil, ideal pentru cei care doresc un gard cu protecție și estetică superioară. Fabricat din materiale premium cu certificare europeană, acest model oferă rezistență maximă și aspect elegant pentru orice tip de proprietate.",
+    subtitle: "Gard metalic tip jaluzea"
   }
 ];
 
 export default function GarduriCasetat() {
   const { ref, isVisible } = useScrollReveal();
-  const [selectedModel, setSelectedModel] = useState(casetatModels[0]);
 
   return (
     <div className="bg-mg-black text-white min-h-screen">
       <Header />
       
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-mg-black via-mg-gray to-mg-black">
+      {/* Hero Section - MC 75 Casetat */}
+      <section className="pt-32 pb-20 bg-mg-black relative overflow-hidden">
         <div className="container mx-auto px-4">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-5xl md:text-6xl font-bold text-mg-yellow mb-6">
-              GAMA CASETATE
-            </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Garduri metalice tip casetat cu design modern și rezistență excepțională. 
-              Soluția ideală pentru protecție și estetică contemporană.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Main Product Section */}
-      <section className="py-20 bg-mg-black">
-        <div className="container mx-auto px-4">
-          <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Content */}
             <motion.div
-              className="group relative"
-              ref={ref}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+              className="space-y-8"
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              whileHover={{ y: -8 }}
             >
-              <div className="absolute -inset-4 bg-gradient-to-r from-mg-yellow/20 via-mg-yellow/30 to-mg-yellow/20 rounded-2xl opacity-0 group-hover:opacity-100 blur-2xl transition-all duration-500"></div>
-              <div className="absolute -inset-2 bg-gradient-to-r from-mg-yellow/40 via-mg-yellow/50 to-mg-yellow/40 rounded-xl opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500"></div>
+              <div>
+                <p className="text-white text-lg mb-2">{casetatModels[0].subtitle}</p>
+                <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+                  MODEL – <span className="text-mg-yellow">{casetatModels[0].name}</span>
+                </h1>
+              </div>
               
-              <div className="relative bg-mg-gray/30 rounded-2xl overflow-hidden group-hover:bg-mg-gray/50 transition-all duration-500">
-                <div className="grid lg:grid-cols-2 gap-12 items-start p-12">
-                  {/* Image Section */}
-                  <div className="relative overflow-hidden rounded-xl bg-mg-black/20 group-hover:bg-mg-black/40 transition-all duration-500">
-                    <img 
-                      src={selectedModel.image} 
-                      alt={selectedModel.name}
-                      className="w-full h-[500px] object-contain bg-transparent group-hover:scale-110 transition-all duration-700 group-hover:brightness-110 group-hover:contrast-110"
-                    />
-                    
-                    <div className="absolute inset-0 bg-gradient-to-t from-mg-yellow/10 via-transparent to-mg-yellow/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  </div>
-                  
-                  {/* Content Section */}
-                  <div className="space-y-8">
-                    <div>
-                      <h2 className="text-4xl font-bold text-mg-yellow group-hover:text-yellow-400 transition-colors duration-300 group-hover:drop-shadow-[0_0_8px_rgba(230,178,0,0.8)] mb-4">
-                        {selectedModel.name}
-                      </h2>
-                      
-                      <p className="text-xl text-gray-300 leading-relaxed">
-                        {selectedModel.description}
-                      </p>
-                    </div>
-
-                    {/* Technical Specifications */}
-                    <div className="bg-mg-black/50 rounded-lg p-6">
-                      <h3 className="text-2xl font-semibold text-mg-yellow mb-6">Specificații Tehnice</h3>
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-3">
-                          <div className="flex justify-between">
-                            <span className="text-gray-400">Înălțime:</span>
-                            <span className="text-white font-medium">{selectedModel.height}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-gray-400">Lățime:</span>
-                            <span className="text-white font-medium">{selectedModel.width}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-gray-400">Grosime:</span>
-                            <span className="text-white font-medium">{selectedModel.thickness}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-gray-400">Garanție:</span>
-                            <span className="text-white font-medium">{selectedModel.warranty}</span>
-                          </div>
-                        </div>
-                        <div className="space-y-3">
-                          <div>
-                            <span className="text-gray-400 block mb-1">Material:</span>
-                            <span className="text-white text-sm">{selectedModel.material}</span>
-                          </div>
-                          <div>
-                            <span className="text-gray-400 block mb-1">Acoperire:</span>
-                            <span className="text-white text-sm">{selectedModel.coating}</span>
-                          </div>
-                          <div>
-                            <span className="text-gray-400 block mb-1">Rezistență:</span>
-                            <span className="text-white text-sm">{selectedModel.resistance}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Colors Available */}
-                    <div>
-                      <h3 className="text-2xl font-semibold text-mg-yellow mb-4">Culori Disponibile</h3>
-                      <div className="grid grid-cols-2 gap-2">
-                        {selectedModel.colors.map((color, index) => (
-                          <div key={index} className="bg-mg-black/30 rounded-lg p-3">
-                            <span className="text-gray-300 text-sm">{color}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Features */}
-                    <div>
-                      <h3 className="text-2xl font-semibold text-mg-yellow mb-4">Avantaje și Caracteristici</h3>
-                      <div className="grid md:grid-cols-2 gap-3">
-                        {selectedModel.features.map((feature, index) => (
-                          <div key={index} className="flex items-start space-x-3">
-                            <i className="fas fa-check text-mg-yellow mt-1 flex-shrink-0"></i>
-                            <span className="text-gray-300 text-sm">{feature}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* Action Buttons */}
-                    <div className="flex flex-wrap gap-4 pt-6">
-                      <EnhancedButton
-                        variant="primary"
-                        size="lg"
-                        icon="fas fa-calculator"
-                        className="px-8 group-hover:scale-105 transition-transform duration-300"
-                      >
-                        CALCULEAZĂ OFERTA
-                      </EnhancedButton>
-                      
-                      <EnhancedButton
-                        variant="outline"
-                        size="lg"
-                        icon="fas fa-download"
-                        className="px-8"
-                      >
-                        DESCARCĂ CATALOG
-                      </EnhancedButton>
-                    </div>
-                  </div>
-                </div>
+              <div className="prose prose-lg max-w-none">
+                <p className="text-xl leading-relaxed">
+                  <span className="text-mg-yellow font-semibold">MC 75 Casetat</span>
+                  <span className="text-white"> combină eleganța și durabilitatea, oferind o soluție de protecție și intimitate de înaltă calitate. Fabricat din oțel DX51D, certificat CE, acest gard este rezistent la coroziune și decolorare. Sistemul de lamele casetate și clemele de rigidizare asigură un montaj rapid și eficient. Disponibil în 24 de culori RAL, acest gard oferă o durată de viață de până la 60 de ani.</span>
+                </p>
+              </div>
+              
+              <div className="pt-6">
+                <EnhancedButton
+                  variant="primary"
+                  size="lg"
+                  icon="fas fa-eye"
+                  className="px-8"
+                >
+                  VEZI MODEL
+                </EnhancedButton>
+              </div>
+            </motion.div>
+            
+            {/* Image */}
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <div className="relative overflow-hidden rounded-2xl">
+                <img 
+                  src={casetatModels[0].image} 
+                  alt="MC 75 Casetat"
+                  className="w-full h-[600px] object-contain"
+                />
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Additional Information Section */}
-      <section className="py-20 bg-mg-gray/20">
+      {/* Second Section - MC 105 Casetat */}
+      <section className="py-20 bg-[#1a1a1a] relative overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Image */}
             <motion.div
-              className="text-center mb-16"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              className="relative"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl font-bold text-mg-yellow mb-6">De Ce Să Alegi Gama Casetate?</h2>
-              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Gardurile metalice tip casetat oferă o combinație perfectă între funcționalitate și design modern.
-              </p>
+              <div className="relative overflow-hidden rounded-2xl">
+                <img 
+                  src={casetatModels[1].image} 
+                  alt="MC 105 Casetat"
+                  className="w-full h-[600px] object-contain"
+                />
+              </div>
             </motion.div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  icon: "fas fa-shield-alt",
-                  title: "Rezistență Maximă",
-                  description: "Structură robustă din oțel galvanizat cu tratament anticoroziune pentru durabilitate pe termen lung."
-                },
-                {
-                  icon: "fas fa-paint-brush",
-                  title: "Design Elegant",
-                  description: "Aspect casetat modern care se integrează perfect în orice tip de arhitectură contemporană."
-                },
-                {
-                  icon: "fas fa-tools",
-                  title: "Montaj Rapid",
-                  description: "Sistem de clipsare inovator care permite montaj rapid și eficient de către echipa noastră specializată."
-                }
-              ].map((item, index) => (
-                <motion.div
-                  key={index}
-                  className="bg-mg-black/50 rounded-xl p-8 text-center group hover:bg-mg-black/70 transition-colors duration-300"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  whileHover={{ y: -5 }}
+            
+            {/* Content */}
+            <motion.div
+              className="space-y-8"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <div>
+                <p className="text-white text-lg mb-2">{casetatModels[1].subtitle}</p>
+                <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
+                  MODEL – <span className="text-mg-yellow">{casetatModels[1].name}</span>
+                </h2>
+              </div>
+              
+              <div className="prose prose-lg max-w-none">
+                <p className="text-xl leading-relaxed">
+                  <span className="text-mg-yellow font-semibold">MC 105 Casetat</span>
+                  <span className="text-white"> aduce un design robust și durabil, ideal pentru cei care doresc un gard cu protecție și estetică superioară. Fabricat din materiale premium cu certificare europeană, acest model oferă rezistență maximă și aspect elegant pentru orice tip de proprietate.</span>
+                </p>
+              </div>
+              
+              <div className="pt-6">
+                <EnhancedButton
+                  variant="primary"
+                  size="lg"
+                  icon="fas fa-eye"
+                  className="px-8"
                 >
-                  <div className="w-16 h-16 bg-mg-yellow rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <i className={`${item.icon} text-2xl text-mg-black`}></i>
+                  VEZI MODEL
+                </EnhancedButton>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-mg-black relative overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-start">
+              {/* CTA Content */}
+              <motion.div
+                className="space-y-8"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                viewport={{ once: true }}
+              >
+                <motion.h2 
+                  className="text-4xl md:text-5xl font-bold text-mg-yellow leading-tight"
+                  whileInView={{
+                    backgroundPosition: ["0%", "100%"],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    repeatType: "reverse"
+                  }}
+                  style={{
+                    background: "linear-gradient(45deg, #e6b200, #ffd700, #e6b200)",
+                    backgroundSize: "300% 300%",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  GATA DE SCHIMBARE? TRANSFORMAȚI-VĂ CASA ÎNTR-UN CĂMIN SIGUR ȘI DURABIL CU METALLIC GROUP
+                </motion.h2>
+                
+                <p className="text-xl text-white leading-relaxed">
+                  Știm că locuința dvs. este mai mult decât o casă - este locul unde vă creați amintirile cele mai prețioase. 
+                  De aceea, fiecare proiect pe care îl realizăm este gândit cu atenția la detalii și calitatea care definesc standardele noastre.
+                </p>
+              </motion.div>
+
+              {/* Contact Form */}
+              <motion.div
+                className="bg-mg-gray/30 rounded-2xl p-8"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                viewport={{ once: true }}
+              >
+                <form className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <input 
+                      type="text" 
+                      placeholder="Nume" 
+                      className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                      required
+                    />
+                    <input 
+                      type="email" 
+                      placeholder="Email" 
+                      className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                      required
+                    />
                   </div>
-                  <h3 className="text-xl font-bold text-mg-yellow mb-4">{item.title}</h3>
-                  <p className="text-gray-300 leading-relaxed">{item.description}</p>
-                </motion.div>
-              ))}
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <input 
+                      type="tel" 
+                      placeholder="Telefon" 
+                      className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                      required
+                    />
+                    <input 
+                      type="text" 
+                      placeholder="Județ" 
+                      className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none"
+                    />
+                  </div>
+                  <textarea 
+                    placeholder="Mesajul dumneavoastră..." 
+                    rows={5}
+                    className="w-full p-4 bg-mg-black text-white border border-mg-yellow/30 rounded-lg focus:border-mg-yellow focus:outline-none resize-none"
+                    required
+                  ></textarea>
+                  <div className="flex items-start space-x-3">
+                    <input 
+                      type="checkbox" 
+                      id="terms" 
+                      className="mt-1 w-5 h-5 text-mg-yellow border-mg-yellow/30 rounded focus:ring-mg-yellow"
+                      required
+                    />
+                    <label htmlFor="terms" className="text-sm text-gray-300">
+                      Sunt de acord cu Termenii și Condițiile și cu prelucrarea datelor personale în conformitate cu Politica de Confidențialitate.
+                    </label>
+                  </div>
+                  <button 
+                    type="submit"
+                    className="w-full bg-mg-yellow text-mg-black py-4 rounded-lg text-lg font-bold hover:bg-yellow-300 hover:scale-105 transition-all duration-300"
+                  >
+                    TRIMITE
+                  </button>
+                </form>
+              </motion.div>
             </div>
           </div>
         </div>

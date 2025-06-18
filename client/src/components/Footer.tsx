@@ -153,8 +153,8 @@ export default function Footer() {
               <div className="flex items-start space-x-3">
                 <i className="fas fa-map-marker-alt text-mg-yellow mt-1"></i>
                 <span className="text-gray-300">
-                  Str. Industrială nr. 123<br />
-                  Cluj-Napoca, România
+                  Șoseaua Alexandriei 236<br />
+                  București, România
                 </span>
               </div>
             </div>
