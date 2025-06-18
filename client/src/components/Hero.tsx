@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EnhancedButton } from "./ui/enhanced-button";
 
 export default function Hero() {
   const scrollToContact = () => {
@@ -50,22 +51,28 @@ export default function Hero() {
           </motion.p>
 
           <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <button 
+            <EnhancedButton
               onClick={scrollToContact}
-              className="bg-mg-yellow text-mg-black px-8 py-4 rounded-lg text-lg font-bold hover:bg-yellow-300 hover:scale-105 transition-all duration-300 shadow-lg"
+              variant="primary"
+              size="lg"
+              icon="fas fa-phone"
+              className="text-lg"
             >
-              <i className="fas fa-phone mr-2"></i>
               Contactează-ne
-            </button>
-            <button className="border-2 border-mg-yellow text-mg-yellow px-8 py-4 rounded-lg text-lg font-bold hover:bg-mg-yellow hover:text-mg-black hover:scale-105 transition-all duration-300">
-              <i className="fas fa-info-circle mr-2"></i>
+            </EnhancedButton>
+            <EnhancedButton
+              variant="outline"
+              size="lg"
+              icon="fas fa-info-circle"
+              className="text-lg"
+            >
               Află mai multe
-            </button>
+            </EnhancedButton>
           </motion.div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { EnhancedButton } from "./ui/enhanced-button";
 
 const fencingModels = [
   {
@@ -90,9 +91,14 @@ export default function MetalFencing() {
                       </li>
                     ))}
                   </ul>
-                  <button className="w-full bg-mg-yellow text-mg-black py-3 rounded-lg font-bold hover:bg-yellow-300 hover:scale-105 transition-all duration-300">
+                  <EnhancedButton
+                    variant="primary"
+                    size="md"
+                    className="w-full"
+                    icon="fas fa-eye"
+                  >
                     VEZI DETALII
-                  </button>
+                  </EnhancedButton>
                 </div>
               </motion.div>
             ))}

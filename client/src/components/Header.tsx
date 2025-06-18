@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { EnhancedButton } from "./ui/enhanced-button";
 
 // Componentă NavItem cu efecte vizuale avansate
 const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] }: {
@@ -201,18 +202,14 @@ export default function Header() {
             <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
             
             {/* Buton Contact Special */}
-            <motion.button 
+            <EnhancedButton
               onClick={() => scrollToSection("contact")}
-              className="relative bg-mg-yellow text-mg-black px-6 py-2 rounded-lg font-bold overflow-hidden group"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
+              variant="primary"
+              size="md"
+              icon="fas fa-phone"
             >
-              <span className="relative z-10 flex items-center space-x-2 transform group-hover:-skew-x-12 transition-transform duration-300">
-                <i className="fas fa-phone"></i>
-                <span>Contact</span>
-              </span>
-              <div className="absolute inset-0 bg-yellow-300 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-            </motion.button>
+              Contact
+            </EnhancedButton>
           </motion.div>
 
           {/* Mobile menu button */}
