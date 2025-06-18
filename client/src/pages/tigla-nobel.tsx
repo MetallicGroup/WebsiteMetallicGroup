@@ -19,10 +19,11 @@ import fresco2 from "@assets/442676079_1750248594570.webp";
 import fresco3 from "@assets/3159665056_1750248594570.webp";
 import fresco4 from "@assets/3961088535_1750248594571.webp";
 import fresco5 from "@assets/4269200975_1750248594571.webp";
-import lustro1 from "@assets/659611023_1750245740304.webp";
-import lustro2 from "@assets/2116807288_1750245740316.webp";
-import lustro3 from "@assets/659611023 (1)_1750245740317.webp";
-import lustro4 from "@assets/2478689536_1750245740317.webp";
+import lustro1 from "@assets/2371942029_1750248657878.webp";
+import lustro2 from "@assets/832802510_1750248657879.webp";
+import lustro3 from "@assets/1136644969_1750248657879.webp";
+import lustro4 from "@assets/2371942029 (1)_1750248657879.webp";
+import lustro5 from "@assets/3371904860_1750248657879.webp";
 
 // Imagini pentru carousel finisaj BRILIANT
 const briliantImages = [
@@ -30,7 +31,9 @@ const briliantImages = [
   briliant2,
   briliant3,
   briliant4,
-  briliant5
+  briliant5,
+  briliant6,
+  briliant7
 ];
 
 // Imagini pentru carousel finisaj FRESCO
@@ -47,7 +50,8 @@ const lustroImages = [
   lustro1,
   lustro2,
   lustro3,
-  lustro4
+  lustro4,
+  lustro5
 ];
 
 // Imagini pentru carousel
@@ -517,12 +521,7 @@ export default function TiglaNobel() {
               <div className="max-w-4xl mx-auto">
                 <p className="text-xl text-gray-300 leading-relaxed mb-6">Pentru cei care caută un acoperiș care să radieze eleganță și rafinament, țigla metalică NOBEL cu finisaj LUSTRO este soluția ideală. Acest finisaj, cu o grosime de 0,50 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect lucios și luxos.
                 Țigla metalică NOBEL cu finisaj LUSTRO aduce un plus de sofisticare acoperișului dumneavoastră. Cu un aspect lucios și neted, acest finisaj conferă acoperișului un aspect estetic deosebit și o rezistență sporită la intemperii.</p>
-                <p className="text-xl text-gray-300 leading-relaxed mb-6">
-                  Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm.
-                </p>
-                <p className="text-xl text-gray-300 leading-relaxed">
-                  Când spunem LUSTRO, definim calitate. Acesta utilizează oțel DX51D protejat cu zinc 225-275 g/mp, asigurând durabilitatea și rezistența acoperișului.
-                </p>
+                
               </div>
             </motion.div>
 
