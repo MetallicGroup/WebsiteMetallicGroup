@@ -137,6 +137,17 @@ export default function MetalRoofing() {
                         size="md"
                         icon="fas fa-info-circle"
                         className="px-6 group-hover:scale-105 transition-transform duration-300"
+                        onClick={() => {
+                          let sectionId = '';
+                          if (model.name === 'BRILIANT') sectionId = 'briliant';
+                          else if (model.name === 'DAILY SMART') sectionId = 'daily-smart';
+                          else if (model.name === 'NOBEL SMART') sectionId = 'nobel-smart';
+                          else if (model.name === 'NOBEL') sectionId = 'nobel';
+                          
+                          if (sectionId) {
+                            window.location.href = `/tigla-${sectionId}`;
+                          }
+                        }}
                       >
                         VEZI DETALII
                       </EnhancedButton>

@@ -155,6 +155,12 @@ function TablaClickCanto() {
                     variant="outline" 
                     size="lg"
                     className="border-mg-yellow text-mg-yellow hover:bg-mg-yellow hover:text-mg-black font-semibold px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base"
+                    onClick={() => {
+                      const element = document.getElementById('canto');
+                      if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }}
                   >
                     Vezi Specificații
                   </EnhancedButton>

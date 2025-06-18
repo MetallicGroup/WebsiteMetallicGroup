@@ -124,6 +124,13 @@ export default function TablaClick() {
                         size="md"
                         icon="fas fa-info-circle"
                         className="px-6 group-hover:scale-105 transition-transform duration-300"
+                        onClick={() => {
+                          if (model.name === 'CANTO') {
+                            window.location.href = '/tabla-click-canto';
+                          } else if (model.name === 'CANTO SMART') {
+                            window.location.href = '/tabla-click-canto-smart';
+                          }
+                        }}
                       >
                         VEZI DETALII
                       </EnhancedButton>

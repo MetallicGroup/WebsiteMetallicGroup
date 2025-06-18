@@ -38,7 +38,7 @@ function Router() {
       <Route path="/gard-mx-15" component={GardMX15} />
       <Route path="/gard-mx-25" component={GardMX25} />
       <Route path="/gard-mx-60" component={GardMX60} />
-      <Route path="/tigla-daily" component={TiglaDaily} />
+      <Route path="/tigla-briliant" component={TiglaDaily} />
       <Route path="/tigla-daily-smart" component={TiglaDailySmart} />
       <Route path="/tigla-nobel" component={TiglaNobel} />
       <Route path="/tigla-nobel-smart" component={TiglaNobelSmart} />

@@ -108,6 +108,9 @@ export default function MetalFencing() {
 
   return (
     <section id="garduri" className="py-20 bg-mg-gray">
+      <div id="mx" className="absolute -top-20"></div>
+      <div id="duo" className="absolute -top-20"></div>
+      <div id="casetat" className="absolute -top-20"></div>
       <div className="container mx-auto px-4">
         <motion.div 
           ref={ref}
@@ -163,6 +166,14 @@ export default function MetalFencing() {
                         size="md"
                         icon="fas fa-info-circle"
                         className="px-6 group-hover:scale-105 transition-transform duration-300"
+                        onClick={() => {
+                          const sectionId = model.id.includes('duo') ? 'duo' : 
+                                          model.id.includes('casetat') ? 'casetat' : 'mx';
+                          const element = document.getElementById(sectionId);
+                          if (element) {
+                            element.scrollIntoView({ behavior: 'smooth' });
+                          }
+                        }}
                       >
                         VEZI DETALII
                       </EnhancedButton>
