@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import dailyImage from "@assets/hero_1750272098810.webp";
 import tiglaImage from "@assets/briliant_1750272131871.webp";
 import gardImage from "@assets/fresco_1750272152019.webp";
-import fereastraImage from "@assets/lustro_1750271751401.webp";
+import fereastraImage from "@assets/lustro_1750272188066.webp";
 import briliant1 from "@assets/2018910840_1750245505500.webp";
 import briliant2 from "@assets/3124236375_1750245505510.webp";
 import briliant3 from "@assets/1251305845_1750245505510.webp";
@@ -345,9 +345,7 @@ function TablaClickCantoSmart() {
                           LUSTRO
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Tablă click Canto Smart cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">Tabla Click Canto SMART cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect sofisticat și rafinat. Finisajul său neted și lucios adaugă o notă de eleganță acoperișului, oferind o protecție sporită împotriva factorilor de mediu.</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
@@ -382,9 +380,9 @@ function TablaClickCantoSmart() {
                 FINISAJ BRILIANT
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed">
-                  Tablă click Canto Smart cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu. Grosimea disponibilă pentru acest finisaj este de 0.60 mm. Această combinație asigură rezistența și durabilitatea acoperișului, oferindu-i o durată de viață de peste 50 de ani.
-                </p>
+                <p className="text-xl text-gray-300 leading-relaxed">Tabla Click Canto SMART cu finisaj BRILIANT aduce un plus de eleganță și rafinament acoperișului dumneavoastră. Finisajul său lucios și neted adaugă un plus de estetică acoperișului, oferind în același timp o rezistență crescută la factorii de mediu.
+
+                Acest finisaj, cu o grosime de 0,60 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect strălucitor și o durabilitate excepțională.</p>
               </div>
             </motion.div>
 
@@ -457,9 +455,9 @@ function TablaClickCantoSmart() {
                 FINISAJ FRESCO
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed mb-6">
-                  Tablă click Canto Smart cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp.
-                </p>
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">Finisajul FRESCO al tablei Click Canto SMART aduce un plus de stil și personalitate acoperișului dumneavoastră. Cu un aspect irizant și ușor texturat, acest finisaj conferă acoperișului un aspect estetic deosebit și o rezistență sporită la factorii de mediu.
+
+                Vă asigurați un acoperiș care nu doar arată bine, dar și rezistă în timp, cu o durată de viață de peste 50 de ani.</p>
                 <p className="text-xl text-gray-300 leading-relaxed">
                   Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm. Față de alte finisaje, acesta are o rezistență îmbunătățită la coroziune și decolorare.
                 </p>
