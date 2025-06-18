@@ -7,20 +7,25 @@ import dailyImage from "@assets/hero_1750272098810.webp";
 import tiglaImage from "@assets/briliant_1750272131871.webp";
 import gardImage from "@assets/fresco_1750272152019.webp";
 import fereastraImage from "@assets/lustro_1750272188066.webp";
-import briliant1 from "@assets/2018910840_1750245505500.webp";
-import briliant2 from "@assets/3124236375_1750245505510.webp";
-import briliant3 from "@assets/1251305845_1750245505510.webp";
-import briliant4 from "@assets/942104280_1750245505510.webp";
-import briliant5 from "@assets/3941219289_1750245505510.webp";
-import fresco1 from "@assets/322064494_1750245550320.webp";
-import fresco2 from "@assets/564736354_1750245550334.webp";
-import fresco3 from "@assets/157202484_1750245550334.webp";
-import fresco4 from "@assets/413684688_1750245550334.webp";
-import fresco5 from "@assets/3984030669_1750245550335.webp";
-import lustro1 from "@assets/659611023_1750245740304.webp";
-import lustro2 from "@assets/2116807288_1750245740316.webp";
-import lustro3 from "@assets/659611023 (1)_1750245740317.webp";
-import lustro4 from "@assets/2478689536_1750245740317.webp";
+import briliant1 from "@assets/3946490665_1750272220416.webp";
+import briliant2 from "@assets/3931314244_1750272220416.webp";
+import briliant3 from "@assets/3751459516_1750272220416.webp";
+import briliant4 from "@assets/3532679511_1750272220416.webp";
+import briliant5 from "@assets/3506434998_1750272220415.webp";
+import fresco1 from "@assets/305938575_1750272248380.webp";
+import fresco2 from "@assets/442676079_1750272248380.webp";
+import fresco3 from "@assets/991163885_1750272248380.webp";
+import fresco4 from "@assets/1229286305_1750272248380.webp";
+import fresco5 from "@assets/1453102132_1750272248380.webp";
+import fresco6 from "@assets/1870087953_1750272248381.webp";
+import fresco7 from "@assets/3159665056_1750272248381.webp";
+import fresco8 from "@assets/4269200975_1750272248381.webp";
+import lustro1 from "@assets/86647960_1750272276576.webp";
+import lustro2 from "@assets/832802510_1750272276577.webp";
+import lustro3 from "@assets/1086551368_1750272276577.webp";
+import lustro4 from "@assets/1136644969_1750272276577.webp";
+import lustro5 from "@assets/2371942029_1750272276577.webp";
+import lustro6 from "@assets/3371904860_1750272276577.webp";
 
 // Imagini pentru carousel finisaj BRILIANT
 const briliantImages = [
@@ -37,7 +42,10 @@ const frescoImages = [
   fresco2,
   fresco3,
   fresco4,
-  fresco5
+  fresco5,
+  fresco6,
+  fresco7,
+  fresco8
 ];
 
 // Imagini pentru carousel finisaj LUSTRO
@@ -45,7 +53,9 @@ const lustroImages = [
   lustro1,
   lustro2,
   lustro3,
-  lustro4
+  lustro4,
+  lustro5,
+  lustro6
 ];
 
 // Imagini pentru carousel
