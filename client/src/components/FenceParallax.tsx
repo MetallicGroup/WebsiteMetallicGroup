@@ -26,11 +26,11 @@ export default function FenceParallax() {
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"]
+    offset: ["start center", "end center"]
   });
 
-  // Transform scroll progress to step index
-  const stepProgress = useTransform(scrollYProgress, [0, 1], [0, fenceSteps.length - 1]);
+  // Transform scroll progress to step index - complete all steps within the section
+  const stepProgress = useTransform(scrollYProgress, [0.1, 0.9], [0, fenceSteps.length - 1]);
   
   useEffect(() => {
     const unsubscribe = stepProgress.onChange((latest) => {
@@ -45,11 +45,11 @@ export default function FenceParallax() {
   const y3 = useTransform(scrollYProgress, [0, 1], [0, -150]);
 
   return (
-    <section ref={containerRef} className="relative h-[200vh] bg-mg-black overflow-hidden">
-      <div className="sticky top-0 h-screen flex items-center justify-center">
+    <section ref={containerRef} className="relative h-[100vh] bg-mg-black overflow-hidden">
+      <div className="sticky top-0 h-screen flex items-center justify-center bg-mg-black">
         
         {/* Fence images covering full section */}
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center px-4 py-4">
           {fenceSteps.map((step, index) => (
             <motion.div
               key={step.id}
@@ -59,14 +59,17 @@ export default function FenceParallax() {
                 scale: index <= currentStep ? 1 : 0.95
               }}
               transition={{ 
-                duration: 0.8,
+                duration: 0.4,
                 ease: "easeOut"
               }}
             >
               <img 
                 src={step.image}
                 alt={`Fence step ${index + 1}`}
-                className="w-full h-full object-contain"
+                className="w-auto h-auto max-w-[98vw] max-h-[90vh] object-contain"
+                style={{ 
+                  filter: 'brightness(1.2) contrast(1.2) saturate(1.15)',
+                }}
               />
             </motion.div>
           ))}

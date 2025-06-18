@@ -136,25 +136,33 @@ export default function MetalFencing() {
               {extendedModels.map((model, index) => (
                 <div key={`${model.id}-${index}`} className="w-1/3 flex-shrink-0 px-4">
                   <motion.div
-                    className="group h-full"
-                    whileHover={{ y: -5 }}
+                    className="group h-full relative"
+                    whileHover={{ y: -8 }}
+                    transition={{ duration: 0.3 }}
                   >
-                    <div className="relative overflow-hidden rounded-xl mb-6">
+                    {/* Glow effect on hover */}
+                    <div className="absolute -inset-2 bg-gradient-to-r from-mg-yellow/20 via-mg-yellow/30 to-mg-yellow/20 rounded-xl opacity-0 group-hover:opacity-100 blur-xl transition-all duration-500"></div>
+                    <div className="absolute -inset-1 bg-gradient-to-r from-mg-yellow/40 via-mg-yellow/50 to-mg-yellow/40 rounded-xl opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500"></div>
+                    
+                    <div className="relative overflow-hidden rounded-xl mb-6 bg-mg-black/20 group-hover:bg-mg-black/40 transition-all duration-500">
                       <img 
                         src={model.image} 
                         alt={model.name}
-                        className="w-full h-80 object-contain bg-transparent group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-80 object-contain bg-transparent group-hover:scale-110 transition-all duration-700 group-hover:brightness-110 group-hover:contrast-110"
                       />
+                      
+                      {/* Inner glow on image */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-yellow/10 via-transparent to-mg-yellow/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     </div>
                     
-                    <div className="text-center">
-                      <h3 className="text-2xl font-bold text-mg-yellow mb-4">{model.name}</h3>
+                    <div className="text-center relative z-10">
+                      <h3 className="text-2xl font-bold text-mg-yellow mb-4 group-hover:text-yellow-400 transition-colors duration-300 group-hover:drop-shadow-[0_0_8px_rgba(230,178,0,0.8)]">{model.name}</h3>
                       
                       <EnhancedButton
                         variant="primary"
                         size="md"
                         icon="fas fa-info-circle"
-                        className="px-6"
+                        className="px-6 group-hover:scale-105 transition-transform duration-300"
                       >
                         VEZI DETALII
                       </EnhancedButton>

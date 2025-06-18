@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import carettaLogo from "@assets/caretta_1750234313214.png";
 
 const partners = [
   { name: "CARETTA", subtitle: "Premium Fencing" },
@@ -32,23 +33,20 @@ export default function Partnerships() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
-          {partners.map((partner, index) => (
-            <motion.div 
-              key={index}
-              className="flex items-center justify-center p-6 bg-white rounded-xl hover:scale-110 transition-all duration-300 shadow-lg"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-            >
-              <div className="text-center">
-                <div className={`text-2xl md:text-3xl font-bold mb-2 ${partner.color || 'text-gray-800'}`}>
-                  {partner.name}
-                </div>
-                <div className="text-sm text-gray-600">{partner.subtitle}</div>
-              </div>
-            </motion.div>
-          ))}
+        <div className="flex justify-center items-center">
+          <motion.div 
+            className="flex items-center justify-center"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.8 }}
+            whileHover={{ scale: 1.05 }}
+          >
+            <img 
+              src={carettaLogo}
+              alt="Caretta"
+              className="max-w-md w-full h-auto object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
+            />
+          </motion.div>
         </div>
       </div>
     </section>
