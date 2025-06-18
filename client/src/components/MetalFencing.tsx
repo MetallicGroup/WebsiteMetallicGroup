@@ -53,10 +53,13 @@ export default function MetalFencing() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">Garduri Metalice</h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Gardurile metalice sunt o alegere populară pentru proprietățile rezidențiale și comerciale 
-            datorită durabilității, siguranței și aspectului estetic modern pe care îl oferă.
+          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">GARDURI METALICE</h2>
+          <p className="text-xl text-white max-w-4xl mx-auto leading-relaxed">
+            Gardurile metalice sunt o alegere populară pentru proprietățile rezidențiale și comerciale datorită 
+            durabilității, siguranței și aspectului estetic modern pe care îl oferă. Aceste garduri nu doar că 
+            oferă protecție și intimitate, dar contribuie și la creșterea valorii proprietății. Cu o varietate 
+            de stiluri și finisaje disponibile, gardurile metalice se pot adapta perfect la orice tip de arhitectură 
+            și preferințe estetice.
           </p>
         </motion.div>
 

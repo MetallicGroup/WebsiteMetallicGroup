@@ -65,7 +65,7 @@ export default function MetalRoofing() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">Țiglă Metalică și Tablă Click</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">ȚIGLĂ METALICĂ</h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
             Soluții moderne de acoperire care combină durabilitatea metalului cu aspectul estetic 
             al țiglei tradiționale.

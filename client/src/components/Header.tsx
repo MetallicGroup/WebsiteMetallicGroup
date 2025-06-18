@@ -53,7 +53,7 @@ export default function Header() {
             <div className="relative group">
               <button 
                 onClick={() => scrollToSection("despre")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
+                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
               >
                 Despre noi
               </button>
@@ -61,7 +61,7 @@ export default function Header() {
             <div className="relative group">
               <button 
                 onClick={() => scrollToSection("garduri")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
+                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
               >
                 Garduri Metalice
               </button>
@@ -89,7 +89,7 @@ export default function Header() {
             <div className="relative group">
               <button 
                 onClick={() => scrollToSection("tigla")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
+                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
               >
                 Tigla Metalica
               </button>
@@ -123,7 +123,7 @@ export default function Header() {
             <div className="relative group">
               <button 
                 onClick={() => scrollToSection("tabla")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
+                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
               >
                 Tabla Click
               </button>
@@ -145,7 +145,7 @@ export default function Header() {
             <div className="relative group">
               <button 
                 onClick={() => scrollToSection("contact")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
+                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
               >
                 Contact
               </button>
@@ -161,7 +161,7 @@ export default function Header() {
           >
             <a 
               href="tel:+40721234567" 
-              className="flex items-center space-x-2 bg-mg-yellow text-mg-black px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 hover:scale-105 transition-all duration-300"
+              className="flex items-center space-x-2 bg-mg-yellow text-mg-black px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 hover:scale-105 transition-all duration-300 phone-button-pulse"
             >
               <i className="fas fa-phone"></i>
               <span>0721 234 567</span>
