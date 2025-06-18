@@ -4,20 +4,30 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import carettaImage from "@assets/caretta_1750234313214.png";
+import mc75Image1 from "@assets/75_1750239121544.webp";
+import mc75Image2 from "@assets/MX_75-5008_D__1750239121585.webp";
+import mc75Image3 from "@assets/MX_75-5008_D2_1750239121586.webp";
+import mc75Image4 from "@assets/MX_75-5008_S_Fata_64402631_1750239121587.webp";
+
+const mc75CarouselImages = [
+  mc75Image1,
+  mc75Image2,
+  mc75Image3,
+  mc75Image4
+];
 
 const casetatModels = [
   {
     id: 1,
     name: "MC 75 Casetat",
-    image: carettaImage,
+    images: mc75CarouselImages,
     description: "MC 75 Casetat combină eleganța și durabilitatea, oferind o soluție de protecție și intimitate de înaltă calitate. Fabricat din oțel DX51D, certificat CE, acest gard este rezistent la coroziune și decolorare. Sistemul de lamele casetate și clemele de rigidizare asigură un montaj rapid și eficient. Disponibil în 24 de culori RAL, acest gard oferă o durată de viață de până la 60 de ani.",
     subtitle: "Gard metalic tip jaluzea"
   },
   {
     id: 2,
     name: "MC 105 Casetat", 
-    image: carettaImage,
+    images: mc75CarouselImages,
     description: "MC 105 Casetat aduce un design robust și durabil, ideal pentru cei care doresc un gard cu protecție și estetică superioară. Fabricat din materiale premium cu certificare europeană, acest model oferă rezistență maximă și aspect elegant pentru orice tip de proprietate.",
     subtitle: "Gard metalic tip jaluzea"
   }
@@ -25,6 +35,30 @@ const casetatModels = [
 
 export default function GarduriCasetat() {
   const { ref, isVisible } = useScrollReveal();
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndex105, setCurrentImageIndex105] = useState(0);
+
+  // Auto-carousel for MC 75 images every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => 
+        (prevIndex + 1) % mc75CarouselImages.length
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Auto-carousel for MC 105 images every 5 seconds (slightly offset)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex105((prevIndex) => 
+        (prevIndex + 1) % mc75CarouselImages.length
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="bg-mg-black text-white min-h-screen">
@@ -67,7 +101,7 @@ export default function GarduriCasetat() {
               </div>
             </motion.div>
             
-            {/* Image */}
+            {/* Image Carousel */}
             <motion.div
               className="relative"
               initial={{ opacity: 0, x: 50 }}
@@ -75,11 +109,31 @@ export default function GarduriCasetat() {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <div className="relative overflow-hidden rounded-2xl">
-                <img 
-                  src={casetatModels[0].image} 
-                  alt="MC 75 Casetat"
+                <motion.img 
+                  key={currentImageIndex}
+                  src={mc75CarouselImages[currentImageIndex]} 
+                  alt={`MC 75 Casetat - Imagine ${currentImageIndex + 1}`}
                   className="w-full h-[600px] object-contain"
+                  initial={{ opacity: 0, scale: 1.1 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.8 }}
                 />
+                
+                {/* Carousel Indicators */}
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                  {mc75CarouselImages.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentImageIndex(index)}
+                      className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                        index === currentImageIndex 
+                          ? 'bg-mg-yellow scale-125' 
+                          : 'bg-white/50 hover:bg-white/70'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>
@@ -99,11 +153,31 @@ export default function GarduriCasetat() {
               viewport={{ once: true }}
             >
               <div className="relative overflow-hidden rounded-2xl">
-                <img 
-                  src={casetatModels[1].image} 
-                  alt="MC 105 Casetat"
+                <motion.img 
+                  key={currentImageIndex105}
+                  src={mc75CarouselImages[currentImageIndex105]} 
+                  alt={`MC 105 Casetat - Imagine ${currentImageIndex105 + 1}`}
                   className="w-full h-[600px] object-contain"
+                  initial={{ opacity: 0, scale: 1.1 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.8 }}
                 />
+                
+                {/* Carousel Indicators */}
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                  {mc75CarouselImages.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentImageIndex105(index)}
+                      className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                        index === currentImageIndex105 
+                          ? 'bg-mg-yellow scale-125' 
+                          : 'bg-white/50 hover:bg-white/70'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </motion.div>
             
