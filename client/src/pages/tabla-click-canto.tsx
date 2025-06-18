@@ -451,9 +451,11 @@ function TablaClickCanto() {
                 FINISAJ FRESCO
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed mb-6">
-                  Tablă click Canto cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp.
-                </p>
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">Finisajul FRESCO al tablei Click – Canto aduce un plus de stil și personalitate acoperișului dumneavoastră. Cu un aspect irizant ușor texturat, acest finisaj conferă acoperișului un aspect estetic plăcut și o rezistență sporită la factorii de mediu.
+
+                Optând pentru tabla Click – Canto cu finisaj FRESCO, vă asigurați un acoperiș care nu doar arată bine, dar și rezistă în timp, cu o durată de viață de peste 50 de ani.
+
+                În plus, datorită sistemului de clipsare eficient, acest sistem de acoperire reduce timpul de instalare și asigură o fixare sigură și durabilă.</p>
                 <p className="text-xl text-gray-300 leading-relaxed">
                   Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm. Față de alte finisaje, acesta are o rezistență îmbunătățită la coroziune și decolorare.
                 </p>
