@@ -10,7 +10,7 @@ import nobelImage from "@assets/nobel_1750235384723.webp";
 const roofingModels = [
   {
     id: 1,
-    name: "BRILLANT",
+    name: "BRILIANT",
     image: briliantImage
   },
   {

@@ -127,7 +127,7 @@ function TablaClickCanto() {
                   </motion.h1>
                   
                   <motion.p 
-                    className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-8"
+                    className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 leading-relaxed mb-6 sm:mb-8"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
@@ -139,7 +139,7 @@ function TablaClickCanto() {
                 </div>
 
                 <motion.div
-                  className="flex flex-col sm:flex-row gap-4"
+                  className="flex flex-col sm:flex-row gap-3 sm:gap-4"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.6 }}
@@ -147,14 +147,14 @@ function TablaClickCanto() {
                   <EnhancedButton 
                     variant="primary" 
                     size="lg"
-                    className="bg-mg-yellow text-mg-black hover:bg-mg-yellow/90 font-semibold px-8 py-4"
+                    className="bg-mg-yellow text-mg-black hover:bg-mg-yellow/90 font-semibold px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base"
                   >
                     Solicită Ofertă
                   </EnhancedButton>
                   <EnhancedButton 
                     variant="outline" 
                     size="lg"
-                    className="border-mg-yellow text-mg-yellow hover:bg-mg-yellow hover:text-mg-black font-semibold px-8 py-4"
+                    className="border-mg-yellow text-mg-yellow hover:bg-mg-yellow hover:text-mg-black font-semibold px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base"
                   >
                     Vezi Specificații
                   </EnhancedButton>
