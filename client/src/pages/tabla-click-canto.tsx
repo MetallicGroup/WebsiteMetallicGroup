@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import dailyImage from "@assets/daily smart_1750235384722.webp";
+import dailyImage from "@assets/hero_1750271286937.webp";
 import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
 import gardImage from "@assets/fresco_1750245361928.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
@@ -79,7 +79,6 @@ export default function TablaClickCanto() {
   return (
     <div className="min-h-screen bg-mg-black text-white">
       <Header />
-      
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background video or image */}
@@ -115,7 +114,8 @@ export default function TablaClickCanto() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
                   >
-                    <span className="text-mg-yellow">TABLĂ CLICK</span>
+                    <span className="text-mg-yellow">TABLĂ PREFĂLȚUITĂ
+</span>
                     <br />
                     <span className="text-white">CANTO</span>
                   </motion.h1>
@@ -197,7 +197,6 @@ export default function TablaClickCanto() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaje Moderne */}
       <section className="py-20 bg-mg-gray/10">
         <div className="container mx-auto px-4">
@@ -365,7 +364,6 @@ export default function TablaClickCanto() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj BRILIANT */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -444,7 +442,6 @@ export default function TablaClickCanto() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj FRESCO */}
       <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4">
@@ -523,7 +520,6 @@ export default function TablaClickCanto() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj LUSTRO */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -605,7 +601,6 @@ export default function TablaClickCanto() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea GAMA NOASTRĂ - AVANTAJE */}
       <section className="py-20 bg-gray-800">
         <div className="container mx-auto px-4">
