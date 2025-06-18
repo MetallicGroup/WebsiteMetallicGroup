@@ -275,9 +275,7 @@ function TablaClickCanto() {
                           BRILIANT
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Tablă click Canto cu finisaj BRILIANT oferă un aspect strălucitor și elegant pentru acoperișul tău. Acest finisaj se distinge prin durabilitatea excepțională și rezistența la factori atmosferici, oferind o protecție superioară pentru mulți ani de zile.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">BRILIANT: Dacă vă doriți un acoperiș care să strălucească de eleganță și rafinament, atunci tabla Click – Canto cu finisaj BRILIANT este soluția ideală pentru dumneavoastră. Acest finisaj oferă un aspect lucios și sofisticat, reflectând perfect lumina și adăugând un plus de stil oricărei locuințe.</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
