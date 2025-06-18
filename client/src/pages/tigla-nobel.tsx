@@ -260,9 +260,7 @@ export default function TiglaNobel() {
                           BRILIANT
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Țigla metalică Nobel cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">Țigla metalică Nobel cu finisaj BRILIANT aduce un plus de rafinament acoperișului dumneavoastră. Finisajul său lucios și neted adaugă un plus de estetică acoperișului, în timp ce oferă o rezistență crescută la factorii de mediu.</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
@@ -351,7 +349,6 @@ export default function TiglaNobel() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj BRILIANT */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -427,7 +424,6 @@ export default function TiglaNobel() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj FRESCO */}
       <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4">
@@ -503,7 +499,6 @@ export default function TiglaNobel() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj LUSTRO */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -585,7 +580,6 @@ export default function TiglaNobel() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea GAMA NOASTRĂ - AVANTAJE */}
       <section className="py-20 bg-gray-800">
         <div className="container mx-auto px-4">
@@ -668,7 +662,6 @@ export default function TiglaNobel() {
           </div>
         </div>
       </section>
-
       <Footer />
     </div>
   );
