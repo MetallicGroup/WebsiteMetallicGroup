@@ -4,6 +4,9 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/daily smart_1750235384722.webp";
+import tiglaImage from "@assets/daily smart_1750235384722.webp";
+import gardImage from "@assets/gard transparent_1750229118019.png";
+import fereastraImage from "@assets/Untitled design_1750230051391.png";
 
 // Imagini pentru carousel
 const dailyImages = [
@@ -15,6 +18,7 @@ const dailyImages = [
 
 export default function TiglaDaily() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState("tigla");
   const sectionRef = useRef(null);
   
   // Scroll animations pentru secțiunea principală
@@ -141,7 +145,218 @@ export default function TiglaDaily() {
         </div>
       </section>
 
+      {/* Secțiunea Finisaje Moderne */}
+      <section className="py-20 bg-mg-gray/10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">
+                Finisaje Moderne
+              </h2>
+              <p className="text-xl text-gray-300 max-w-4xl mx-auto">
+                Alege din varietatea și inovația produselor noastre, incluzând țiglă metalică în diverse modele,
+                garduri metalice rezistente și estetice, ferestre de mansardă de calitate superioară și multe altele.
+              </p>
+            </motion.div>
 
+            {/* Butoanele Tab */}
+            <motion.div
+              className="flex flex-col sm:flex-row justify-center gap-4 mb-12"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <button
+                onClick={() => setActiveTab("tigla")}
+                className={`px-8 py-4 rounded-lg font-semibold transition-all duration-300 ${
+                  activeTab === "tigla"
+                    ? "bg-mg-yellow text-mg-black shadow-lg scale-105"
+                    : "bg-mg-black/60 text-white border border-mg-yellow/30 hover:border-mg-yellow hover:bg-mg-yellow/10"
+                }`}
+              >
+                Țiglă Metalică
+              </button>
+              
+              <button
+                onClick={() => setActiveTab("gard")}
+                className={`px-8 py-4 rounded-lg font-semibold transition-all duration-300 ${
+                  activeTab === "gard"
+                    ? "bg-mg-yellow text-mg-black shadow-lg scale-105"
+                    : "bg-mg-black/60 text-white border border-mg-yellow/30 hover:border-mg-yellow hover:bg-mg-yellow/10"
+                }`}
+              >
+                Garduri Metalice
+              </button>
+              
+              <button
+                onClick={() => setActiveTab("ferestre")}
+                className={`px-8 py-4 rounded-lg font-semibold transition-all duration-300 ${
+                  activeTab === "ferestre"
+                    ? "bg-mg-yellow text-mg-black shadow-lg scale-105"
+                    : "bg-mg-black/60 text-white border border-mg-yellow/30 hover:border-mg-yellow hover:bg-mg-yellow/10"
+                }`}
+              >
+                Ferestre Mansardă
+              </button>
+            </motion.div>
+
+            {/* Chenarele de conținut */}
+            <div className="relative">
+              {/* Chenar Țiglă Metalică */}
+              {activeTab === "tigla" && (
+                <motion.div
+                  className="bg-mg-black/40 rounded-2xl p-8 border border-mg-yellow/20"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className="grid lg:grid-cols-2 gap-12 items-center">
+                    {/* Text - Stânga */}
+                    <div className="space-y-6">
+                      <h3 className="text-3xl font-bold text-mg-yellow">
+                        Țiglă Metalică Premium
+                      </h3>
+                      <p className="text-lg text-gray-300 leading-relaxed">
+                        Țigla metalică Daily și Smart oferă durabilitate excepțională și aspectul autentic al țiglei tradiționale. 
+                        Cu o garanție de 15 ani și rezistență la toate condițiile meteorologice, produsele noastre sunt 
+                        soluția perfectă pentru acoperișuri moderne și elegante.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Aspect natural și elegant</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Durată de viață peste 50 de ani</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Varietate de culori și finisaje</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Imagine - Dreapta */}
+                    <div className="relative">
+                      <img 
+                        src={tiglaImage} 
+                        alt="Țiglă Metalică" 
+                        className="w-full h-80 object-cover rounded-xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-black/20 via-transparent to-mg-black/20 rounded-xl"></div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Chenar Garduri Metalice */}
+              {activeTab === "gard" && (
+                <motion.div
+                  className="bg-mg-black/40 rounded-2xl p-8 border border-mg-yellow/20"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className="grid lg:grid-cols-2 gap-12 items-center">
+                    {/* Text - Stânga */}
+                    <div className="space-y-6">
+                      <h3 className="text-3xl font-bold text-mg-yellow">
+                        Garduri Metalice de Calitate
+                      </h3>
+                      <p className="text-lg text-gray-300 leading-relaxed">
+                        Gamele MX și DUO oferă soluții complete pentru împrejmuirea proprietății. Cu profile 
+                        tip jaluzea și sisteme de montaj profesionale, gardurile noastre combină funcționalitatea 
+                        cu designul modern pentru protecție și intimitate maximă.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Design tip jaluzea modern</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Rezistență și durabilitate</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Montaj rapid și profesional</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Imagine - Dreapta */}
+                    <div className="relative">
+                      <img 
+                        src={gardImage} 
+                        alt="Garduri Metalice" 
+                        className="w-full h-80 object-contain rounded-xl bg-mg-gray/20 p-4"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-black/20 via-transparent to-mg-black/20 rounded-xl"></div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Chenar Ferestre Mansardă */}
+              {activeTab === "ferestre" && (
+                <motion.div
+                  className="bg-mg-black/40 rounded-2xl p-8 border border-mg-yellow/20"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className="grid lg:grid-cols-2 gap-12 items-center">
+                    {/* Text - Stânga */}
+                    <div className="space-y-6">
+                      <h3 className="text-3xl font-bold text-mg-yellow">
+                        Ferestre de Mansardă Premium
+                      </h3>
+                      <p className="text-lg text-gray-300 leading-relaxed">
+                        Ferestrele de mansardă oferă luminozitate naturală și ventilație optimă pentru spațiile 
+                        sub acoperiș. Cu tehnologii avansate de izolare și sisteme de deschidere inovatoare, 
+                        produsele noastre transformă mansarda într-un spațiu confortabil și funcțional.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Luminozitate naturală maximă</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Izolare termică superioară</span>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <i className="fas fa-check text-mg-yellow"></i>
+                          <span className="text-gray-300">Sisteme de deschidere avansate</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Imagine - Dreapta */}
+                    <div className="relative">
+                      <img 
+                        src={fereastraImage} 
+                        alt="Ferestre Mansardă" 
+                        className="w-full h-80 object-contain rounded-xl bg-mg-gray/20 p-4"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-black/20 via-transparent to-mg-black/20 rounded-xl"></div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>
