@@ -198,17 +198,17 @@ export default function TiglaDaily() {
               
               {/* Image Carousel - Right Side */}
               <motion.div
-                className="relative"
+                className="relative w-full max-w-full"
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
-                <div className="relative overflow-hidden rounded-2xl bg-mg-gray/20 p-4">
-                  <div className="relative h-96 lg:h-[500px] overflow-hidden rounded-xl">
+                <div className="relative overflow-hidden rounded-2xl bg-mg-gray/20 p-4 w-full">
+                  <div className="relative h-80 lg:h-96 w-full overflow-hidden rounded-xl">
                     <img
                       src={dailyImages[currentImageIndex]}
                       alt="Țiglă Metalică Daily"
-                      className="w-full h-full object-cover transition-opacity duration-500"
+                      className="w-full h-full object-contain transition-opacity duration-500"
                     />
                     
                     {/* Overlay gradient */}
@@ -232,7 +232,7 @@ export default function TiglaDaily() {
                 </div>
                 
                 {/* Floating badge */}
-                <div className="absolute -top-4 -right-4 bg-mg-yellow text-mg-black px-6 py-2 rounded-full font-bold text-sm transform rotate-12 shadow-lg">
+                <div className="absolute -top-4 -right-4 bg-mg-yellow text-mg-black px-4 py-1 rounded-full font-bold text-xs transform rotate-12 shadow-lg">
                   GARANȚIE 15 ANI
                 </div>
               </motion.div>
