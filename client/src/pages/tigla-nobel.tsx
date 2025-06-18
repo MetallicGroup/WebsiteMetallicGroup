@@ -293,9 +293,9 @@ export default function TiglaNobel() {
                           FRESCO
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Țigla metalică Nobel cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">Țigla metalică NOBEL cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect modern și unic. Acest finisaj se distinge prin grosimea sa de 0,50 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
+
+</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
