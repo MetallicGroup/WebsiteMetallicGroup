@@ -8,12 +8,23 @@ import mc75Image1 from "@assets/75_1750239121544.webp";
 import mc75Image2 from "@assets/MX_75-5008_D__1750239121585.webp";
 import mc75Image3 from "@assets/MX_75-5008_D2_1750239121586.webp";
 import mc75Image4 from "@assets/MX_75-5008_S_Fata_64402631_1750239121587.webp";
+import mc105Image1 from "@assets/MX_150-6020_Lupa_64404233_1750239295983.webp";
+import mc105Image2 from "@assets/MX_150-6020_D_64404160_1750239295998.webp";
+import mc105Image3 from "@assets/MX_150-6020_D2_64404160_1750239295998.webp";
+import mc105Image4 from "@assets/MX_150-6020_S_Fata_64404160_1750239295998.webp";
 
 const mc75CarouselImages = [
   mc75Image1,
   mc75Image2,
   mc75Image3,
   mc75Image4
+];
+
+const mc105CarouselImages = [
+  mc105Image1,
+  mc105Image2,
+  mc105Image3,
+  mc105Image4
 ];
 
 const casetatModels = [
@@ -27,7 +38,7 @@ const casetatModels = [
   {
     id: 2,
     name: "MC 105 Casetat", 
-    images: mc75CarouselImages,
+    images: mc105CarouselImages,
     description: "MC 105 Casetat aduce un design robust și durabil, ideal pentru cei care doresc un gard cu protecție și estetică superioară. Fabricat din materiale premium cu certificare europeană, acest model oferă rezistență maximă și aspect elegant pentru orice tip de proprietate.",
     subtitle: "Gard metalic tip jaluzea"
   }
@@ -53,7 +64,7 @@ export default function GarduriCasetat() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex105((prevIndex) => 
-        (prevIndex + 1) % mc75CarouselImages.length
+        (prevIndex + 1) % mc105CarouselImages.length
       );
     }, 5000);
 
@@ -155,7 +166,7 @@ export default function GarduriCasetat() {
               <div className="relative overflow-hidden rounded-2xl">
                 <motion.img 
                   key={currentImageIndex105}
-                  src={mc75CarouselImages[currentImageIndex105]} 
+                  src={mc105CarouselImages[currentImageIndex105]} 
                   alt={`MC 105 Casetat - Imagine ${currentImageIndex105 + 1}`}
                   className="w-full h-[600px] object-contain"
                   initial={{ opacity: 0, scale: 1.1 }}
@@ -166,7 +177,7 @@ export default function GarduriCasetat() {
                 
                 {/* Carousel Indicators */}
                 <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                  {mc75CarouselImages.map((_, index) => (
+                  {mc105CarouselImages.map((_, index) => (
                     <button
                       key={index}
                       onClick={() => setCurrentImageIndex105(index)}
