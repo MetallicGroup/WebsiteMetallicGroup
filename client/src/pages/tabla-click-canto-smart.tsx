@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import dailyImage from "@assets/daily smart_1750235384722.webp";
+import dailyImage from "@assets/hero_1750272098810.webp";
 import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
 import gardImage from "@assets/fresco_1750245361928.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
@@ -79,7 +79,6 @@ function TablaClickCantoSmart() {
   return (
     <div className="min-h-screen bg-mg-black text-white">
       <Header />
-      
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background video or image */}
@@ -126,8 +125,13 @@ function TablaClickCantoSmart() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
                   >
-                    Tablă click Canto Smart reprezintă evoluția tehnologiei moderne în domeniul acoperișurilor metalice. Cu profilul său înalt și sistemul de clipsare avansat, oferă o soluție completă pentru construcțiile contemporane, combinând design-ul elegant cu performanțe superioare.
-                  </motion.p>
+                  CANTO SMART
+                  Tablă Click Canto - SMART
+                  Tabla Click Canto SMART, o inovație în domeniul acoperișurilor, combină tehnologia avansată cu un design de excepție pentru a oferi o soluție de înaltă calitate.
+
+                  Unul dintre cele mai impresionante aspecte ale acestui produs este rezistența sa mecanică superioară, asigurată de profilul unic, care garantează durabilitatea acoperișului pe termen lung.
+
+                  În plus, designul său inteligent include un decupaj 3D pentru suprapunere optimă, economisind resurse și timp în procesul de instalare.</motion.p>
                 </div>
 
                 <motion.div
@@ -197,7 +201,6 @@ function TablaClickCantoSmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaje Moderne */}
       <section className="py-20 bg-mg-gray/10">
         <div className="container mx-auto px-4">
@@ -365,7 +368,6 @@ function TablaClickCantoSmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj BRILIANT */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -441,7 +443,6 @@ function TablaClickCantoSmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj FRESCO */}
       <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4">
@@ -520,7 +521,6 @@ function TablaClickCantoSmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj LUSTRO */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -602,7 +602,6 @@ function TablaClickCantoSmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea GAMA NOASTRĂ - AVANTAJE */}
       <section className="py-20 bg-gray-800">
         <div className="container mx-auto px-4">
