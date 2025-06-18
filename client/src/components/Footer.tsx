@@ -218,7 +218,7 @@ export default function Footer() {
               <img 
                 src={anpcLogo} 
                 alt="ANPC - Soluționarea alternativă a litigiilor" 
-                className="h-20 md:h-24 w-auto opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
+                className="h-24 md:h-32 w-auto opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
                 onClick={() => window.open("https://anpc.ro", "_blank")}
               />
             </div>
