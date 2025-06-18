@@ -5,8 +5,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/Daily-SMART-Finisaj-Fresco_24984991-1_1750247938588.webp";
 import tiglaImage from "@assets/Nobel-Finisaj-Brilian_24985062_1750248469398.webp";
-import gardImage from "@assets/fresco_1750245361928.webp";
-import fereastraImage from "@assets/lustro_1750245386519.jpg";
+import gardImage from "@assets/Nobel-Finisaj-Fresco_24985091_1750248487585.webp";
+import fereastraImage from "@assets/Nobel-Finisaj-Lustro_24985120_1750248498322.webp";
 import briliant1 from "@assets/2018910840_1750245505500.webp";
 import briliant2 from "@assets/3124236375_1750245505510.webp";
 import briliant3 from "@assets/1251305845_1750245505510.webp";
@@ -365,9 +365,8 @@ export default function TiglaNobel() {
                 FINISAJ BRILIANT
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed">
-                  Țigla metalică Nobel cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu. Grosimea disponibilă pentru acest finisaj este de 0.60 mm. Această combinație asigură rezistența și durabilitatea acoperișului, oferindu-i o durată de viață de peste 50 de ani.
-                </p>
+                <p className="text-xl text-gray-300 leading-relaxed">Țigla metalică Nobel cu finisaj BRILIANT aduce un plus de rafinament acoperișului dumneavoastră. Finisajul său lucios și neted adaugă un plus de estetică acoperișului, în timp ce oferă o rezistență crescută la factorii de mediu.
+                Acest finisaj, cu o grosime de 0,60 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect strălucitor și o rezistență deosebită.</p>
               </div>
             </motion.div>
 
