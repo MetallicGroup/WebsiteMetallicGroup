@@ -71,7 +71,10 @@ export default function TiglaDaily() {
                   <div className="prose prose-lg max-w-none">
                     <p className="text-xl leading-relaxed">
                       <span className="text-mg-yellow font-semibold">Țigla metalică Daily</span>
-                      <span className="text-white"> este concepută pentru a oferi aspectul autentic al țiglei tradiționale cu avantajele modernei tehnologii metalice. Produsul nostru combină durabilitatea oțelului cu designul elegant, oferind o soluție perfectă pentru orice tip de construcție.</span>
+                      <span className="text-white"> este un model cu profil jos, mentenanță ușoară și durată de viață de peste 50 de ani. Este un produs popular din portofoliul Metallic Group, oferind un raport excelent calitate-preț și contribuind la confortul locuinței dumneavoastră. Modelul Daily este o soluție elegantă și practică, ce se potrivește perfect cu o varietate de stiluri arhitecturale.</span>
+                    </p>
+                    <p className="text-xl leading-relaxed mt-4">
+                      <span className="text-white">Alegând acest sistem, beneficiați de un acoperiș metalic de calitate, durabil și aspectuos, la un preț accesibil.</span>
                     </p>
                   </div>
                 </div>
