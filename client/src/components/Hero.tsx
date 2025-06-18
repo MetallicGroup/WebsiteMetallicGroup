@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  
   const scrollToContact = () => {
     const element = document.getElementById("contact");
     if (element) {
@@ -8,28 +11,48 @@ export default function Hero() {
     }
   };
 
+  useEffect(() => {
+    // Try to load the video and handle fallback
+    const video = videoRef.current;
+    if (video) {
+      video.addEventListener('error', () => {
+        console.log('Video failed to load, using fallback background');
+        const fallback = document.getElementById('hero-fallback');
+        if (fallback) {
+          fallback.style.display = 'block';
+          video.style.display = 'none';
+        }
+      });
+      
+      video.addEventListener('loadeddata', () => {
+        console.log('Video loaded successfully');
+        const fallback = document.getElementById('hero-fallback');
+        if (fallback) {
+          fallback.style.display = 'none';
+        }
+      });
+    }
+  }, []);
+
   return (
     <section className="min-h-screen flex items-center justify-center video-background relative">
       {/* Video Background */}
       <video 
-        className="absolute inset-0 w-full h-full object-cover"
+        ref={videoRef}
+        className="absolute inset-0 w-full h-full object-cover z-0"
         autoPlay
         muted
         loop
         playsInline
-        onError={(e) => {
-          // Fallback to background image if video fails to load
-          e.currentTarget.style.display = 'none';
-          const fallback = e.currentTarget.nextElementSibling as HTMLElement;
-          if (fallback) fallback.style.display = 'block';
-        }}
+        preload="metadata"
+        style={{ display: 'block' }}
       >
-        <source src="/videos/hero-video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
+        <source src="/hero-video.mp4" type="video/mp4" />
       </video>
       {/* Fallback background image */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
+        id="hero-fallback"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0" 
         style={{
           backgroundImage: "url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80')",
           display: 'none'
