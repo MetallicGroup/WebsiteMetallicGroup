@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
 
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const [showPlayButton, setShowPlayButton] = useState(true);
-  
   const scrollToContact = () => {
     const element = document.getElementById("contact");
     if (element) {
@@ -14,86 +8,23 @@ export default function Hero() {
     }
   };
 
-  const handlePlayVideo = async () => {
-    const video = videoRef.current;
-    if (video) {
-      try {
-        await video.play();
-        setVideoPlaying(true);
-        setShowPlayButton(false);
-        console.log('Video started playing manually');
-      } catch (error) {
-        console.error('Manual video play failed:', error);
-        setShowPlayButton(true);
-      }
-    }
-  };
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      const tryAutoPlay = async () => {
-        try {
-          video.muted = true;
-          await video.play();
-          setVideoPlaying(true);
-          setShowPlayButton(false);
-          console.log('Auto-play successful');
-        } catch (error) {
-          console.log('Auto-play blocked, showing play button');
-          setShowPlayButton(true);
-          setVideoPlaying(false);
-        }
-      };
-
-      video.addEventListener('loadeddata', tryAutoPlay);
-      video.addEventListener('canplaythrough', tryAutoPlay);
-      
-      // Try immediate autoplay if video is ready
-      if (video.readyState >= 3) {
-        tryAutoPlay();
-      }
-    }
-  }, []);
-
   return (
     <section className="min-h-screen flex items-center justify-center video-background relative">
       {/* Video Background */}
       <video 
-        ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover z-0"
-        muted={true}
-        loop={true}
-        playsInline={true}
+        autoPlay
+        muted
+        loop
+        playsInline
         preload="auto"
         controls={false}
-        style={{ display: videoPlaying ? 'block' : 'none' }}
       >
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
-      {/* Fallback background image */}
-      <div 
-        id="hero-fallback"
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0" 
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80')",
-          display: videoPlaying ? 'none' : 'block'
-        }}
-      ></div>
-      <div className="absolute inset-0 bg-mg-black/60"></div>
+      <div className="absolute inset-0 bg-mg-black/60 z-10"></div>
 
-      {/* Play button for manual video start */}
-      {showPlayButton && (
-        <button
-          onClick={handlePlayVideo}
-          className="absolute top-4 right-4 z-20 bg-mg-yellow hover:bg-mg-yellow/90 text-mg-black p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
-          title="Redă videoclipul de fundal"
-        >
-          <Play size={24} fill="currentColor" />
-        </button>
-      )}
-
-      <div className="container mx-auto px-4 text-center relative z-10">
+      <div className="container mx-auto px-4 text-center relative z-20">
         <div className="max-w-5xl mx-auto space-y-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
