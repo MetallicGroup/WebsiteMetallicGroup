@@ -4,7 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/daily smart_1750235384722.webp";
-import tiglaImage from "@assets/daily smart_1750235384722.webp";
+import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
 import gardImage from "@assets/gard transparent_1750229118019.png";
 import fereastraImage from "@assets/Untitled design_1750230051391.png";
 
@@ -212,28 +212,15 @@ export default function TiglaDaily() {
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
                     {/* Text - Stânga */}
                     <div className="space-y-6">
-                      <h3 className="text-3xl font-bold text-mg-yellow">
-                        Țiglă Metalică Premium
-                      </h3>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Țigla metalică Daily și Smart oferă durabilitate excepțională și aspectul autentic al țiglei tradiționale. 
-                        Cu o garanție de 15 ani și rezistență la toate condițiile meteorologice, produsele noastre sunt 
-                        soluția perfectă pentru acoperișuri moderne și elegante.
-                      </p>
-                      <div className="space-y-3">
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Aspect natural și elegant</span>
-                        </div>
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Durată de viață peste 50 de ani</span>
-                        </div>
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Varietate de culori și finisaje</span>
-                        </div>
+                      <div>
+                        <h4 className="text-lg text-gray-300 mb-2">Finisaje moderne</h4>
+                        <h3 className="text-3xl font-bold text-mg-yellow">
+                          BRILIANT
+                        </h3>
                       </div>
+                      <p className="text-lg text-gray-300 leading-relaxed">
+                        Țigla metalică Daily cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
+                      </p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
