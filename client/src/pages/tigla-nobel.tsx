@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import dailyImage from "@assets/daily smart_1750235384722.webp";
+import dailyImage from "@assets/Daily-SMART-Finisaj-Fresco_24984991-1_1750247938588.webp";
 import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
 import gardImage from "@assets/fresco_1750245361928.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
@@ -124,12 +124,14 @@ export default function TiglaNobel() {
                   </h2>
                   
                   <div className="prose prose-lg max-w-none">
+                    <h3 className="text-2xl font-bold text-mg-yellow mb-4">
+                      CU PROFIL ÎNALT
+                    </h3>
                     <p className="text-xl leading-relaxed">
-                      <span className="text-mg-yellow font-semibold">Țigla metalică Nobel</span>
-                      <span className="text-white"> este un model cu profil jos, mentenanță ușoară și durată de viață de peste 50 de ani. Este un produs popular din portofoliul Metallic Group, oferind un raport excelent calitate-preț și contribuind la confortul locuinței dumneavoastră. Modelul Nobel este o soluție elegantă și practică, ce se potrivește perfect cu o varietate de stiluri arhitecturale.</span>
+                      <span className="text-white">Țigla metalică Nobel reprezintă o combinație de eleganță, durabilitate și funcționalitate, cu o durată de viață de peste 50 de ani. Acest produs se distinge în oferta Metallic Roof prin calitatea superioară și raportul optim calitate-preț, aducând un plus de confort și stil locuinței dumneavoastră.</span>
                     </p>
                     <p className="text-xl leading-relaxed mt-4">
-                      <span className="text-white">Alegând acest sistem, beneficiați de un acoperiș metalic de calitate, durabil și aspectuos, la un preț accesibil.</span>
+                      <span className="text-white">Modelul Nobel este o alegere inspirată pentru diverse stiluri arhitecturale, oferind un acoperiș metalic de excepție, durabil și cu un aspect rafinat.</span>
                     </p>
                   </div>
                 </div>
