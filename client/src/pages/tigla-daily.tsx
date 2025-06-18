@@ -5,8 +5,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/daily smart_1750235384722.webp";
 import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
-import gardImage from "@assets/gard transparent_1750229118019.png";
-import fereastraImage from "@assets/Untitled design_1750230051391.png";
+import gardImage from "@assets/fresco_1750245361928.webp";
+import fereastraImage from "@assets/lustro_1750245386519.jpg";
 
 // Imagini pentru carousel
 const dailyImages = [
@@ -247,28 +247,15 @@ export default function TiglaDaily() {
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
                     {/* Text - Stânga */}
                     <div className="space-y-6">
-                      <h3 className="text-3xl font-bold text-mg-yellow">
-                        Garduri Metalice de Calitate
-                      </h3>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Gamele MX și DUO oferă soluții complete pentru împrejmuirea proprietății. Cu profile 
-                        tip jaluzea și sisteme de montaj profesionale, gardurile noastre combină funcționalitatea 
-                        cu designul modern pentru protecție și intimitate maximă.
-                      </p>
-                      <div className="space-y-3">
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Design tip jaluzea modern</span>
-                        </div>
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Rezistență și durabilitate</span>
-                        </div>
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Montaj rapid și profesional</span>
-                        </div>
+                      <div>
+                        <h4 className="text-lg text-gray-300 mb-2">Finisaje moderne</h4>
+                        <h3 className="text-3xl font-bold text-mg-yellow">
+                          FRESCO
+                        </h3>
                       </div>
+                      <p className="text-lg text-gray-300 leading-relaxed">
+                        Țigla metalică Daily cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp.
+                      </p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
@@ -295,28 +282,15 @@ export default function TiglaDaily() {
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
                     {/* Text - Stânga */}
                     <div className="space-y-6">
-                      <h3 className="text-3xl font-bold text-mg-yellow">
-                        Ferestre de Mansardă Premium
-                      </h3>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Ferestrele de mansardă oferă luminozitate naturală și ventilație optimă pentru spațiile 
-                        sub acoperiș. Cu tehnologii avansate de izolare și sisteme de deschidere inovatoare, 
-                        produsele noastre transformă mansarda într-un spațiu confortabil și funcțional.
-                      </p>
-                      <div className="space-y-3">
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Luminozitate naturală maximă</span>
-                        </div>
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Izolare termică superioară</span>
-                        </div>
-                        <div className="flex items-center space-x-3">
-                          <i className="fas fa-check text-mg-yellow"></i>
-                          <span className="text-gray-300">Sisteme de deschidere avansate</span>
-                        </div>
+                      <div>
+                        <h4 className="text-lg text-gray-300 mb-2">Finisaje moderne</h4>
+                        <h3 className="text-3xl font-bold text-mg-yellow">
+                          LUSTRO
+                        </h3>
                       </div>
+                      <p className="text-lg text-gray-300 leading-relaxed">
+                        Țigla metalică Daily cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
+                      </p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
