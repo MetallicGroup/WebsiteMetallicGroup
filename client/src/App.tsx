@@ -20,8 +20,8 @@ import TiglaDaily from "./pages/tigla-daily";
 import TiglaDailySmart from "./pages/tigla-daily-smart";
 import TiglaNobel from "./pages/tigla-nobel";
 import TiglaNobelSmart from "./pages/tigla-nobel-smart";
-import TablaCanto from "./pages/tabla-canto";
-import TablaCantoSmart from "./pages/tabla-canto-smart";
+import TablaClickCanto from "./pages/tabla-click-canto";
+import TablaClickCantoSmart from "./pages/tabla-click-canto-smart";
 
 function Router() {
   return (
@@ -42,8 +42,8 @@ function Router() {
       <Route path="/tigla-daily-smart" component={TiglaDailySmart} />
       <Route path="/tigla-nobel" component={TiglaNobel} />
       <Route path="/tigla-nobel-smart" component={TiglaNobelSmart} />
-      <Route path="/tabla-canto" component={TablaCanto} />
-      <Route path="/tabla-canto-smart" component={TablaCantoSmart} />
+      <Route path="/tabla-click-canto" component={TablaClickCanto} />
+      <Route path="/tabla-click-canto-smart" component={TablaClickCantoSmart} />
       <Route component={NotFound} />
     </Switch>
   );
