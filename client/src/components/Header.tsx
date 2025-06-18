@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EnhancedButton } from "./ui/enhanced-button";
+import gardIcon from "@assets/gard transparent_1750229118019.png";
+import tiglaIcon from "@assets/Untitled design_1750230051391.png";
+import tablaIcon from "@assets/Untitled design click_1750230254376.png";
 
 // Componentă NavItem cu efecte vizuale avansate
 const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] }: {
@@ -37,14 +40,38 @@ const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] 
         
         {/* Conținut cu iconițe și text înclinat */}
         <span className="relative z-10 flex items-center space-x-2">
-          <motion.i 
-            className={`${icon} text-mg-yellow`}
-            animate={{ 
-              rotate: isHovered ? [0, -10, 10, 0] : 0,
-              scale: isHovered ? 1.1 : 1 
-            }}
-            transition={{ duration: 0.5 }}
-          />
+          {icon === "gard-custom" ? (
+            <motion.img 
+              src={gardIcon}
+              alt="Gard metalic"
+              className="w-5 h-5 object-contain"
+              animate={{ 
+                rotate: isHovered ? [0, -10, 10, 0] : 0,
+                scale: isHovered ? 1.1 : 1 
+              }}
+              transition={{ duration: 0.5 }}
+            />
+          ) : icon === "tigla-custom" ? (
+            <motion.img 
+              src={tiglaIcon}
+              alt="Tigla metalica"
+              className="w-5 h-5 object-contain"
+              animate={{ 
+                rotate: isHovered ? [0, -10, 10, 0] : 0,
+                scale: isHovered ? 1.1 : 1 
+              }}
+              transition={{ duration: 0.5 }}
+            />
+          ) : (
+            <motion.i 
+              className={`${icon} text-mg-yellow`}
+              animate={{ 
+                rotate: isHovered ? [0, -10, 10, 0] : 0,
+                scale: isHovered ? 1.1 : 1 
+              }}
+              transition={{ duration: 0.5 }}
+            />
+          )}
           <motion.span 
             className={`transform transition-all duration-300 ${isHovered ? 'text-mg-yellow -skew-x-12' : 'text-white'}`}
           >
@@ -159,7 +186,7 @@ export default function Header() {
             <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
             
             <NavItem 
-              icon="fas fa-shield-alt"
+              icon="gard-custom"
               text="Garduri Metalice"
               onClick={() => scrollToSection("garduri")}
               hasDropdown={true}
@@ -173,7 +200,7 @@ export default function Header() {
             <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
             
             <NavItem 
-              icon="fas fa-home"
+              icon="tigla-custom"
               text="Tigla Metalica"
               onClick={() => scrollToSection("tigla")}
               hasDropdown={true}
@@ -188,7 +215,7 @@ export default function Header() {
             <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
             
             <NavItem 
-              icon="fas fa-layer-group"
+              icon="tabla-custom"
               text="Tabla Click"
               onClick={() => scrollToSection("tabla")}
               hasDropdown={true}
