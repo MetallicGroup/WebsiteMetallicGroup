@@ -56,7 +56,7 @@ const dailyImages = [
   dailyImage
 ];
 
-export default function TablaClickCanto() {
+function TablaClickCanto() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState("tigla");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -689,3 +689,5 @@ export default function TablaClickCanto() {
     </div>
   );
 }
+
+export default TablaClickCanto;
