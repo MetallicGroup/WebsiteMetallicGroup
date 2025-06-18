@@ -241,14 +241,13 @@ export default function Header() {
             
             <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
             
-            {/* Buton Contact Special */}
+            {/* Buton Oferta Special */}
             <EnhancedButton
-              onClick={() => scrollToSection("contact")}
+              onClick={() => window.open("https://app.metallicgroup.ro", "_blank")}
               variant="primary"
               size="md"
-              icon="fas fa-phone"
             >
-              Contact
+              Fă-ți singur oferta
             </EnhancedButton>
           </motion.div>
 
@@ -298,10 +297,10 @@ export default function Header() {
                   Tabla Click
                 </button>
                 <button
-                  onClick={() => scrollToSection("contact")}
+                  onClick={() => window.open("https://app.metallicgroup.ro", "_blank")}
                   className="bg-mg-yellow text-mg-black px-6 py-2 rounded-lg font-bold hover:bg-yellow-300 transition-colors text-left w-fit"
                 >
-                  Contact
+                  Fă-ți singur oferta
                 </button>
               </div>
             </motion.div>
