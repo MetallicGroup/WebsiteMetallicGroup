@@ -22,10 +22,10 @@ export default function Partnerships() {
     <section className="py-20 relative bg-cover bg-center overflow-hidden">
       {/* Background with blur and opacity */}
       <div 
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center opacity-20"
         style={{ backgroundImage: `url(${fenceBackground})` }}
       />
-      <div className="absolute inset-0 backdrop-blur-sm bg-mg-black/70" />
+      <div className="absolute inset-0 backdrop-blur-sm bg-black/60" />
       
       {/* Content */}
       <div className="relative z-10">
