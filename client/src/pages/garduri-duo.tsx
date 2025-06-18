@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 // MX 15 DUO Images
@@ -134,14 +135,16 @@ export default function GarduriDuo() {
               </div>
               
               <div className="pt-6">
-                <EnhancedButton
-                  variant="primary"
-                  size="lg"
-                  icon="fas fa-eye"
-                  className="px-8"
-                >
-                  VEZI MODEL
-                </EnhancedButton>
+                <Link href="/gard-mx-15-duo">
+                  <EnhancedButton
+                    variant="primary"
+                    size="lg"
+                    icon="fas fa-eye"
+                    className="px-8"
+                  >
+                    VEZI MODEL
+                  </EnhancedButton>
+                </Link>
               </div>
             </motion.div>
             
@@ -248,14 +251,16 @@ export default function GarduriDuo() {
               </div>
               
               <div className="pt-6">
-                <EnhancedButton
-                  variant="primary"
-                  size="lg"
-                  icon="fas fa-eye"
-                  className="px-8"
-                >
-                  VEZI MODEL
-                </EnhancedButton>
+                <Link href="/gard-mx-25-duo">
+                  <EnhancedButton
+                    variant="primary"
+                    size="lg"
+                    icon="fas fa-eye"
+                    className="px-8"
+                  >
+                    VEZI MODEL
+                  </EnhancedButton>
+                </Link>
               </div>
             </motion.div>
           </div>
@@ -289,14 +294,16 @@ export default function GarduriDuo() {
               </div>
               
               <div className="pt-6">
-                <EnhancedButton
-                  variant="primary"
-                  size="lg"
-                  icon="fas fa-eye"
-                  className="px-8"
-                >
-                  VEZI MODEL
-                </EnhancedButton>
+                <Link href="/gard-mx-60-duo">
+                  <EnhancedButton
+                    variant="primary"
+                    size="lg"
+                    icon="fas fa-eye"
+                    className="px-8"
+                  >
+                    VEZI MODEL
+                  </EnhancedButton>
+                </Link>
               </div>
             </motion.div>
             
