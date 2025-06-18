@@ -7,6 +7,20 @@ import dailyImage from "@assets/daily smart_1750235384722.webp";
 import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
 import gardImage from "@assets/fresco_1750245361928.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
+import briliant1 from "@assets/2018910840_1750245505500.webp";
+import briliant2 from "@assets/3124236375_1750245505510.webp";
+import briliant3 from "@assets/1251305845_1750245505510.webp";
+import briliant4 from "@assets/942104280_1750245505510.webp";
+import briliant5 from "@assets/3941219289_1750245505510.webp";
+
+// Imagini pentru carousel finisaj BRILIANT
+const briliantImages = [
+  briliant1,
+  briliant2,
+  briliant3,
+  briliant4,
+  briliant5
+];
 
 // Imagini pentru carousel
 const dailyImages = [
@@ -309,6 +323,98 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
+
+      {/* Secțiunea Finisaj BRILIANT */}
+      <section className="py-20 bg-mg-black">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            {/* Text Content */}
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-8">
+                FINISAJ BRILIANT
+              </h2>
+              <div className="max-w-4xl mx-auto">
+                <p className="text-xl text-gray-300 leading-relaxed">
+                  Țigla metalică Daily cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu. Grosimea disponibilă pentru acest finisaj este de 0.60 mm. Această combinație asigură rezistența și durabilitatea acoperișului, oferindu-i o durată de viață de peste 50 de ani.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Carousel Continuu */}
+            <div className="relative overflow-hidden">
+              {/* Efect de fade la marginile carouselului */}
+              <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-mg-black to-transparent z-10"></div>
+              <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-mg-black to-transparent z-10"></div>
+              
+              {/* Container pentru carousel cu animație CSS */}
+              <style jsx>{`
+                @keyframes scroll {
+                  0% {
+                    transform: translateX(0);
+                  }
+                  100% {
+                    transform: translateX(-50%);
+                  }
+                }
+                .carousel-scroll {
+                  animation: scroll 20s linear infinite;
+                }
+              `}</style>
+              
+              <div className="flex space-x-8 carousel-scroll">
+                {/* Prima serie de imagini */}
+                {briliantImages.map((image, index) => (
+                  <motion.div
+                    key={`first-${index}`}
+                    className="flex-shrink-0 w-80"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <div className="relative group">
+                      <img
+                        src={image}
+                        alt={`Țiglă BRILIANT ${index + 1}`}
+                        className="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-black/30 via-transparent to-mg-black/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </motion.div>
+                ))}
+                
+                {/* A doua serie de imagini pentru loop continuu */}
+                {briliantImages.map((image, index) => (
+                  <motion.div
+                    key={`second-${index}`}
+                    className="flex-shrink-0 w-80"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <div className="relative group">
+                      <img
+                        src={image}
+                        alt={`Țiglă BRILIANT ${index + 1}`}
+                        className="w-full h-64 object-cover rounded-xl transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-mg-black/30 via-transparent to-mg-black/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
