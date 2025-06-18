@@ -4,7 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import dailyImage from "@assets/hero_1750272098810.webp";
-import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
+import tiglaImage from "@assets/briliant_1750272131871.webp";
 import gardImage from "@assets/fresco_1750245361928.webp";
 import fereastraImage from "@assets/lustro_1750245386519.jpg";
 import briliant1 from "@assets/2018910840_1750245505500.webp";
@@ -277,9 +277,7 @@ function TablaClickCantoSmart() {
                           BRILIANT
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Tablă click Canto Smart cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">Tabla Click Canto SMART cu finisaj BRILIANT aduce un plus de eleganță și rafinament acoperișului dumneavoastră. Finisajul său lucios și strălucitor sporește estetica acoperișului, oferind în același timp o rezistență deosebită la factorii de mediu.</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
