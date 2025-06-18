@@ -349,7 +349,6 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj BRILIANT */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -427,7 +426,6 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj FRESCO */}
       <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4">
@@ -503,7 +501,6 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj LUSTRO */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -585,9 +582,8 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea GAMA NOASTRĂ - AVANTAJE */}
-      <section className="py-20 bg-gray-800">
+      <section className="py-20 bg-[#000000]">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             {/* Header */}
@@ -668,7 +664,6 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
-
       <Footer />
     </div>
   );
