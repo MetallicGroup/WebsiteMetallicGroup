@@ -328,9 +328,9 @@ export default function TiglaNobel() {
                           LUSTRO
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">
-                        Țigla metalică Nobel cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
-                      </p>
+                      <p className="text-lg text-gray-300 leading-relaxed">Pentru cei care caută un acoperiș care să radieze eleganță și rafinament, NOBEL cu finisaj LUSTRO este soluția ideală. Acest finisaj, cu o grosime de 0,50 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect lucios și luxos.
+
+</p>
                     </div>
                     
                     {/* Imagine - Dreapta */}
