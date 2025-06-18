@@ -1,6 +1,104 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// Componentă NavItem cu efecte vizuale avansate
+const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] }: {
+  icon: string;
+  text: string;
+  onClick: () => void;
+  hasDropdown?: boolean;
+  dropdownItems?: Array<{ text: string; onClick: () => void }>;
+}) => {
+  const [isHovered, setIsHovered] = useState(false);
+  
+  return (
+    <div 
+      className="relative group"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <motion.button 
+        onClick={onClick}
+        className="relative px-4 py-2 text-white font-medium overflow-hidden"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+      >
+        {/* Background animat */}
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-r from-mg-yellow/20 to-mg-yellow/10 rounded-lg"
+          initial={{ scale: 0, rotate: -12 }}
+          animate={{ 
+            scale: isHovered ? 1 : 0,
+            rotate: isHovered ? 0 : -12 
+          }}
+          transition={{ duration: 0.3, ease: "backOut" }}
+        />
+        
+        {/* Conținut cu iconițe și text înclinat */}
+        <span className="relative z-10 flex items-center space-x-2">
+          <motion.i 
+            className={`${icon} text-mg-yellow`}
+            animate={{ 
+              rotate: isHovered ? [0, -10, 10, 0] : 0,
+              scale: isHovered ? 1.1 : 1 
+            }}
+            transition={{ duration: 0.5 }}
+          />
+          <motion.span 
+            className={`transform transition-all duration-300 ${isHovered ? 'text-mg-yellow -skew-x-12' : 'text-white'}`}
+          >
+            {text}
+          </motion.span>
+        </span>
+        
+        {/* Underline animat */}
+        <motion.div
+          className="absolute bottom-0 left-0 h-0.5 bg-mg-yellow"
+          initial={{ width: 0 }}
+          animate={{ width: isHovered ? '100%' : 0 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+        />
+        
+        {/* Glow effect */}
+        <motion.div
+          className="absolute inset-0 bg-mg-yellow/20 rounded-lg blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: isHovered ? 1 : 0 }}
+          transition={{ duration: 0.3 }}
+        />
+      </motion.button>
+      
+      {/* Dropdown animat */}
+      {hasDropdown && (
+        <AnimatePresence>
+          {isHovered && (
+            <motion.div
+              className="absolute top-full left-0 w-56 py-3 mt-2 bg-mg-black/95 backdrop-blur-sm rounded-xl shadow-2xl border border-mg-yellow/20"
+              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+            >
+              {dropdownItems.map((item, index) => (
+                <motion.button
+                  key={index}
+                  onClick={item.onClick}
+                  className="block w-full text-left px-4 py-3 text-sm text-white hover:bg-mg-yellow/10 hover:text-mg-yellow transition-all duration-200 group/item"
+                  whileHover={{ x: 5 }}
+                >
+                  <span className="transform group-hover/item:-skew-x-6 transition-transform duration-200 inline-block">
+                    {item.text}
+                  </span>
+                </motion.button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
+    </div>
+  );
+};
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -46,185 +144,128 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <motion.div 
-            className="hidden md:flex items-center space-x-8"
+            className="hidden md:flex items-center space-x-2"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className="relative group">
-              <button 
-                onClick={() => scrollToSection("despre")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
-              >
-                Despre noi
-              </button>
-            </div>
-            <div className="relative group">
-              <button 
-                onClick={() => scrollToSection("garduri")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
-              >
-                Garduri Metalice
-              </button>
-              <div className="absolute top-full left-0 w-48 py-2 mt-2 bg-mg-gray rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-                <button 
-                  onClick={() => scrollToSection("casetate")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  CASETATE
-                </button>
-                <button 
-                  onClick={() => scrollToSection("duo")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  DUO
-                </button>
-                <button 
-                  onClick={() => scrollToSection("mx")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  MX
-                </button>
-              </div>
-            </div>
-            <div className="relative group">
-              <button 
-                onClick={() => scrollToSection("tigla")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
-              >
-                Tigla Metalica
-              </button>
-              <div className="absolute top-full left-0 w-48 py-2 mt-2 bg-mg-gray rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-                <button 
-                  onClick={() => scrollToSection("daily")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  DAILY
-                </button>
-                <button 
-                  onClick={() => scrollToSection("daily-smart")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  DAILY SMART
-                </button>
-                <button 
-                  onClick={() => scrollToSection("nobel")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  NOBEL
-                </button>
-                <button 
-                  onClick={() => scrollToSection("nobel-smart")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  NOBEL SMART
-                </button>
-              </div>
-            </div>
-            <div className="relative group">
-              <button 
-                onClick={() => scrollToSection("tabla")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
-              >
-                Tabla Click
-              </button>
-              <div className="absolute top-full left-0 w-48 py-2 mt-2 bg-mg-gray rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-                <button 
-                  onClick={() => scrollToSection("canto")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  CANTO
-                </button>
-                <button 
-                  onClick={() => scrollToSection("canto-smart")}
-                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
-                >
-                  CANTO SMART
-                </button>
-              </div>
-            </div>
-            <div className="relative group">
-              <button 
-                onClick={() => scrollToSection("contact")}
-                className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium menu-item-hover py-2"
-              >
-                Contact
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Phone Number */}
-          <motion.div 
-            className="hidden md:flex items-center"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <a 
-              href="tel:+40721234567" 
-              className="flex items-center space-x-2 bg-mg-yellow text-mg-black px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 hover:scale-105 transition-all duration-300 phone-button-pulse"
+            <NavItem 
+              icon="fas fa-users"
+              text="Despre noi"
+              onClick={() => scrollToSection("despre")}
+            />
+            
+            <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
+            
+            <NavItem 
+              icon="fas fa-shield-alt"
+              text="Garduri Metalice"
+              onClick={() => scrollToSection("garduri")}
+              hasDropdown={true}
+              dropdownItems={[
+                { text: "CASETATE", onClick: () => scrollToSection("casetate") },
+                { text: "DUO", onClick: () => scrollToSection("duo") },
+                { text: "MX", onClick: () => scrollToSection("mx") }
+              ]}
+            />
+            
+            <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
+            
+            <NavItem 
+              icon="fas fa-home"
+              text="Tigla Metalica"
+              onClick={() => scrollToSection("tigla")}
+              hasDropdown={true}
+              dropdownItems={[
+                { text: "DAILY", onClick: () => scrollToSection("daily") },
+                { text: "DAILY SMART", onClick: () => scrollToSection("daily-smart") },
+                { text: "NOBEL", onClick: () => scrollToSection("nobel") },
+                { text: "NOBEL SMART", onClick: () => scrollToSection("nobel-smart") }
+              ]}
+            />
+            
+            <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
+            
+            <NavItem 
+              icon="fas fa-layer-group"
+              text="Tabla Click"
+              onClick={() => scrollToSection("tabla")}
+              hasDropdown={true}
+              dropdownItems={[
+                { text: "MC 105 CASETAT", onClick: () => scrollToSection("mc105") },
+                { text: "MC 110 CASETAT", onClick: () => scrollToSection("mc110") },
+                { text: "MC 120 CASETAT", onClick: () => scrollToSection("mc120") }
+              ]}
+            />
+            
+            <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
+            
+            {/* Buton Contact Special */}
+            <motion.button 
+              onClick={() => scrollToSection("contact")}
+              className="relative bg-mg-yellow text-mg-black px-6 py-2 rounded-lg font-bold overflow-hidden group"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <i className="fas fa-phone"></i>
-              <span>0721 234 567</span>
-            </a>
+              <span className="relative z-10 flex items-center space-x-2 transform group-hover:-skew-x-12 transition-transform duration-300">
+                <i className="fas fa-phone"></i>
+                <span>Contact</span>
+              </span>
+              <div className="absolute inset-0 bg-yellow-300 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            </motion.button>
           </motion.div>
 
-          {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden text-white text-2xl"
+          {/* Mobile menu button */}
+          <motion.button
+            className="md:hidden text-white"
             onClick={toggleMenu}
+            whileTap={{ scale: 0.95 }}
           >
-            <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
-          </button>
+            <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'} text-xl`}></i>
+          </motion.button>
         </nav>
 
-        {/* Mobile Menu */}
+        {/* Mobile Navigation */}
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
-              className="md:hidden bg-mg-gray border-t border-mg-yellow/20"
+              className="md:hidden py-4 border-t border-mg-yellow/20"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
             >
-              <div className="py-4 space-y-4">
-                <button 
+              <div className="flex flex-col space-y-4">
+                <button
                   onClick={() => scrollToSection("despre")}
-                  className="block w-full text-left px-4 py-2 text-white hover:text-mg-yellow transition-colors"
+                  className="text-white hover:text-mg-yellow transition-colors text-left"
                 >
-                  Despre Noi
+                  Despre noi
                 </button>
-                <button 
+                <button
                   onClick={() => scrollToSection("garduri")}
-                  className="block w-full text-left px-4 py-2 text-white hover:text-mg-yellow transition-colors"
+                  className="text-white hover:text-mg-yellow transition-colors text-left"
                 >
                   Garduri Metalice
                 </button>
-                <button 
+                <button
                   onClick={() => scrollToSection("tigla")}
-                  className="block w-full text-left px-4 py-2 text-white hover:text-mg-yellow transition-colors"
+                  className="text-white hover:text-mg-yellow transition-colors text-left"
                 >
-                  Țiglă Metalică
+                  Tigla Metalica
                 </button>
-                <button 
+                <button
                   onClick={() => scrollToSection("tabla")}
-                  className="block w-full text-left px-4 py-2 text-white hover:text-mg-yellow transition-colors"
+                  className="text-white hover:text-mg-yellow transition-colors text-left"
                 >
-                  Tablă Click
+                  Tabla Click
                 </button>
-                <button 
+                <button
                   onClick={() => scrollToSection("contact")}
-                  className="block w-full text-left px-4 py-2 text-white hover:text-mg-yellow transition-colors"
+                  className="bg-mg-yellow text-mg-black px-6 py-2 rounded-lg font-bold hover:bg-yellow-300 transition-colors text-left w-fit"
                 >
                   Contact
                 </button>
-                <a 
-                  href="tel:+40721234567" 
-                  className="block px-4 py-2 bg-mg-yellow text-mg-black rounded-lg font-bold text-center"
-                >
-                  <i className="fas fa-phone mr-2"></i>0721 234 567
-                </a>
               </div>
             </motion.div>
           )}
