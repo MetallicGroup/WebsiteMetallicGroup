@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import anpcLogo from "@assets/Untitled de2sign_1750243739245.png";
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -203,19 +204,34 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        {/* Copyright */}
+        {/* Copyright with ANPC Logo */}
         <motion.div 
-          className="border-t border-mg-yellow/20 pt-8 text-center"
+          className="border-t border-mg-yellow/20 pt-8"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <p className="text-gray-400">
-            &copy; 2024 Metallic Group. Toate drepturile rezervate. | 
-            <a href="#" className="hover:text-mg-yellow transition-colors ml-1">Politica de Confidențialitate</a> | 
-            <a href="#" className="hover:text-mg-yellow transition-colors ml-1">Termeni și Condiții</a>
-          </p>
+          <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+            {/* ANPC Logo - Left side */}
+            <div className="flex-shrink-0">
+              <img 
+                src={anpcLogo} 
+                alt="ANPC - Soluționarea alternativă a litigiilor" 
+                className="h-12 w-auto opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
+                onClick={() => window.open("https://anpc.ro", "_blank")}
+              />
+            </div>
+            
+            {/* Copyright text - Center/Right */}
+            <div className="text-center md:text-right">
+              <p className="text-gray-400">
+                &copy; 2024 Metallic Group. Toate drepturile rezervate. | 
+                <a href="#" className="hover:text-mg-yellow transition-colors ml-1">Politica de Confidențialitate</a> | 
+                <a href="#" className="hover:text-mg-yellow transition-colors ml-1">Termeni și Condiții</a>
+              </p>
+            </div>
+          </div>
         </motion.div>
       </div>
     </footer>
