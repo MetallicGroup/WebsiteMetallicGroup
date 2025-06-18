@@ -119,16 +119,17 @@ export default function TiglaDailySmart() {
                 transition={{ duration: 0.8 }}
               >
                 <div className="space-y-6">
-                  <h2 className="text-4xl font-bold text-mg-yellow">CU PROFIL JOS SAU MIC
-</h2>
+                  <h2 className="text-4xl font-bold text-mg-yellow">
+                    ȚIGLĂ METALICĂ DAILY SMART
+                  </h2>
                   
                   <div className="prose prose-lg max-w-none">
                     <p className="text-xl leading-relaxed">
                       <span className="text-mg-yellow font-semibold">Țigla metalică Daily Smart</span>
-                      <span className="text-white"> este un model cu profil jos, mentenanță ușoară și durată de viață de peste 50 de ani. Este un produs popular din portofoliul Metallic Group, oferind un raport excelent calitate-preț și contribuind la confortul locuinței dumneavoastră. Modelul Daily Smart este o soluție elegantă și practică, ce se potrivește perfect cu o varietate de stiluri arhitecturale.</span>
+                      <span className="text-white">, o alegere inteligentă care îmbină estetică cu funcționalitatea pentru acoperișul dumneavoastră. Acest produs de top este rezultatul unei tehnologii avansate și a unui design inovator, oferindu-vă o soluție de acoperiș care nu numai că arată bine, dar este și construită să dureze.</span>
                     </p>
                     <p className="text-xl leading-relaxed mt-4">
-                      <span className="text-white">Alegând acest sistem, beneficiați de un acoperiș metalic de calitate, durabil și aspectuos, la un preț accesibil.</span>
+                      <span className="text-white">Țigla metalică Daily Smart este mai mult decât o simplă țiglă – este o promisiune de durabilitate și calitate. Cu o garanție de 50 de ani, puteți fi siguri că ați făcut o investiție inteligentă pentru viitor.</span>
                     </p>
                   </div>
                 </div>
