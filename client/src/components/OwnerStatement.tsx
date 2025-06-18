@@ -84,7 +84,7 @@ export default function OwnerStatement() {
           variants={warpVariants}
           initial="hidden"
           animate={isVisible ? "visible" : "hidden"}
-          className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto"
+          className="grid lg:grid-cols-6 gap-12 items-center max-w-7xl mx-auto"
           style={{
             perspective: "1000px",
             transformStyle: "preserve-3d"
@@ -93,7 +93,7 @@ export default function OwnerStatement() {
           {/* Image Section */}
           <motion.div
             variants={imageWarpVariants}
-            className="relative"
+            className="relative lg:col-span-2"
             style={{ transformStyle: "preserve-3d" }}
           >
             {/* Glow effect behind image */}
@@ -152,74 +152,66 @@ export default function OwnerStatement() {
           {/* Text Section */}
           <motion.div
             variants={textWarpVariants}
-            className="space-y-8"
+            className="space-y-6 lg:col-span-4"
             style={{ transformStyle: "preserve-3d" }}
           >
-            {/* Main heading with special effects */}
-            <motion.h2
-              className="text-3xl lg:text-4xl font-bold text-mg-yellow leading-tight"
-              whileInView={{
-                backgroundPosition: ["0%", "100%"],
+            {/* Content text as one continuous block */}
+            <motion.div
+              className="text-gray-300 text-base leading-relaxed space-y-5"
+              initial={{ opacity: 0, x: 50, rotateX: -10 }}
+              animate={isVisible ? { 
+                opacity: 1, 
+                x: 0, 
+                rotateX: 0 
+              } : { 
+                opacity: 0, 
+                x: 50, 
+                rotateX: -10 
               }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                repeatType: "reverse"
+              transition={{ 
+                delay: 0.8, 
+                duration: 0.8,
+                ease: "easeOut"
               }}
-              style={{
-                background: "linear-gradient(45deg, #e6b200, #ffd700, #e6b200)",
-                backgroundSize: "300% 300%",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
+              whileHover={{
+                x: 10,
+                color: "#f3f4f6",
+                transition: { duration: 0.3 }
               }}
             >
-              NE ANGAJĂM SĂ OFERIM UN SERVICIU DE EXCEPȚIE
-            </motion.h2>
-
-            {/* Subtitle */}
-            <motion.p
-              className="text-xl text-gray-300 font-medium"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-            >
-              DE LA MOMENTUL CONSULTĂRII INIȚIALE PÂNĂ LA INSTALAREA FINALĂ ȘI DINCOLO DE ACEASTA.
-            </motion.p>
-
-            {/* Content paragraphs with staggered animation */}
-            <div className="space-y-6">
-              {[
-                "Sistemul de învelitori, de exemplu, este mai mult decât un simplu material de acoperiș. Este rezultatul a ani de cercetare și dezvoltare, conceput pentru a oferi o performanță de neegalat în ceea ce privește durabilitatea și rezistența la intemperii.",
-                "Dar nu ne oprim aici. Continuăm să inovăm și să îmbunătățim produsele noastre, pentru a ne asigura că fiecare familie poate avea încredere în acoperișul lor, an după an.",
-                "Aceasta este promisiunea noastră pentru fiecare client Metallic Group – un produs sigur, durabil și de înaltă calitate, care transformă orice casă într-un cămin."
-              ].map((paragraph, index) => (
-                <motion.p
-                  key={index}
-                  className="text-gray-300 text-lg leading-relaxed"
-                  initial={{ opacity: 0, x: 50, rotateX: -10 }}
-                  animate={isVisible ? { 
-                    opacity: 1, 
-                    x: 0, 
-                    rotateX: 0 
-                  } : { 
-                    opacity: 0, 
-                    x: 50, 
-                    rotateX: -10 
-                  }}
-                  transition={{ 
-                    delay: 1 + (index * 0.2), 
-                    duration: 0.8,
-                    ease: "easeOut"
-                  }}
-                  whileHover={{
-                    x: 10,
-                    color: "#f3f4f6",
-                    transition: { duration: 0.3 }
-                  }}
-                />
-              ))}
-            </div>
+              <motion.h2
+                className="text-2xl lg:text-3xl font-bold text-mg-yellow leading-tight mb-5"
+                whileInView={{
+                  backgroundPosition: ["0%", "100%"],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  repeatType: "reverse"
+                }}
+                style={{
+                  background: "linear-gradient(45deg, #e6b200, #ffd700, #e6b200)",
+                  backgroundSize: "300% 300%",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                NE ANGAJĂM SĂ OFERIM UN SERVICIU DE EXCEPȚIE. DE LA MOMENTUL CONSULTĂRII INIȚIALE PÂNĂ LA INSTALAREA FINALĂ ȘI DINCOLO DE ACEASTA.
+              </motion.h2>
+              
+              <p className="text-xl">
+                Sistemul de învelitori, de exemplu, este mai mult decât un simplu material de acoperiș. Este rezultatul a ani de cercetare și dezvoltare, conceput pentru a oferi o performanță de neegalat în ceea ce privește durabilitatea și rezistența la intemperii.
+              </p>
+              
+              <p className="text-xl">
+                Dar nu ne oprim aici. Continuăm să inovăm și să îmbunătățim produsele noastre, pentru a ne asigura că fiecare familie poate avea încredere în acoperișul lor, an după an.
+              </p>
+              
+              <p className="text-xl">
+                Aceasta este promisiunea noastră pentru fiecare client Metallic Group – un produs sigur, durabil și de înaltă calitate, care transformă orice casă într-un cămin.
+              </p>
+            </motion.div>
 
             {/* Signature or emphasis element */}
             <motion.div
