@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Play } from "lucide-react";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [showPlayButton, setShowPlayButton] = useState(true);
   
   const scrollToContact = () => {
     const element = document.getElementById("contact");
@@ -11,34 +14,44 @@ export default function Hero() {
     }
   };
 
+  const handlePlayVideo = async () => {
+    const video = videoRef.current;
+    if (video) {
+      try {
+        await video.play();
+        setVideoPlaying(true);
+        setShowPlayButton(false);
+        console.log('Video started playing manually');
+      } catch (error) {
+        console.error('Manual video play failed:', error);
+        setShowPlayButton(true);
+      }
+    }
+  };
+
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
-      // Forțează redarea videoclipului
-      const playVideo = async () => {
+      const tryAutoPlay = async () => {
         try {
+          video.muted = true;
           await video.play();
-          console.log('Video playing successfully');
-          const fallback = document.getElementById('hero-fallback');
-          if (fallback) {
-            fallback.style.display = 'none';
-          }
+          setVideoPlaying(true);
+          setShowPlayButton(false);
+          console.log('Auto-play successful');
         } catch (error) {
-          console.error('Video play failed:', error);
-          const fallback = document.getElementById('hero-fallback');
-          if (fallback) {
-            fallback.style.display = 'block';
-            video.style.display = 'none';
-          }
+          console.log('Auto-play blocked, showing play button');
+          setShowPlayButton(true);
+          setVideoPlaying(false);
         }
       };
 
-      video.addEventListener('loadeddata', playVideo);
-      video.addEventListener('canplay', playVideo);
+      video.addEventListener('loadeddata', tryAutoPlay);
+      video.addEventListener('canplaythrough', tryAutoPlay);
       
-      // Încearcă să redea videoclipul imediat
+      // Try immediate autoplay if video is ready
       if (video.readyState >= 3) {
-        playVideo();
+        tryAutoPlay();
       }
     }
   }, []);
@@ -49,20 +62,12 @@ export default function Hero() {
       <video 
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover z-0"
-        autoPlay={true}
         muted={true}
         loop={true}
         playsInline={true}
         preload="auto"
         controls={false}
-        style={{ display: 'block' }}
-        onLoadedMetadata={() => {
-          const video = videoRef.current;
-          if (video) {
-            video.currentTime = 0;
-            video.play().catch(console.error);
-          }
-        }}
+        style={{ display: videoPlaying ? 'block' : 'none' }}
       >
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
@@ -72,10 +77,21 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0" 
         style={{
           backgroundImage: "url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80')",
-          display: 'none'
+          display: videoPlaying ? 'none' : 'block'
         }}
       ></div>
       <div className="absolute inset-0 bg-mg-black/60"></div>
+
+      {/* Play button for manual video start */}
+      {showPlayButton && (
+        <button
+          onClick={handlePlayVideo}
+          className="absolute top-4 right-4 z-20 bg-mg-yellow hover:bg-mg-yellow/90 text-mg-black p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+          title="Redă videoclipul de fundal"
+        >
+          <Play size={24} fill="currentColor" />
+        </button>
+      )}
 
       <div className="container mx-auto px-4 text-center relative z-10">
         <div className="max-w-5xl mx-auto space-y-8">
