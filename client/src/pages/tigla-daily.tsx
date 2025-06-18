@@ -586,6 +586,89 @@ export default function TiglaDaily() {
         </div>
       </section>
 
+      {/* Secțiunea GAMA NOASTRĂ - AVANTAJE */}
+      <section className="py-20 bg-gray-800">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-4">
+                GAMA NOASTRĂ
+              </h2>
+              <h3 className="text-3xl md:text-4xl font-bold text-white mb-8">
+                AVANTAJE
+              </h3>
+              <div className="max-w-4xl mx-auto">
+                <p className="text-xl text-gray-300 leading-relaxed">
+                  Indiferent de stilul arhitectural al casei tale sau de cerințele specifice pe care le ai în ceea ce privește acoperișul, suntem siguri că vei găsi produsul perfect în portofoliul nostru.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Grid cu avantajele */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {[
+                {
+                  title: "Design elegant",
+                  description: "Potrivit pentru diverse stiluri arhitecturale"
+                },
+                {
+                  title: "Durabilitate impresionantă",
+                  description: "Cu o durată de viață de peste 50 de ani"
+                },
+                {
+                  title: "Rezistență excepțională",
+                  description: "La coroziune și factori atmosferici"
+                },
+                {
+                  title: "Greutate redusă",
+                  description: "Datorită profilului cu o înălțime mai mică"
+                },
+                {
+                  title: "Varietate de finisaje",
+                  description: "Pentru a se potrivi cu orice stil de casă"
+                },
+                {
+                  title: "Grosime optimizată",
+                  description: "De la 0,45 - 0,60 mm, asigurând rezistență sporită"
+                },
+                {
+                  title: "Sistem de clipsare eficient",
+                  description: "Pentru o montare rapidă și sigură"
+                },
+                {
+                  title: "Rezistență la decolorare",
+                  description: "Datorită oțelului de calitate superioară"
+                }
+              ].map((avantaj, index) => (
+                <motion.div
+                  key={index}
+                  className="bg-mg-black p-6 rounded-xl border border-mg-yellow/20 hover:border-mg-yellow/50 transition-all duration-300 group"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <div className="h-2 w-16 bg-mg-yellow rounded-full mb-4 group-hover:w-20 transition-all duration-300"></div>
+                  <h4 className="text-xl font-bold text-white mb-3 group-hover:text-mg-yellow transition-colors duration-300">
+                    {avantaj.title}
+                  </h4>
+                  <p className="text-gray-300 leading-relaxed">
+                    {avantaj.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
