@@ -3,36 +3,39 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const fencingModels = [
   {
-    id: "mx60",
-    name: "MX60 DUO",
-    description: "Design modern cu profile duble, oferind maximum de rezistență și aspect estetic premium.",
+    id: "casetate",
+    name: "CASETATE",
+    description: "Garduri metalice cu profil casetat, oferind o soluție robustă și estetică pentru orice tip de proprietate.",
     image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
     features: [
-      "Înălțime: 1.5m - 2.5m",
-      "Material: Oțel galvanizat",
-      "Garanție: 15 ani"
+      "Profil casetat rezistent",
+      "Design modern și elegant",
+      "Montaj rapid și eficient",
+      "Rezistență superioară la intemperii"
     ]
   },
   {
-    id: "mx15",
-    name: "MX15",
-    description: "Soluție economică cu design minimalist, perfectă pentru spații rezidențiale.",
+    id: "duo",
+    name: "DUO",
+    description: "Garduri metalice tip jaluzea din gama DUO, combinând funcționalitatea cu aspectul estetic contemporan.",
     image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
     features: [
-      "Înălțime: 1.2m - 2.0m",
-      "Material: Oțel galvanizat",
-      "Garanție: 10 ani"
+      "Sistem tip jaluzea",
+      "Ventilație optimă",
+      "Aspect modern și discret",
+      "Durabilitate excepțională"
     ]
   },
   {
-    id: "mx25",
-    name: "MX25",
-    description: "Design premium cu elemente decorative, ideal pentru proprietăți de lux.",
+    id: "mx",
+    name: "MX",
+    description: "Garduri metalice tip jaluzea din gama MX, soluția perfectă pentru intimitate și protecție completă.",
     image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
     features: [
-      "Înălțime: 1.8m - 3.0m",
-      "Material: Oțel galvanizat",
-      "Garanție: 20 ani"
+      "Intimitate completă",
+      "Protecție maximă",
+      "Design premium",
+      "Calitate superioară"
     ]
   }
 ];

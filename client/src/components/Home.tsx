@@ -4,6 +4,7 @@ import MetalFencing from "./MetalFencing";
 import MissionStatement from "./MissionStatement";
 import Partnerships from "./Partnerships";
 import MetalRoofing from "./MetalRoofing";
+import TablaClick from "./TablaClick";
 import Statistics from "./Statistics";
 import ProfessionalServices from "./ProfessionalServices";
 import Testimonials from "./Testimonials";
@@ -18,6 +19,7 @@ export default function Home() {
       <MissionStatement />
       <Partnerships />
       <MetalRoofing />
+      <TablaClick />
       <Statistics />
       <ProfessionalServices />
       <Testimonials />

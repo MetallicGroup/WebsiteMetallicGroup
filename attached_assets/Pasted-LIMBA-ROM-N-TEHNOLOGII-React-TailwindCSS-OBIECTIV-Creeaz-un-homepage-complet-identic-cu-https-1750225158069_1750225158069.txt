@@ -1,0 +1,146 @@
+LIMBA: ROMÂNĂ
+TEHNOLOGII: React + TailwindCSS
+OBIECTIV: Creează un homepage complet identic cu https://metallicgroup.ro – păstrează aceleași secțiuni, text, structură, meniu cu hover, video background, paletă de culori, fonturi și stiluri vizuale.
+NUME SITE: Metallic Group
+STRUCTURĂ GENERALĂ:
+
+🔹 1. HEADER STICKY cu meniul complet
+Logo stânga sus.
+
+Meniu orizontal cu următoarele elemente:
+
+Despre noi
+
+Garduri metalice (cu submeniu la hover)
+
+Țiglă metalică
+
+Tablă Click
+
+Contact
+
+În colțul din dreapta sus: icon cu telefon și meniu hamburger mobil.
+
+Fonturi albe pe fundal negru. Hover cu subliniere și linii fine animate.
+
+🔹 2. VIDEO HERO SECTION
+Fundal video autoplay, fără sunet.
+
+Text central mare:
+
+Titlu mic: BUN VENIT ÎN PREZENT!
+
+Titlu mare: SOLUȚIILE MODERNE DE LA METALLIC GROUP PENTRU UN CĂMIN CONFORTABIL ȘI PROTEJAT
+
+Subtext alb: descrierea completă a companiei (vezi PDF, paragraful cu “Cu o gamă diversificată...”)
+
+Buton galben: CONTACTEAZĂ-NE
+
+🔹 3. SECTIUNE GARDURI METALICE
+Titlu central: GARDURI METALICE (galben)
+
+Text alb: descriere cuvânt cu cuvânt din PDF (paragraful introductiv)
+
+3 coloane cu modele:
+
+MX 15 DUO
+
+MX 25 DUO
+
+MC 105 Casetat
+
+Fiecare are buton galben: VEZI DETALII
+
+🔹 4. SECTIUNE MANIFEST / MISIUNE
+Citat mare: "Scopul nostru este de a aduce în întâmpinarea clienților noștri cele mai bune soluții pentru locuința lor"
+
+3 beneficii animate cu iconuri galbene:
+
+rezistent la intemperii
+
+soluție modernă personalizabilă
+
+sistem de plată în rate
+
+montare rapidă și ușoară
+
+🔹 5. PRODUSELE NOASTRE
+Fundal imagine gard, text galben mare: EXPLORAȚI GAMA NOASTRĂ VARIATĂ DE PRODUSE INOVATOARE
+
+Subtext alb cu “țiglă metalică, garduri metalice, fațade casetate...” (copiat fix din PDF)
+
+Logo-uri branduri: Fakro, Velux, Rooferi etc.
+(afișate pe rând negru)
+
+🔹 6. ȚIGLĂ METALICĂ
+Secțiune neagră cu modele 3D:
+
+Daily
+
+Daily Smart
+
+Nobel
+
+Nobel Smart
+
+Fiecare cu buton: VEZI DETALII
+
+🔹 7. TABLĂ CLICK
+Titlu galben: TABLĂ CLICK
+
+Modele: Canto, Canto Smart
+
+🔹 8. STATISTICI
+4 casete animate:
+
+14+ ani experiență
+
+20.000+ proiecte realizate
+
+300.000+ mp tiglă montată
+
+50+ profesioniști în echipă
+
+🔹 9. SERVICII PROFESIONALE
+3 carduri:
+
+Consultanță
+
+Transport gratuit
+
+Montaj profesional
+
+🔹 10. TESTIMONIALE CLIENȚI
+Carousel cu recenzii. Ex:
+
+“Super serioși, calitate super bună!” – Mrr Bebe
+
+“Mulțumesc pentru colaborare!” – Ciprian Iacoban
+
+🔹 11. FOOTER CU FORMULAR
+Text “Gata de schimbare? Transformați casa într-un cămin...”
+
+Formular complet:
+
+Nume, Email, Telefon, Județ, Mesaj
+
+Checkbox cu GDPR
+
+Buton Trimite
+
+⚙️ STIL / DESIGN
+Paletă culori:
+
+Negru fundal
+
+Galben #e6b200
+
+Font alb #ffffff
+
+Font bold tip sans-serif, înalt și clar (ex: Inter, Montserrat)
+
+Animații pentru hover, fade-in, scroll-reveal
+
+Responsive pe mobil (meniul se pliază, secțiuni ordonate vertical)
+
+Favicon + icon logo negru/galben

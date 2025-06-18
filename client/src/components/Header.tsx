@@ -55,7 +55,7 @@ export default function Header() {
                 onClick={() => scrollToSection("despre")}
                 className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
               >
-                Despre Noi
+                Despre noi
               </button>
             </div>
             <div className="relative group">
@@ -67,22 +67,22 @@ export default function Header() {
               </button>
               <div className="absolute top-full left-0 w-48 py-2 mt-2 bg-mg-gray rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
                 <button 
-                  onClick={() => scrollToSection("mx60")}
+                  onClick={() => scrollToSection("casetate")}
                   className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
                 >
-                  MX60 DUO
+                  CASETATE
                 </button>
                 <button 
-                  onClick={() => scrollToSection("mx15")}
+                  onClick={() => scrollToSection("duo")}
                   className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
                 >
-                  MX15
+                  DUO
                 </button>
                 <button 
-                  onClick={() => scrollToSection("mx25")}
+                  onClick={() => scrollToSection("mx")}
                   className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
                 >
-                  MX25
+                  MX
                 </button>
               </div>
             </div>
@@ -91,16 +91,56 @@ export default function Header() {
                 onClick={() => scrollToSection("tigla")}
                 className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
               >
-                Țiglă Metalică
+                Tigla Metalica
               </button>
+              <div className="absolute top-full left-0 w-48 py-2 mt-2 bg-mg-gray rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                <button 
+                  onClick={() => scrollToSection("daily")}
+                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
+                >
+                  DAILY
+                </button>
+                <button 
+                  onClick={() => scrollToSection("daily-smart")}
+                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
+                >
+                  DAILY SMART
+                </button>
+                <button 
+                  onClick={() => scrollToSection("nobel")}
+                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
+                >
+                  NOBEL
+                </button>
+                <button 
+                  onClick={() => scrollToSection("nobel-smart")}
+                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
+                >
+                  NOBEL SMART
+                </button>
+              </div>
             </div>
             <div className="relative group">
               <button 
                 onClick={() => scrollToSection("tabla")}
                 className="text-white hover:text-mg-yellow transition-colors duration-300 font-medium"
               >
-                Tablă Click
+                Tabla Click
               </button>
+              <div className="absolute top-full left-0 w-48 py-2 mt-2 bg-mg-gray rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                <button 
+                  onClick={() => scrollToSection("canto")}
+                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
+                >
+                  CANTO
+                </button>
+                <button 
+                  onClick={() => scrollToSection("canto-smart")}
+                  className="block w-full text-left px-4 py-2 text-sm text-white hover:bg-mg-yellow hover:text-mg-black transition-colors"
+                >
+                  CANTO SMART
+                </button>
+              </div>
             </div>
             <div className="relative group">
               <button 

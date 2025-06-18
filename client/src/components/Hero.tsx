@@ -28,19 +28,19 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="text-mg-yellow">SOLUȚIILE MODERNE</span><br />
-            <span className="text-white">DE LA</span><br />
-            <span className="text-mg-yellow">METALLIC GROUP</span>
+            <span className="text-white">SOLUȚII MODERNE</span><br />
+            <span className="text-mg-yellow">GARDURI METALICE</span><br />
+            <span className="text-white">ȘI</span> <span className="text-mg-yellow">ȚIGLĂ METALICĂ</span>
           </motion.h1>
           
           <motion.p 
-            className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto leading-relaxed"
+            className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Garduri metalice, țiglă metalică și tablă click de cea mai înaltă calitate. 
-            Soluții complete pentru proiectul tău.
+            Producător de garduri metalice și țiglă metalică. Calitate superioară și servicii complete 
+            pentru proiectul dumneavoastră de construcție.
           </motion.p>
 
           <motion.div 
