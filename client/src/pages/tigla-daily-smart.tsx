@@ -119,9 +119,8 @@ export default function TiglaDailySmart() {
                 transition={{ duration: 0.8 }}
               >
                 <div className="space-y-6">
-                  <h2 className="text-4xl font-bold text-mg-yellow">
-                    ȚIGLĂ METALICĂ DAILY SMART
-                  </h2>
+                  <h2 className="text-4xl font-bold text-mg-yellow">CU PROFIL JOS SAU MIC
+</h2>
                   
                   <div className="prose prose-lg max-w-none">
                     <p className="text-xl leading-relaxed">
@@ -349,7 +348,6 @@ export default function TiglaDailySmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj BRILIANT */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -425,7 +423,6 @@ export default function TiglaDailySmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj FRESCO */}
       <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-4">
@@ -501,7 +498,6 @@ export default function TiglaDailySmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea Finisaj LUSTRO */}
       <section className="py-20 bg-mg-black">
         <div className="container mx-auto px-4">
@@ -583,7 +579,6 @@ export default function TiglaDailySmart() {
           </div>
         </div>
       </section>
-
       {/* Secțiunea GAMA NOASTRĂ - AVANTAJE */}
       <section className="py-20 bg-gray-800">
         <div className="container mx-auto px-4">
@@ -666,7 +661,6 @@ export default function TiglaDailySmart() {
           </div>
         </div>
       </section>
-
       <Footer />
     </div>
   );
