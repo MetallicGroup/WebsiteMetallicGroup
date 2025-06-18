@@ -1,0 +1,73 @@
+Creează un website identic cu https://metallicgroup.ro folosind React și TailwindCSS. Include animații moderne (fade, slide, hover), layout responsiv și toate secțiunile afișate pe homepage. Paleta de culori este negru #000000, galben #f0c018, alb pentru text. Font bold pentru titluri. Menține structura, conținutul și ordinea exact ca pe site. Include și toate imaginile, efectele hover, butoane, iconuri, și secțiunile animate.
+
+🧱 Structură secțiuni de inclus:
+Header fix cu meniu animat (hover + dropdown):
+
+Despre Noi, Garduri Metalice, Țiglă Metalică, Tablă Click, Contact
+
+Număr de telefon clickabil
+
+Meniu mobil (hamburger + slide)
+
+Hero Section cu video background + text suprapus:
+
+Text animat: SOLUȚIILE MODERNE DE LA METALLIC GROUP
+
+Subtitlu și buton CTA: Contactează-ne
+
+Garduri Metalice + Carousel:
+
+Text: Gardurile metalice sunt o alegere populară...
+
+Carousel 3D cu modele MX60 DUO, MX15, MX25
+
+Fiecare model cu buton „VEZI DETALII”
+
+Declarație misiune + beneficii:
+
+Text cu fundal negru și accente galbene
+
+Iconuri: rezistent la intemperii, soluții personalizabile etc.
+
+Produse și parteneriate:
+
+Secțiune: Explorați gama noastră...
+
+Logo-uri: Caretta, Roofers.ro, Montatori Acoperis, Fakro, Velux
+
+Țiglă Metalică și Tablă Click:
+
+Carousel cu modele (Daily Smart, Nobel etc.)
+
+Texte informative, titluri galbene și butoane
+
+Număr proiecte și experiență (count-up animation):
+
+14+ ani experiență, 20000+ proiecte etc.
+
+Servicii Profesionale (Consultanță, Transport, Montaj):
+
+Carduri animate cu iconuri vectoriale
+
+Testimoniale slider:
+
+Exemplu: „Super serioși...” – cu poză de profil și nume
+
+Footer simplu:
+
+Logo, informații contact, copyright
+
+🔧 Alte detalii importante:
+Font: Inter sau Montserrat bold pentru titluri, regular pentru text
+
+Animații:
+
+Scroll reveal pentru fiecare secțiune
+
+Hover pe carduri și butoane (scale-up, shadow, underline)
+
+Slide și fade pentru testimoniale și carousels
+
+Responsiv: mobil, tabletă, desktop (folosește flex, grid, gap, md: etc.)
+
+Codul să fie curat, separat pe componente (ex: Header.jsx, Hero.jsx, Products.jsx etc.)
