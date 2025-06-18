@@ -61,16 +61,38 @@ const createExtendedArray = (arr: typeof fencingModels) => {
 
 export default function MetalFencing() {
   const { ref, isVisible } = useScrollReveal();
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(fencingModels.length);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const extendedModels = createExtendedArray(fencingModels);
 
   // Auto-scroll every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => prev + 1);
+      nextSlide();
     }, 5000);
 
     return () => clearInterval(interval);
   }, []);
+
+  // Handle infinite loop transition
+  useEffect(() => {
+    if (currentSlide >= extendedModels.length - fencingModels.length) {
+      const timer = setTimeout(() => {
+        setIsTransitioning(true);
+        setCurrentSlide(fencingModels.length);
+        setTimeout(() => setIsTransitioning(false), 50);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+    if (currentSlide < fencingModels.length) {
+      const timer = setTimeout(() => {
+        setIsTransitioning(true);
+        setCurrentSlide(extendedModels.length - fencingModels.length * 2);
+        setTimeout(() => setIsTransitioning(false), 50);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [currentSlide, extendedModels.length]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => prev + 1);
@@ -81,7 +103,7 @@ export default function MetalFencing() {
   };
 
   const goToSlide = (index: number) => {
-    setCurrentSlide(index);
+    setCurrentSlide(index + fencingModels.length);
   };
 
   return (
@@ -105,64 +127,39 @@ export default function MetalFencing() {
         </motion.div>
 
         {/* Carousel */}
-        <div className="relative max-w-6xl mx-auto">
-          <div className="overflow-hidden rounded-2xl bg-mg-black shadow-2xl">
+        <div className="relative max-w-7xl mx-auto">
+          <div className="overflow-hidden rounded-2xl">
             <div 
-              className="flex transition-transform duration-500 ease-in-out"
-              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              className={`flex transition-transform duration-500 ease-in-out ${isTransitioning ? 'transition-none' : ''}`}
+              style={{ transform: `translateX(-${currentSlide * (100/3)}%)` }}
             >
-              {fencingModels.map((model, index) => (
-                <div key={model.id} className="w-full flex-shrink-0">
-                  <div className="flex flex-col lg:flex-row items-center min-h-[500px]">
-                    {/* Image */}
-                    <div className="lg:w-1/2 p-8">
-                      <motion.img 
+              {extendedModels.map((model, index) => (
+                <div key={`${model.id}-${index}`} className="w-1/3 flex-shrink-0 px-4">
+                  <motion.div
+                    className="group h-full"
+                    whileHover={{ y: -5 }}
+                  >
+                    <div className="relative overflow-hidden rounded-xl mb-6">
+                      <img 
                         src={model.image} 
                         alt={model.name}
-                        className="w-full h-80 object-contain rounded-xl"
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ duration: 0.6 }}
+                        className="w-full h-80 object-contain bg-transparent group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                     
-                    {/* Content */}
-                    <div className="lg:w-1/2 p-8 text-center lg:text-left">
-                      <motion.h3 
-                        className="text-4xl font-bold text-mg-yellow mb-4"
-                        initial={{ x: 50, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                      >
-                        {model.name}
-                      </motion.h3>
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-mg-yellow mb-4">{model.name}</h3>
                       
-                      <motion.p 
-                        className="text-xl text-gray-300 mb-8 leading-relaxed"
-                        initial={{ x: 50, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
+                      <EnhancedButton
+                        variant="primary"
+                        size="md"
+                        icon="fas fa-info-circle"
+                        className="px-6"
                       >
-                        Gard metalic de înaltă calitate cu design modern și durabilitate excepțională. 
-                        Ideal pentru protecția și delimitarea proprietății tale.
-                      </motion.p>
-
-                      <motion.div
-                        initial={{ x: 50, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                      >
-                        <EnhancedButton
-                          variant="primary"
-                          size="lg"
-                          icon="fas fa-info-circle"
-                          className="px-8"
-                        >
-                          VEZI DETALII
-                        </EnhancedButton>
-                      </motion.div>
+                        VEZI DETALII
+                      </EnhancedButton>
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
               ))}
             </div>
@@ -171,14 +168,14 @@ export default function MetalFencing() {
           {/* Navigation Arrows */}
           <button
             onClick={prevSlide}
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-mg-yellow/90 hover:bg-mg-yellow text-mg-black p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-mg-yellow/90 hover:bg-mg-yellow text-mg-black p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-10"
           >
             <i className="fas fa-chevron-left text-xl"></i>
           </button>
           
           <button
             onClick={nextSlide}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-mg-yellow/90 hover:bg-mg-yellow text-mg-black p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-mg-yellow/90 hover:bg-mg-yellow text-mg-black p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-10"
           >
             <i className="fas fa-chevron-right text-xl"></i>
           </button>
@@ -190,7 +187,7 @@ export default function MetalFencing() {
                 key={index}
                 onClick={() => goToSlide(index)}
                 className={`w-4 h-4 rounded-full transition-all duration-300 ${
-                  index === currentSlide 
+                  Math.floor((currentSlide - fencingModels.length) % fencingModels.length) === index
                     ? 'bg-mg-yellow scale-125' 
                     : 'bg-gray-500 hover:bg-gray-400'
                 }`}

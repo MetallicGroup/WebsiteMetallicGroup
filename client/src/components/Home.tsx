@@ -1,5 +1,6 @@
 import Header from "./Header";
 import Hero from "./Hero";
+import FenceParallax from "./FenceParallax";
 import MetalFencing from "./MetalFencing";
 import MissionStatement from "./MissionStatement";
 import Partnerships from "./Partnerships";
@@ -16,6 +17,7 @@ export default function Home() {
     <div className="bg-mg-black text-white">
       <Header />
       <Hero />
+      <FenceParallax />
       <MetalFencing />
       <MissionStatement />
       <Partnerships />
