@@ -531,9 +531,9 @@ function TablaClickCanto() {
                 FINISAJ LUSTRO
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed mb-6">
-                  Tablă click Canto cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
-                </p>
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">Tabla Click – Canto cu finisaj LUSTRO este soluția perfectă pentru cei care caută un acoperiș cu un aspect sofisticat și rafinat. Cu o grosime de 0,45 mm, acest finisaj este ideal pentru cei care doresc un acoperiș cu un aspect impecabil, fără a compromite durabilitatea.
+
+                Finisajul LUSTRO al tablei Click – Canto aduce un plus de eleganță și rafinament acoperișului dumneavoastră. Cu un aspect lucios și neted, acest finisaj conferă acoperișului un aspect estetic deosebit și o rezistență sporită la factorii de mediu.</p>
                 <p className="text-xl text-gray-300 leading-relaxed mb-6">
                   Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm.
                 </p>
