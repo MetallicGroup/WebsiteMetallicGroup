@@ -70,6 +70,18 @@ function App() {
   useEffect(() => {
     // Initialize performance optimizations on app start
     initPerformanceOptimizations();
+    
+    // Initialize fast loader for instant performance
+    fastLoader.preloadLikelyRoutes(window.location.pathname);
+    
+    // Preload critical images based on current route
+    const criticalImages = [
+      '/hero_1750272098810.webp',
+      '/briliant_1750272131871.webp', 
+      '/fresco_1750272152019.webp',
+      '/lustro_1750272188066.webp'
+    ];
+    fastLoader.batchPreloadImages(criticalImages, 2);
   }, []);
 
   return (
