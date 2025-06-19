@@ -3,8 +3,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { initPerformanceOptimizations } from "./utils/performanceOptimizer";
-import { fastLoader } from "./utils/fastLoader";
 import { Suspense, lazy, useEffect } from "react";
 import NotFound from "@/pages/not-found";
 
@@ -67,23 +65,6 @@ function Router() {
 }
 
 function App() {
-  useEffect(() => {
-    // Initialize performance optimizations on app start
-    initPerformanceOptimizations();
-    
-    // Initialize fast loader for instant performance
-    fastLoader.preloadLikelyRoutes(window.location.pathname);
-    
-    // Preload critical images based on current route
-    const criticalImages = [
-      '/hero_1750272098810.webp',
-      '/briliant_1750272131871.webp', 
-      '/fresco_1750272152019.webp',
-      '/lustro_1750272188066.webp'
-    ];
-    fastLoader.batchPreloadImages(criticalImages, 2);
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
