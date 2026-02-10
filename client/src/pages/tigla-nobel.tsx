@@ -105,7 +105,7 @@ export default function TiglaNobel() {
               ȚIGLĂ METALICĂ NOBEL
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Țigla metalică Nobel oferă durabilitate și eleganță, fiind soluția perfectă pentru acoperișuri moderne și tradiționale. Cu aspect natural de țiglă și rezistență excepțională.
+              Țigla metalică Nobel oferă durabilitate și eleganță, fiind o soluție potrivită pentru acoperișuri moderne și tradiționale. Cu aspect natural de țiglă și rezistență foarte bună.
             </p>
           </motion.div>
         </div>
@@ -134,7 +134,7 @@ export default function TiglaNobel() {
                       CU PROFIL ÎNALT
                     </h3>
                     <p className="text-xl leading-relaxed">
-                      <span className="text-white">Țigla metalică Nobel reprezintă o combinație de eleganță, durabilitate și funcționalitate, cu o durată de viață de peste 50 de ani. Acest produs se distinge în oferta Metallic Roof prin calitatea superioară și raportul optim calitate-preț, aducând un plus de confort și stil locuinței dumneavoastră.</span>
+                      <span className="text-white">Țigla metalică Nobel reprezintă o combinație de eleganță, durabilitate și funcționalitate, cu o durată de viață de peste 50 de ani. Acest produs se distinge în oferta Metallic Roof prin calitatea ridicată și raportul bun calitate-preț, aducând un plus de confort și stil locuinței dumneavoastră.</span>
                     </p>
                     <p className="text-xl leading-relaxed mt-4">
                       <span className="text-white">Modelul Nobel este o alegere inspirată pentru diverse stiluri arhitecturale, oferind un acoperiș metalic de excepție, durabil și cu un aspect rafinat.</span>
@@ -207,7 +207,7 @@ export default function TiglaNobel() {
               </h2>
               <p className="text-xl text-gray-300 max-w-4xl mx-auto">
                 Alege din varietatea și inovația produselor noastre, incluzând țiglă metalică în diverse modele,
-                garduri metalice rezistente și estetice, ferestre de mansardă de calitate superioară și multe altele.
+                garduri metalice rezistente și estetice, ferestre de mansardă de calitate și multe altele.
               </p>
             </motion.div>
 
@@ -299,7 +299,7 @@ export default function TiglaNobel() {
                           FRESCO
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">Țigla metalică NOBEL cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect modern și unic. Acest finisaj se distinge prin grosimea sa de 0,50 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
+                      <p className="text-lg text-gray-300 leading-relaxed">Țigla metalică NOBEL cu finisaj FRESCO este o opțiune potrivită pentru cei care își doresc un acoperiș cu un aspect modern și distinct. Acest finisaj se distinge prin grosimea sa de 0,50 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
 
 </p>
                     </div>
@@ -334,7 +334,7 @@ export default function TiglaNobel() {
                           LUSTRO
                         </h3>
                       </div>
-                      <p className="text-lg text-gray-300 leading-relaxed">Pentru cei care caută un acoperiș care să radieze eleganță și rafinament, NOBEL cu finisaj LUSTRO este soluția ideală. Acest finisaj, cu o grosime de 0,50 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect lucios și luxos.
+                      <p className="text-lg text-gray-300 leading-relaxed">Pentru cei care caută un acoperiș care să radieze eleganță și rafinament, NOBEL cu finisaj LUSTRO este o soluție potrivită. Acest finisaj, cu o grosime de 0,50 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect lucios și luxos.
 
 </p>
                     </div>
@@ -445,7 +445,7 @@ export default function TiglaNobel() {
                 FINISAJ FRESCO
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed">Țigla metalică Nobel cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect modern și unic. Acest finisaj se distinge prin grosimea sa de 0,50 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
+                <p className="text-xl text-gray-300 leading-relaxed">Țigla metalică Nobel cu finisaj FRESCO este o alegere potrivită pentru cei care își doresc un acoperiș cu un aspect modern și distinct. Acest finisaj se distinge prin grosimea sa de 0,50 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
                 Finisajul FRESCO al țiglei metalice Nobel aduce un plus de stil și personalitate acoperișului dumneavoastră. Cu un aspect irizant ușor texturat, acest finisaj conferă acoperișului un aspect estetic plăcut și o rezistență sporită la factorii de mediu.</p>
               </div>
             </motion.div>
@@ -519,7 +519,7 @@ export default function TiglaNobel() {
                 FINISAJ LUSTRO
               </h2>
               <div className="max-w-4xl mx-auto">
-                <p className="text-xl text-gray-300 leading-relaxed mb-6">Pentru cei care caută un acoperiș care să radieze eleganță și rafinament, țigla metalică NOBEL cu finisaj LUSTRO este soluția ideală. Acest finisaj, cu o grosime de 0,50 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect lucios și luxos.
+                <p className="text-xl text-gray-300 leading-relaxed mb-6">Pentru cei care caută un acoperiș care să radieze eleganță și rafinament, țigla metalică NOBEL cu finisaj LUSTRO este o soluție potrivită. Acest finisaj, cu o grosime de 0,50 mm, este realizat din oțel DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu, oferind un aspect lucios și luxos.
                 Țigla metalică NOBEL cu finisaj LUSTRO aduce un plus de sofisticare acoperișului dumneavoastră. Cu un aspect lucios și neted, acest finisaj conferă acoperișului un aspect estetic deosebit și o rezistență sporită la intemperii.</p>
                 
               </div>
@@ -598,7 +598,7 @@ export default function TiglaNobel() {
               </h3>
               <div className="max-w-4xl mx-auto">
                 <p className="text-xl text-gray-300 leading-relaxed">
-                  Indiferent de stilul arhitectural al casei tale sau de cerințele specifice pe care le ai în ceea ce privește acoperișul, suntem siguri că vei găsi produsul perfect în portofoliul nostru.
+                  Indiferent de stilul arhitectural al casei tale sau de cerințele specifice pe care le ai în ceea ce privește acoperișul, suntem încrezători că vei găsi produsul potrivit în portofoliul nostru.
                 </p>
               </div>
             </motion.div>
@@ -636,7 +636,7 @@ export default function TiglaNobel() {
                 },
                 {
                   title: "Rezistență la decolorare",
-                  description: "Datorită oțelului de calitate superioară"
+                  description: "Datorită oțelului de calitate"
                 }
               ].map((avantaj, index) => (
                 <motion.div

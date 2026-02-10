@@ -99,7 +99,7 @@ export default function TiglaDaily() {
               ȚIGLĂ METALICĂ DAILY
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Țigla metalică Daily oferă durabilitate și eleganță, fiind soluția perfectă pentru acoperișuri moderne și tradiționale. Cu aspect natural de țiglă și rezistență excepțională.
+              Țigla metalică Daily oferă durabilitate și eleganță, fiind o soluție potrivită pentru acoperișuri moderne și tradiționale. Cu aspect natural de țiglă și rezistență foarte bună.
             </p>
           </motion.div>
         </div>
@@ -126,7 +126,7 @@ export default function TiglaDaily() {
                   <div className="prose prose-lg max-w-none">
                     <p className="text-xl leading-relaxed">
                       <span className="text-mg-yellow font-semibold">Țigla metalică Daily</span>
-                      <span className="text-white"> este un model cu profil jos, mentenanță ușoară și durată de viață de peste 50 de ani. Este un produs popular din portofoliul Metallic Group, oferind un raport excelent calitate-preț și contribuind la confortul locuinței dumneavoastră. Modelul Daily este o soluție elegantă și practică, ce se potrivește perfect cu o varietate de stiluri arhitecturale.</span>
+                      <span className="text-white"> este un model cu profil jos, mentenanță ușoară și durată de viață de peste 50 de ani. Este un produs popular din portofoliul Metallic Group, oferind un raport bun calitate-preț și contribuind la confortul locuinței dumneavoastră. Modelul Daily este o soluție elegantă și practică, ce se potrivește bine cu o varietate de stiluri arhitecturale.</span>
                     </p>
                     <p className="text-xl leading-relaxed mt-4">
                       <span className="text-white">Alegând acest sistem, beneficiați de un acoperiș metalic de calitate, durabil și aspectuos, la un preț accesibil.</span>
@@ -199,7 +199,7 @@ export default function TiglaDaily() {
               </h2>
               <p className="text-xl text-gray-300 max-w-4xl mx-auto">
                 Alege din varietatea și inovația produselor noastre, incluzând țiglă metalică în diverse modele,
-                garduri metalice rezistente și estetice, ferestre de mansardă de calitate superioară și multe altele.
+                garduri metalice rezistente și estetice, ferestre de mansardă de calitate și multe altele.
               </p>
             </motion.div>
 
@@ -259,7 +259,7 @@ export default function TiglaDaily() {
                         </h3>
                       </div>
                       <p className="text-lg text-gray-300 leading-relaxed">
-                        Țigla metalică Daily cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
+                        Țigla metalică Daily cu finisaj BRILIANT este o alegere potrivită pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu.
                       </p>
                     </div>
                     
@@ -294,7 +294,7 @@ export default function TiglaDaily() {
                         </h3>
                       </div>
                       <p className="text-lg text-gray-300 leading-relaxed">
-                        Țigla metalică Daily cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp.
+                        Țigla metalică Daily cu finisaj FRESCO este o alegere potrivită pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp.
                       </p>
                     </div>
                     
@@ -329,7 +329,7 @@ export default function TiglaDaily() {
                         </h3>
                       </div>
                       <p className="text-lg text-gray-300 leading-relaxed">
-                        Țigla metalică Daily cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
+                        Țigla metalică Daily cu finisaj LUSTRO este o alegere potrivită pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
                       </p>
                     </div>
                     
@@ -366,7 +366,7 @@ export default function TiglaDaily() {
               </h2>
               <div className="max-w-4xl mx-auto">
                 <p className="text-xl text-gray-300 leading-relaxed">
-                  Țigla metalică Daily cu finisaj BRILIANT este alegerea perfectă pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu. Grosimea disponibilă pentru acest finisaj este de 0.60 mm. Această combinație asigură rezistența și durabilitatea acoperișului, oferindu-i o durată de viață de peste 50 de ani.
+                  Țigla metalică Daily cu finisaj BRILIANT este o alegere potrivită pentru cei care își doresc un acoperiș cu un aspect strălucitor și elegant. Acest finisaj se distinge prin grosimea sa de 0,6 mm și prin utilizarea oțelului DX51D sau S250GD, protejat cu un aliaj de zinc și magneziu. Grosimea disponibilă pentru acest finisaj este de 0.60 mm. Această combinație contribuie la rezistența și durabilitatea acoperișului, oferindu-i o durată de viață de peste 50 de ani.
                 </p>
               </div>
             </motion.div>
@@ -443,7 +443,7 @@ export default function TiglaDaily() {
               </h2>
               <div className="max-w-4xl mx-auto">
                 <p className="text-xl text-gray-300 leading-relaxed">
-                  Țigla metalică Daily cu finisaj FRESCO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp. Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm. Față de alte finisaje, acesta are o rezistență îmbunătățită la coroziune și decolorare.
+                  Țigla metalică Daily cu finisaj FRESCO este o alegere potrivită pentru cei care își doresc un acoperiș cu un aspect mat și rafinat. Acest finisaj se distinge prin adăugarea de valoare estetică imobilului tău, conferind un aspect plăcut acoperișului în timp. Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm. Față de alte finisaje, acesta are o rezistență îmbunătățită la coroziune și decolorare.
                 </p>
               </div>
             </motion.div>
@@ -518,7 +518,7 @@ export default function TiglaDaily() {
               </h2>
               <div className="max-w-4xl mx-auto">
                 <p className="text-xl text-gray-300 leading-relaxed mb-6">
-                  Țigla metalică Daily cu finisaj LUSTRO este alegerea ideală pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
+                  Țigla metalică Daily cu finisaj LUSTRO este o alegere potrivită pentru cei care își doresc un acoperiș cu un aspect elegant și premium. Acest finisaj se distinge prin suprafața sa netedă, ușor de întreținut și curățat, adăugând un plus de eleganță acoperișului tău.
                 </p>
                 <p className="text-xl text-gray-300 leading-relaxed mb-6">
                   Grosimea disponibilă pentru acest finisaj este între 0.45 – 0.50 mm.
@@ -602,7 +602,7 @@ export default function TiglaDaily() {
               </h3>
               <div className="max-w-4xl mx-auto">
                 <p className="text-xl text-gray-300 leading-relaxed">
-                  Indiferent de stilul arhitectural al casei tale sau de cerințele specifice pe care le ai în ceea ce privește acoperișul, suntem siguri că vei găsi produsul perfect în portofoliul nostru.
+                  Indiferent de stilul arhitectural al casei tale sau de cerințele specifice pe care le ai în ceea ce privește acoperișul, suntem încrezători că vei găsi produsul potrivit în portofoliul nostru.
                 </p>
               </div>
             </motion.div>
@@ -640,7 +640,7 @@ export default function TiglaDaily() {
                 },
                 {
                   title: "Rezistență la decolorare",
-                  description: "Datorită oțelului de calitate superioară"
+                  description: "Datorită oțelului de calitate"
                 }
               ].map((avantaj, index) => (
                 <motion.div

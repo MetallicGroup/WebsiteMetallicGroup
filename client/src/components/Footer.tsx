@@ -22,7 +22,7 @@ export default function Footer() {
         >
           <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">Gata de schimbare?</h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-12">
-            Transformați casa într-un cămin confortabil și protejat cu produsele noastre de calitate superioară. 
+            Transformați casa într-un cămin confortabil și protejat cu produsele noastre de calitate. 
             Completați formularul pentru o consultanță gratuită.
           </p>
           
@@ -99,8 +99,8 @@ export default function Footer() {
               />
             </div>
             <p className="text-gray-300 mb-6 max-w-md">
-              Liderul pieței în soluții moderne pentru garduri metalice, țiglă metalică și tablă click. 
-              Peste 14 ani de experiență și 20.000 de proiecte finalizate cu succes.
+              Furnizor de soluții moderne pentru garduri metalice, țiglă metalică și tablă click. 
+              Peste 14 ani de experiență și 20.000 de proiecte finalizate.
             </p>
             <div className="flex space-x-4">
               <a 
@@ -202,9 +202,48 @@ export default function Footer() {
           </motion.div>
         </div>
 
+        {/* Legal sections */}
+        <motion.div 
+          className="border-t border-mg-yellow/20 pt-8 mt-4"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
+          <div className="grid md:grid-cols-2 gap-8 text-gray-300 text-sm">
+            <div>
+              <h4 className="text-mg-yellow font-semibold mb-3">Termeni și condiții</h4>
+              <p className="mb-2">
+                Metallic Roof oferă produse și servicii pentru acoperișuri și sisteme de împrejmuire, în baza ofertelor
+                personalizate transmise clienților. Imaginile și descrierile de pe acest site au caracter informativ,
+                iar caracteristicile finale ale produselor sunt cele menționate în oferta și contractul agreat de părți.
+              </p>
+              <p>
+                Prețurile, condițiile comerciale și disponibilitatea produselor pot fi modificate fără notificare
+                prealabilă. Metallic Roof nu poate fi făcută răspunzătoare pentru eventuale erori de afișare sau
+                pentru utilizarea necorespunzătoare a produselor, responsabilitatea montajului revenind executantului.
+              </p>
+            </div>
+            <div>
+              <h4 className="text-mg-yellow font-semibold mb-3">Politica de confidențialitate</h4>
+              <p className="mb-2">
+                Metallic Roof prelucrează datele cu caracter personal furnizate prin formularul de contact exclusiv
+                pentru a răspunde solicitărilor și pentru comunicarea ofertelor comerciale. Temeiul prelucrării este
+                consimțământul dumneavoastră și interesul legitim de a vă furniza informații relevante.
+              </p>
+              <p>
+                Datele pot fi stocate pe durata necesară soluționării solicitării și îndeplinirii obligațiilor legale,
+                fără a fi transferate către terți în scopuri de marketing fără acordul explicit al persoanei vizate.
+                Aveți dreptul de acces, rectificare, ștergere, restricționare a prelucrării și opoziție, printr-o
+                cerere trimisă la adresa de email indicată în secțiunea de contact.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Copyright with ANPC Logo */}
         <motion.div 
-          className="border-t border-mg-yellow/20 pt-8"
+          className="border-t border-mg-yellow/20 pt-8 mt-8"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
@@ -213,12 +252,17 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
             {/* ANPC Logo - Left side */}
             <div className="flex-shrink-0">
-              <img 
-                src={anpcLogo} 
-                alt="ANPC - Soluționarea alternativă a litigiilor" 
-                className="h-24 md:h-32 w-auto opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
-                onClick={() => window.open("https://anpc.ro", "_blank")}
-              />
+              <a 
+                href="https://reclamatiisal.anpc.ro" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <img 
+                  src={anpcLogo} 
+                  alt="ANPC - Soluționarea online și alternativă a litigiilor" 
+                  className="h-24 md:h-32 w-auto opacity-80 hover:opacity-100 transition-opacity"
+                />
+              </a>
             </div>
             
             {/* Copyright text - Center/Right */}
