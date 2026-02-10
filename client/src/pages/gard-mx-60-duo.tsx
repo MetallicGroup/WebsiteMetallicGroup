@@ -55,7 +55,7 @@ export default function GardMX60Duo() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 60 DUO</span>
-                  <span className="text-white"> este modelul de top din gama noastră, oferind cea mai înaltă rezistență și durabilitate. Cu profilul său masiv de 60mm și construcția heavy-duty, acest gard este perfect pentru aplicații comerciale și rezidențiale premium. Designul dual sofisticat oferă control complet asupra intimității și ventilației, reprezentând alegerea perfectă pentru cei care nu acceptă compromisuri.</span>
+                  <span className="text-white"> este un model cu rezistență și durabilitate ridicate în gama noastră. Cu profilul său masiv de 60mm și construcția robustă, acest gard este potrivit pentru aplicații comerciale și rezidențiale. Designul dual permite un control bun asupra intimității și ventilației, fiind adecvat pentru cei care își doresc un grad ridicat de protecție.</span>
                 </p>
               </div>
               

@@ -81,9 +81,9 @@ export default function TablaClick() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">TABLĂ CLICK PREMIUM</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">TABLĂ CLICK</h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Soluții inovatoare de acoperire cu sistem click pentru montaj rapid și performanțe superioare.
+            Soluții moderne de acoperire cu sistem click pentru montaj rapid și performanțe foarte bune.
           </p>
         </motion.div>
 

@@ -55,7 +55,7 @@ export default function GardMX60() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 60</span>
-                  <span className="text-white"> este modelul de top din gama noastră, oferind cea mai înaltă rezistență și durabilitate. Cu profilul său cu unghi de 60 grade și construcția premium, acest gard oferă intimitate completă și protecție maximă. Designul sofisticat oferă control complet asupra intimității, reprezentând alegerea perfectă pentru cei care nu acceptă compromisuri.</span>
+                  <span className="text-white"> este un model cu rezistență și durabilitate ridicate în gama noastră. Cu profilul său cu unghi de 60 grade și construcția solidă, acest gard oferă un nivel înalt de intimitate și protecție. Designul său permite un control bun asupra intimității, fiind potrivit pentru cei care își doresc un grad ridicat de discreție.</span>
                 </p>
               </div>
               
@@ -170,8 +170,8 @@ export default function GardMX60() {
               >
                 <h3 className="text-2xl font-bold text-mg-yellow mb-4">Design Premium</h3>
                 <p className="text-white leading-relaxed">
-                  Finisajele de calitate superioară și construcția robustă asigură o durabilitate excepțională 
-                  și un aspect elegant care rezistă în timp.
+                  Finisajele de calitate și construcția robustă asigură o durabilitate foarte bună 
+                  și un aspect elegant care se păstrează în timp.
                 </p>
               </motion.div>
             </div>

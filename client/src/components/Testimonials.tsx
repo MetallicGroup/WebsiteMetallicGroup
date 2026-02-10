@@ -37,7 +37,7 @@ export default function Testimonials() {
         >
           <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">Ce Spun Clienții Noștri</h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Satisfacția clienților noștri este cea mai bună dovadă a calității serviciilor pe care le oferim.
+            Experiențele clienților noștri reflectă modul în care ne desfășurăm activitatea și calitatea serviciilor pe care le oferim.
           </p>
         </motion.div>
 

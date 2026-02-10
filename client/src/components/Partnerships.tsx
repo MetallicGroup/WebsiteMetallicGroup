@@ -37,11 +37,11 @@ export default function Partnerships() {
               animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">EXPLORAȚI GAMA NOASTRĂ VARIATĂ DE PRODUSE INOVATOARE</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-6">EXPLORAȚI GAMA NOASTRĂ VARIATĂ DE PRODUSE MODERNE</h2>
               <p className="text-xl text-white max-w-4xl mx-auto leading-relaxed">
                 Țiglă metalică, garduri metalice, fațade casetate, tablă click și multe altele. 
-                Descoperă soluțiile noastre complete pentru orice tip de proiect de construcție 
-                și amenajare, toate realizate cu materiale de cea mai înaltă calitate.
+                Descoperă soluțiile noastre complete pentru diferite tipuri de proiecte de construcție 
+                și amenajare, realizate cu materiale de calitate.
               </p>
             </motion.div>
 

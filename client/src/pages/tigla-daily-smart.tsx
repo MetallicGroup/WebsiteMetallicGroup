@@ -144,7 +144,7 @@ export default function TiglaDailySmart() {
                   <div className="prose prose-lg max-w-none">
                     <p className="text-xl leading-relaxed">
                       <span className="text-mg-yellow font-semibold">Țigla metalică Daily Smart</span>
-                      <span className="text-white">, o alegere inteligentă care îmbină estetică cu funcționalitatea pentru acoperișul dumneavoastră. Acest produs de top este rezultatul unei tehnologii avansate și a unui design inovator, oferindu-vă o soluție de acoperiș care nu numai că arată bine, dar este și construită să dureze.</span>
+                      <span className="text-white"> este o alegere echilibrată care îmbină estetica cu funcționalitatea pentru acoperișul dumneavoastră. Acest produs este rezultatul unei tehnologii moderne și al unui design atent gândit, oferindu-vă o soluție de acoperiș care arată bine și este construită să reziste în timp.</span>
                     </p>
                     <p className="text-xl leading-relaxed mt-4">
                       <span className="text-white">Țigla metalică Daily Smart este mai mult decât o simplă țiglă – este o promisiune de durabilitate și calitate. Cu o garanție de 50 de ani, puteți fi siguri că ați făcut o investiție inteligentă pentru viitor.</span>

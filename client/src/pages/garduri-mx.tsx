@@ -57,14 +57,14 @@ const mxModels = [
     id: 2,
     name: "MX 25", 
     images: mx25CarouselImages,
-    description: "MX 25 aduce un plus de intimitate și eleganță prin profilul său îmbunătățit cu unghi de 25 grade. Acest model combină durabilitatea excepțională cu un design sofisticat, oferind o soluție premium pentru protecția proprietății. Sistemul de jaluzele permite controlul perfect al luminii și aerului, oferind protecție sporită împotriva privirilor.",
+    description: "MX 25 aduce un plus de intimitate și eleganță prin profilul său cu unghi de 25 grade. Acest model combină durabilitatea foarte bună cu un design rafinat, oferind o soluție avansată pentru protecția proprietății. Sistemul de jaluzele permite un control bun al luminii și aerului, oferind protecție sporită împotriva privirilor.",
     subtitle: "Gard metalic tip jaluzea"
   },
   {
     id: 3,
     name: "MX 60",
     images: mx60CarouselImages,
-    description: "MX 60 este modelul de top din gama noastră, oferind cea mai înaltă rezistență și durabilitate. Cu profilul său cu unghi de 60 grade și construcția premium, acest gard oferă intimitate completă și protecție maximă. Designul sofisticat oferă control complet asupra intimității, reprezentând alegerea perfectă pentru cei care nu acceptă compromisuri.",
+    description: "MX 60 este modelul cu rezistență și durabilitate ridicate din gama noastră. Cu profilul său cu unghi de 60 grade și construcția solidă, acest gard oferă un nivel înalt de intimitate și protecție. Designul său permite un control bun asupra nivelului de vizibilitate, fiind potrivit pentru cei care își doresc un grad ridicat de discreție.",
     subtitle: "Gard metalic tip jaluzea"
   }
 ];
@@ -133,7 +133,7 @@ export default function GarduriMX() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 15</span>
-                  <span className="text-white"> reprezintă soluția ideală pentru cei care doresc un gard metalic modern și funcțional. Cu un design tip jaluzea ingenios și profile de înaltă calitate cu unghi de 15 grade, acest model oferă o combinație perfectă între estetică și funcționalitate. Sistemul permite o ventilație optimă menținând intimitatea dorită.</span>
+                  <span className="text-white"> reprezintă o soluție potrivită pentru cei care doresc un gard metalic modern și funcțional. Cu un design tip jaluzea și profile de înaltă calitate cu unghi de 15 grade, acest model oferă un echilibru bun între estetică și funcționalitate. Sistemul permite o ventilație optimă menținând intimitatea dorită.</span>
                 </p>
               </div>
               
@@ -249,7 +249,7 @@ export default function GarduriMX() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 25</span>
-                  <span className="text-white"> aduce un plus de intimitate și eleganță prin profilul său îmbunătățit cu unghi de 25 grade. Acest model combină durabilitatea excepțională cu un design sofisticat, oferind o soluție premium pentru protecția proprietății. Sistemul de jaluzele permite controlul perfect al luminii și aerului, oferind protecție sporită împotriva privirilor.</span>
+                  <span className="text-white"> aduce un plus de intimitate și eleganță prin profilul său cu unghi de 25 grade. Acest model combină durabilitatea foarte bună cu un design rafinat, oferind o soluție avansată pentru protecția proprietății. Sistemul de jaluzele permite un control bun al luminii și aerului, oferind protecție sporită împotriva privirilor.</span>
                 </p>
               </div>
               
@@ -292,7 +292,7 @@ export default function GarduriMX() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 60</span>
-                  <span className="text-white"> este modelul de top din gama noastră, oferind cea mai înaltă rezistență și durabilitate. Cu profilul său cu unghi de 60 grade și construcția premium, acest gard oferă intimitate completă și protecție maximă. Designul sofisticat oferă control complet asupra intimității, reprezentând alegerea perfectă pentru cei care nu acceptă compromisuri.</span>
+                  <span className="text-white"> este un model cu rezistență și durabilitate ridicate în gama noastră. Cu profilul său cu unghi de 60 grade și construcția solidă, acest gard oferă un nivel înalt de intimitate și protecție. Designul său permite un control bun asupra nivelului de vizibilitate, fiind potrivit pentru cei care își doresc un grad ridicat de discreție.</span>
                 </p>
               </div>
               

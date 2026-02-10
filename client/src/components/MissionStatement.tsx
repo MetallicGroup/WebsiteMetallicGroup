@@ -5,7 +5,7 @@ const benefits = [
   {
     icon: "fas fa-shield-alt",
     title: "Rezistent la intemperii",
-    description: "Materiale de cea mai înaltă calitate care rezistă la toate condițiile meteorologice."
+    description: "Materiale de calitate care rezistă la diferite condiții meteorologice."
   },
   {
     icon: "fas fa-cogs",
@@ -38,7 +38,7 @@ export default function MissionStatement() {
           transition={{ duration: 0.8 }}
         >
           <blockquote className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-8 italic leading-relaxed">
-            "Scopul nostru este de a aduce în întâmpinarea clienților noștri cele mai bune soluții pentru locuința lor"
+            "Scopul nostru este de a oferi clienților soluții potrivite și durabile pentru locuința lor"
           </blockquote>
         </motion.div>
 

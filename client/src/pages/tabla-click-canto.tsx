@@ -131,9 +131,9 @@ function TablaClickCanto() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                  >Tabla Click-Canto este o soluție revoluționară în domeniul sistemelor de învelitori, care redefinește standardele de calitate și estetică. Acest produs unic este rezultatul unei tehnologii avansate și a unui design meticulos, care îmbină durabilitatea, funcționalitatea și estetica într-un mod excepțional.
+                  >Tabla Click-Canto este o soluție modernă în domeniul sistemelor de învelitori, care urmărește standarde ridicate de calitate și estetică. Acest produs este rezultatul unei tehnologii avansate și a unui design meticulos, care îmbină durabilitatea, funcționalitatea și estetica într-un mod echilibrat.
 
-                  Dar modelul de tablă Click-Canto nu este doar durabil, ci și remarcabil din punct de vedere estetic. Este disponibil într-o varietate de finisaje, de la mat la lucios, permițându-vă să alegeți stilul care se potrivește cel mai bine cu designul casei dumneavoastră.
+                  Dar modelul de tablă Click-Canto nu este doar durabil, ci și plăcut din punct de vedere estetic. Este disponibil într-o varietate de finisaje, de la mat la lucios, permițându-vă să alegeți stilul care se potrivește bine cu designul casei dumneavoastră.
 
                   Fiecare finisaj a fost creat cu atenție la detaliu, pentru a asigura că acoperișul nu doar arată bine, ci și rezistă la trecerea timpului.</motion.p>
                 </div>

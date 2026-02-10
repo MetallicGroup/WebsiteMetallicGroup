@@ -58,7 +58,7 @@ export default function GardMC105() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MC 105 Casetat</span>
-                  <span className="text-white"> este modelul premium din gama noastră de garduri orizontale casetat. Cu profilul masiv de 105mm, acest gard oferă cea mai înaltă rezistență și durabilitate din categoria sa. Designul robust și elegant îl face perfect pentru aplicații comerciale și rezidențiale de lux, unde calitatea și aspectul estetic sunt prioritare.</span>
+                  <span className="text-white"> este un model premium din gama noastră de garduri orizontale casetat. Cu profilul masiv de 105mm, acest gard oferă rezistență și durabilitate ridicate în categoria sa. Designul robust și elegant îl face potrivit pentru aplicații comerciale și rezidențiale de lux, unde calitatea și aspectul estetic sunt importante.</span>
                 </p>
               </div>
               
@@ -234,7 +234,7 @@ export default function GardMC105() {
                 </div>
                 <h3 className="text-xl font-bold text-white mb-4">Premium Quality</h3>
                 <p className="text-gray-300">
-                  Cel mai robust model din gama noastră, proiectat pentru cele mai exigente aplicații.
+                  Un model foarte robust din gama noastră, proiectat pentru aplicații solicitante.
                 </p>
               </motion.div>
 

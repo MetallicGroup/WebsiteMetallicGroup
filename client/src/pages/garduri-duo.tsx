@@ -47,21 +47,21 @@ const duoModels = [
     id: 1,
     name: "MX 15 DUO",
     images: mx15CarouselImages,
-    description: "MX 15 DUO reprezintă soluția ideală pentru cei care doresc un gard metalic modern și funcțional. Cu un design tip jaluzea ingenios și profile de înaltă calitate, acest model oferă o combinație perfectă între estetică și funcționalitate. Sistemul DUO permite reglarea nivelului de intimitate și ventilație, făcându-l perfect pentru orice tip de proprietate.",
+    description: "MX 15 DUO reprezintă o soluție potrivită pentru cei care doresc un gard metalic modern și funcțional. Cu un design tip jaluzea și profile de înaltă calitate, acest model oferă un echilibru bun între estetică și funcționalitate. Sistemul DUO permite reglarea nivelului de intimitate și ventilație, făcându-l potrivit pentru diverse tipuri de proprietăți.",
     subtitle: "Gard metalic tip jaluzea"
   },
   {
     id: 2,
     name: "MX 25 DUO", 
     images: mx25CarouselImages,
-    description: "MX 25 DUO aduce un plus de robustețe și eleganță prin profilul său îmbunătățit de 25mm. Acest model combină durabilitatea excepțională cu un design sofisticat, oferind o soluție premium pentru protecția proprietății. Sistemul dual de jaluzele permite controlul perfect al luminii și aerului, menținând în același timp intimitatea dorită.",
+    description: "MX 25 DUO aduce un plus de robustețe și eleganță prin profilul său de 25mm. Acest model combină durabilitatea foarte bună cu un design rafinat, oferind o soluție avansată pentru protecția proprietății. Sistemul dual de jaluzele permite un control bun al luminii și aerului, menținând în același timp intimitatea dorită.",
     subtitle: "Gard metalic tip jaluzea"
   },
   {
     id: 3,
     name: "MX 60 DUO",
     images: mx60CarouselImages,
-    description: "MX 60 DUO este modelul de top din gama noastră, oferind cea mai înaltă rezistență și durabilitate. Cu profilul său masiv de 60mm și construcția heavy-duty, acest gard este perfect pentru aplicații comerciale și rezidențiale premium. Designul dual sofisticat oferă control complet asupra intimității și ventilației, reprezentând alegerea perfectă pentru cei care nu acceptă compromisuri.",
+    description: "MX 60 DUO este un model cu rezistență și durabilitate ridicate în gama noastră. Cu profilul său masiv de 60mm și construcția robustă, acest gard este potrivit pentru aplicații comerciale și rezidențiale. Designul dual permite un control bun asupra intimității și ventilației, fiind adecvat pentru cei care își doresc un grad ridicat de protecție.",
     subtitle: "Gard metalic tip jaluzea"
   }
 ];
@@ -130,7 +130,7 @@ export default function GarduriDuo() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 15 DUO</span>
-                  <span className="text-white"> reprezintă soluția ideală pentru cei care doresc un gard metalic modern și funcțional. Cu un design tip jaluzea ingenios și profile de înaltă calitate, acest model oferă o combinație perfectă între estetică și funcționalitate. Sistemul DUO permite reglarea nivelului de intimitate și ventilație, făcându-l perfect pentru orice tip de proprietate.</span>
+                  <span className="text-white"> reprezintă o soluție potrivită pentru cei care doresc un gard metalic modern și funcțional. Cu un design tip jaluzea și profile de înaltă calitate, acest model oferă un echilibru bun între estetică și funcționalitate. Sistemul DUO permite reglarea nivelului de intimitate și ventilație, făcându-l potrivit pentru diverse tipuri de proprietăți.</span>
                 </p>
               </div>
               
@@ -246,7 +246,7 @@ export default function GarduriDuo() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 25 DUO</span>
-                  <span className="text-white"> aduce un plus de robustețe și eleganță prin profilul său îmbunătățit de 25mm. Acest model combină durabilitatea excepțională cu un design sofisticat, oferind o soluție premium pentru protecția proprietății. Sistemul dual de jaluzele permite controlul perfect al luminii și aerului, menținând în același timp intimitatea dorită.</span>
+                  <span className="text-white"> aduce un plus de robustețe și eleganță prin profilul său de 25mm. Acest model combină durabilitatea foarte bună cu un design rafinat, oferind o soluție avansată pentru protecția proprietății. Sistemul dual de jaluzele permite un control bun al luminii și aerului, menținând în același timp intimitatea dorită.</span>
                 </p>
               </div>
               
@@ -289,7 +289,7 @@ export default function GarduriDuo() {
               <div className="prose prose-lg max-w-none">
                 <p className="text-xl leading-relaxed">
                   <span className="text-mg-yellow font-semibold">MX 60 DUO</span>
-                  <span className="text-white"> este modelul de top din gama noastră, oferind cea mai înaltă rezistență și durabilitate. Cu profilul său masiv de 60mm și construcția heavy-duty, acest gard este perfect pentru aplicații comerciale și rezidențiale premium. Designul dual sofisticat oferă control complet asupra intimității și ventilației, reprezentând alegerea perfectă pentru cei care nu acceptă compromisuri.</span>
+                  <span className="text-white"> este un model cu rezistență și durabilitate ridicate în gama noastră. Cu profilul său masiv de 60mm și construcția robustă, acest gard este potrivit pentru aplicații comerciale și rezidențiale. Designul dual permite un control bun asupra intimității și ventilației, fiind adecvat pentru cei care își doresc un grad ridicat de protecție.</span>
                 </p>
               </div>
               

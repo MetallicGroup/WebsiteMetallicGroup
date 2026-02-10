@@ -137,9 +137,9 @@ function TablaClickCantoSmart() {
                   >
                   CANTO SMART
                   Tablă Click Canto - SMART
-                  Tabla Click Canto SMART, o inovație în domeniul acoperișurilor, combină tehnologia avansată cu un design de excepție pentru a oferi o soluție de înaltă calitate.
+                  Tabla Click Canto SMART combină tehnologia avansată cu un design bine realizat pentru a oferi o soluție de acoperiș de calitate.
 
-                  Unul dintre cele mai impresionante aspecte ale acestui produs este rezistența sa mecanică superioară, asigurată de profilul unic, care garantează durabilitatea acoperișului pe termen lung.
+                  Un aspect important al acestui produs este rezistența sa mecanică ridicată, asigurată de profilul specific, care contribuie la durabilitatea acoperișului pe termen lung.
 
                   În plus, designul său inteligent include un decupaj 3D pentru suprapunere optimă, economisind resurse și timp în procesul de instalare.</motion.p>
                 </div>
