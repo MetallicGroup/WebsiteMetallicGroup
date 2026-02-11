@@ -25,6 +25,16 @@ const TiglaNobel = lazy(() => import("./pages/tigla-nobel"));
 const TiglaNobelSmart = lazy(() => import("./pages/tigla-nobel-smart"));
 const TablaClickCanto = lazy(() => import("./pages/tabla-click-canto"));
 const TablaClickCantoSmart = lazy(() => import("./pages/tabla-click-canto-smart"));
+const DeCeMetallicGroup = lazy(() => import("./pages/de-ce-metallic-group"));
+const ServiciiSiProduse = lazy(() => import("./pages/servicii-si-produse"));
+const CeTipDeGardSaAleg = lazy(() => import("./pages/ce-tip-de-gard-sa-aleg"));
+const GardMetalicVsLemn = lazy(() => import("./pages/gard-metalic-vs-lemn"));
+const CatCostaGardMetalic2026 = lazy(
+  () => import("./pages/cat-costa-gard-metalic-2026")
+);
+const GreseliMontajGardMetalic = lazy(
+  () => import("./pages/greseli-montaj-gard-metalic")
+);
 
 // Loading component for better UX
 const LoadingFallback = () => (
@@ -58,6 +68,18 @@ function Router() {
         <Route path="/tigla-nobel-smart" component={TiglaNobelSmart} />
         <Route path="/tabla-click-canto" component={TablaClickCanto} />
         <Route path="/tabla-click-canto-smart" component={TablaClickCantoSmart} />
+        <Route path="/de-ce-metallic-group/" component={DeCeMetallicGroup} />
+        <Route path="/servicii-si-produse/" component={ServiciiSiProduse} />
+        <Route path="/ce-tip-de-gard-sa-aleg/" component={CeTipDeGardSaAleg} />
+        <Route path="/gard-metalic-vs-lemn/" component={GardMetalicVsLemn} />
+        <Route
+          path="/cat-costa-gard-metalic-2026/"
+          component={CatCostaGardMetalic2026}
+        />
+        <Route
+          path="/greseli-montaj-gard-metalic/"
+          component={GreseliMontajGardMetalic}
+        />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

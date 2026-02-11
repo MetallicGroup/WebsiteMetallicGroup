@@ -198,6 +198,42 @@ export default function Footer() {
               >
                 Contact
               </button>
+              <a 
+                href="/de-ce-metallic-group/"
+                className="block text-left text-gray-300 hover:text-mg-yellow transition-colors"
+              >
+                De ce METALLIC GROUP
+              </a>
+              <a 
+                href="/servicii-si-produse/"
+                className="block text-left text-gray-300 hover:text-mg-yellow transition-colors"
+              >
+                Servicii și produse
+              </a>
+              <a 
+                href="/ce-tip-de-gard-sa-aleg/"
+                className="block text-left text-gray-300 hover:text-mg-yellow transition-colors"
+              >
+                Ce tip de gard să aleg?
+              </a>
+              <a 
+                href="/gard-metalic-vs-lemn/"
+                className="block text-left text-gray-300 hover:text-mg-yellow transition-colors"
+              >
+                Gard metalic vs lemn
+              </a>
+              <a 
+                href="/cat-costa-gard-metalic-2026/"
+                className="block text-left text-gray-300 hover:text-mg-yellow transition-colors"
+              >
+                Cât costă un gard metalic
+              </a>
+              <a 
+                href="/greseli-montaj-gard-metalic/"
+                className="block text-left text-gray-300 hover:text-mg-yellow transition-colors"
+              >
+                Greseli de montaj gard
+              </a>
             </div>
           </motion.div>
         </div>
