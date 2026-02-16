@@ -151,10 +151,28 @@ export default function Footer() {
               </div>
               <div className="flex items-start space-x-3">
                 <i className="fas fa-map-marker-alt text-mg-yellow mt-1"></i>
-                <span className="text-gray-300">
-                  Șoseaua Alexandriei 236<br />
-                  București, România
-                </span>
+                <div className="text-gray-300 space-y-2">
+                  <div>
+                    <span className="font-semibold text-mg-yellow">București</span>
+                    <br />
+                    <span>Șoseaua Alexandriei 236</span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-mg-yellow">Constanța</span>
+                    <br />
+                    <span>Strada Aurel Vlaicu 135</span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-mg-yellow">Giurgiu</span>
+                    <br />
+                    <span>Șoseaua București 126</span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-mg-yellow">Alexandria</span>
+                    <br />
+                    <span>Strada Alexandru Ghica 60</span>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>
