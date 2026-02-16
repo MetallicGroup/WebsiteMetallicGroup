@@ -84,7 +84,7 @@ export default function GardMX60Duo() {
                   size="lg"
                   icon="fas fa-phone"
                   className="px-8"
-                  onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => window.open('https://app.metallicgroup.ro/', '_blank')}
                 >
                   SOLICITĂ OFERTĂ
                 </EnhancedButton>

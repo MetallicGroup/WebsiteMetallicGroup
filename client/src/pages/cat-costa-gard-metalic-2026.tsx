@@ -36,11 +36,11 @@ export default function CatCostaGardMetalic2026() {
           </motion.p>
 
           <div className="flex flex-wrap gap-4">
-            <Link href="/cat-costa-gard-metalic-2026/">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="primary" size="lg" icon="fas fa-calculator">
                 Calculează preț
               </EnhancedButton>
-            </Link>
+            </a>
             <Link href="/garduri-mx">
               <EnhancedButton variant="outline" size="lg">
                 Vezi modele
@@ -130,11 +130,11 @@ export default function CatCostaGardMetalic2026() {
               Introdu lungimile tronsoanelor, înălțimea și modelul de gard, iar
               aplicația îți afișează un preț estimativ și lista de componente.
             </p>
-            <Link href="/cat-costa-gard-metalic-2026/">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="primary" size="lg" icon="fas fa-calculator">
                 Deschide aplicația de calcul
               </EnhancedButton>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -190,11 +190,11 @@ export default function CatCostaGardMetalic2026() {
               ales.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact">
+              <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
                 <EnhancedButton variant="primary" size="lg">
                   Trimite datele proiectului
                 </EnhancedButton>
-              </Link>
+              </a>
               <Link href="/garduri-mx">
                 <EnhancedButton variant="outline" size="lg">
                   Vezi modele disponibile

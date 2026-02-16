@@ -134,7 +134,7 @@ export default function TiglaNobel() {
                       CU PROFIL ÎNALT
                     </h3>
                     <p className="text-xl leading-relaxed">
-                      <span className="text-white">Țigla metalică Nobel reprezintă o combinație de eleganță, durabilitate și funcționalitate, cu o durată de viață de peste 50 de ani. Acest produs se distinge în oferta Metallic Roof prin calitatea ridicată și raportul bun calitate-preț, aducând un plus de confort și stil locuinței dumneavoastră.</span>
+                      <span className="text-white">Țigla metalică Nobel reprezintă o combinație de eleganță, durabilitate și funcționalitate, cu o durată de viață de peste 50 de ani. Acest produs se distinge în oferta Metallic Group prin calitatea ridicată și raportul bun calitate-preț, aducând un plus de confort și stil locuinței dumneavoastră.</span>
                     </p>
                     <p className="text-xl leading-relaxed mt-4">
                       <span className="text-white">Modelul Nobel este o alegere inspirată pentru diverse stiluri arhitecturale, oferind un acoperiș metalic de excepție, durabil și cu un aspect rafinat.</span>

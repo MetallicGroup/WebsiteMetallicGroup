@@ -46,11 +46,11 @@ export default function ServiciiSiProduse() {
                 Vezi modele
               </EnhancedButton>
             </Link>
-            <Link href="/contact">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="outline" size="lg" icon="fas fa-envelope">
                 Cere ofertă
               </EnhancedButton>
-            </Link>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -97,11 +97,11 @@ export default function ServiciiSiProduse() {
                 <li>• recomandări pentru poziționarea porților</li>
                 <li>• estimări orientative de cost</li>
               </ul>
-              <Link href="/contact" className="mt-auto">
+              <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer" className="mt-auto block">
                 <span className="text-mg-yellow text-sm hover:underline">
                   Programează o discuție cu un consultant
                 </span>
-              </Link>
+              </a>
             </div>
 
             <div className="bg-mg-black/60 border border-mg-yellow/30 rounded-2xl p-6 flex flex-col">
@@ -234,11 +234,11 @@ export default function ServiciiSiProduse() {
               material, accesorii, opțional montaj.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact">
+              <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
                 <EnhancedButton variant="primary" size="lg">
                   Contactează-ne
                 </EnhancedButton>
-              </Link>
+              </a>
               <Link href="/garduri-mx">
                 <EnhancedButton variant="outline" size="lg">
                   Vezi modelele de gard

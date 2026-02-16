@@ -41,11 +41,11 @@ export default function GardMetalicVsLemn() {
                 Vezi garduri tip jaluzea
               </EnhancedButton>
             </Link>
-            <Link href="/contact">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="outline" size="lg">
                 Cere ofertă
               </EnhancedButton>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -189,11 +189,11 @@ export default function GardMetalicVsLemn() {
                   Vezi garduri tip jaluzea
                 </EnhancedButton>
               </Link>
-              <Link href="/contact">
+              <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
                 <EnhancedButton variant="outline" size="lg">
                   Cere ofertă
                 </EnhancedButton>
-              </Link>
+              </a>
             </div>
           </div>
         </div>

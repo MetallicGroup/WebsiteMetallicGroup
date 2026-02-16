@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { EnhancedButton } from "./ui/enhanced-button";
 import gardIcon from "@assets/gard transparent_1750229118019.png";
 import tiglaIcon from "@assets/Untitled design_1750230051391.png";
@@ -140,6 +140,7 @@ const NavItem = ({ icon, text, onClick, hasDropdown = false, dropdownItems = [] 
 };
 
 export default function Header() {
+  const [, setLocation] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -194,7 +195,7 @@ export default function Header() {
             <NavItem 
               icon="fas fa-users"
               text="Despre noi"
-              onClick={() => scrollToSection("despre")}
+              onClick={() => { setIsMenuOpen(false); setLocation("/de-ce-metallic-group/"); }}
             />
             
             <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
@@ -273,7 +274,7 @@ export default function Header() {
             >
               <div className="flex flex-col space-y-4">
                 <button
-                  onClick={() => scrollToSection("despre")}
+                  onClick={() => { setIsMenuOpen(false); setLocation("/de-ce-metallic-group/"); }}
                   className="text-white hover:text-mg-yellow transition-colors text-left"
                 >
                   Despre noi

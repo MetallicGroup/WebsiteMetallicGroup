@@ -49,12 +49,12 @@ export default function DeCeMetallicGroup() {
                 Vezi modelele
               </EnhancedButton>
             </Link>
-            <Link href="/cat-costa-gard-metalic-2026/">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="outline" size="lg" icon="fas fa-calculator">
                 Calculează prețul instant
               </EnhancedButton>
-            </Link>
-            <Link href="/contact">
+            </a>
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton
                 variant="ghost"
                 size="lg"
@@ -63,7 +63,7 @@ export default function DeCeMetallicGroup() {
               >
                 Cere consultanță gratuită
               </EnhancedButton>
-            </Link>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -215,11 +215,11 @@ export default function DeCeMetallicGroup() {
                   Vezi modele jaluzea
                 </EnhancedButton>
               </Link>
-              <Link href="/contact">
+              <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer" className="block">
                 <EnhancedButton variant="outline" size="sm" className="w-full">
                   Programează o discuție
                 </EnhancedButton>
-              </Link>
+              </a>
             </div>
           </aside>
         </div>
@@ -300,12 +300,14 @@ export default function DeCeMetallicGroup() {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/contact"
+                  <a
+                    href="https://app.metallicgroup.ro/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-mg-yellow"
                   >
                     • Discută direct cu un consultant METALLIC GROUP
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>

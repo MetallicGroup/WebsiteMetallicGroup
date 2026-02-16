@@ -250,20 +250,20 @@ export default function Footer() {
             <div>
               <h4 className="text-mg-yellow font-semibold mb-3">Termeni și condiții</h4>
               <p className="mb-2">
-                Metallic Roof oferă produse și servicii pentru acoperișuri și sisteme de împrejmuire, în baza ofertelor
+                Metallic Group oferă produse și servicii pentru acoperișuri și sisteme de împrejmuire, în baza ofertelor
                 personalizate transmise clienților. Imaginile și descrierile de pe acest site au caracter informativ,
                 iar caracteristicile finale ale produselor sunt cele menționate în oferta și contractul agreat de părți.
               </p>
               <p>
                 Prețurile, condițiile comerciale și disponibilitatea produselor pot fi modificate fără notificare
-                prealabilă. Metallic Roof nu poate fi făcută răspunzătoare pentru eventuale erori de afișare sau
+                prealabilă. Metallic Group nu poate fi făcută răspunzătoare pentru eventuale erori de afișare sau
                 pentru utilizarea necorespunzătoare a produselor, responsabilitatea montajului revenind executantului.
               </p>
             </div>
             <div>
               <h4 className="text-mg-yellow font-semibold mb-3">Politica de confidențialitate</h4>
               <p className="mb-2">
-                Metallic Roof prelucrează datele cu caracter personal furnizate prin formularul de contact exclusiv
+                Metallic Group prelucrează datele cu caracter personal furnizate prin formularul de contact exclusiv
                 pentru a răspunde solicitărilor și pentru comunicarea ofertelor comerciale. Temeiul prelucrării este
                 consimțământul dumneavoastră și interesul legitim de a vă furniza informații relevante.
               </p>

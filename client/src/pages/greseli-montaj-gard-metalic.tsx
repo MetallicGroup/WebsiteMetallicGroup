@@ -41,11 +41,11 @@ export default function GreseliMontajGardMetalic() {
                 Vezi modelele de gard
               </EnhancedButton>
             </Link>
-            <Link href="/contact">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="outline" size="lg">
                 Cere consultanță
               </EnhancedButton>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -150,11 +150,11 @@ export default function GreseliMontajGardMetalic() {
                 Ghid complet de montaj
               </EnhancedButton>
             </Link>
-            <Link href="/contact">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="outline" size="lg">
                 Cere consultanță
               </EnhancedButton>
-            </Link>
+            </a>
           </div>
         </div>
       </section>

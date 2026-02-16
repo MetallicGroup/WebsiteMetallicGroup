@@ -41,16 +41,16 @@ export default function CeTipDeGardSaAleg() {
                 Vezi toate modelele
               </EnhancedButton>
             </Link>
-            <Link href="/cat-costa-gard-metalic-2026/">
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="outline" size="lg">
                 Calculează preț
               </EnhancedButton>
-            </Link>
-            <Link href="/contact">
+            </a>
+            <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
               <EnhancedButton variant="ghost" size="lg" className="border border-mg-yellow/40">
                 Cere măsurători gratuite
               </EnhancedButton>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -262,16 +262,16 @@ export default function CeTipDeGardSaAleg() {
                   Vezi toate modelele
                 </EnhancedButton>
               </Link>
-              <Link href="/cat-costa-gard-metalic-2026/">
+              <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
                 <EnhancedButton variant="outline" size="lg">
                   Calculează preț
                 </EnhancedButton>
-              </Link>
-              <Link href="/contact">
+              </a>
+              <a href="https://app.metallicgroup.ro/" target="_blank" rel="noopener noreferrer">
                 <EnhancedButton variant="ghost" size="lg" className="border border-mg-yellow/40">
                   Cere măsurători gratuite
                 </EnhancedButton>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
