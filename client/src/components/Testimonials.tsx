@@ -2,46 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
-const FEMALE_FIRST_NAMES = [
-  "oana",
-  "roxana",
-  "denisa",
-  "corina",
-  "cristiana",
-  "maria",
-];
-
-function isFemale(authorName: string): boolean {
-  const first = authorName.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
-  return FEMALE_FIRST_NAMES.some((n) => first.startsWith(n) || first === n);
-}
-
-// Poze diferite pentru bărbați (în ordinea apariției în REVIEWS)
-const AVATAR_MALES = [
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1552375526-8707e0601a4a?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1599566150163-29194dabadad?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1545167622-3a6ac756afa4?auto=format&fit=crop&w=150&h=150",
-];
-
-// Poze diferite pentru femei
-const AVATAR_FEMALES = [
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&h=150",
-  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150",
-];
+const AVATAR_PLACEHOLDER = "/avatar-placeholder.png";
 
 type Review = {
   author_name: string;
@@ -119,19 +80,6 @@ const REVIEWS: Review[] = [
   },
 ];
 
-function getAvatarUrl(reviewIndex: number, authorName: string): string {
-  if (isFemale(authorName)) {
-    const femaleIndex = REVIEWS.slice(0, reviewIndex).filter((r) =>
-      isFemale(r.author_name)
-    ).length;
-    return AVATAR_FEMALES[femaleIndex % AVATAR_FEMALES.length];
-  }
-  const maleIndex = REVIEWS.slice(0, reviewIndex).filter(
-    (r) => !isFemale(r.author_name)
-  ).length;
-  return AVATAR_MALES[maleIndex % AVATAR_MALES.length];
-}
-
 const NUM_SLIDES = Math.ceil(REVIEWS.length / 3);
 
 export default function Testimonials() {
@@ -204,7 +152,7 @@ export default function Testimonials() {
                     )}
                     <div className="flex items-center gap-3 mt-auto">
                       <img
-                        src={getAvatarUrl(slideIdx * 3 + i, review.author_name)}
+                        src={AVATAR_PLACEHOLDER}
                         alt=""
                         className="w-12 h-12 rounded-full object-cover flex-shrink-0"
                       />
