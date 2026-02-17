@@ -1,11 +1,6 @@
-import { useEffect, useState, useCallback } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-
-const AVATAR_MALE =
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150";
-const AVATAR_FEMALE =
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150";
 
 const FEMALE_FIRST_NAMES = [
   "oana",
@@ -20,6 +15,33 @@ function isFemale(authorName: string): boolean {
   const first = authorName.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
   return FEMALE_FIRST_NAMES.some((n) => first.startsWith(n) || first === n);
 }
+
+// Poze diferite pentru bărbați (în ordinea apariției în REVIEWS)
+const AVATAR_MALES = [
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1552375526-8707e0601a4a?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1599566150163-29194dabadad?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1545167622-3a6ac756afa4?auto=format&fit=crop&w=150&h=150",
+];
+
+// Poze diferite pentru femei
+const AVATAR_FEMALES = [
+  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&h=150",
+  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150",
+];
 
 type Review = {
   author_name: string;
@@ -97,7 +119,18 @@ const REVIEWS: Review[] = [
   },
 ];
 
-const CAROUSEL_INTERVAL_MS = 2000;
+function getAvatarUrl(reviewIndex: number, authorName: string): string {
+  if (isFemale(authorName)) {
+    const femaleIndex = REVIEWS.slice(0, reviewIndex).filter((r) =>
+      isFemale(r.author_name)
+    ).length;
+    return AVATAR_FEMALES[femaleIndex % AVATAR_FEMALES.length];
+  }
+  const maleIndex = REVIEWS.slice(0, reviewIndex).filter(
+    (r) => !isFemale(r.author_name)
+  ).length;
+  return AVATAR_MALES[maleIndex % AVATAR_MALES.length];
+}
 
 const NUM_SLIDES = Math.ceil(REVIEWS.length / 3);
 
@@ -108,14 +141,10 @@ export default function Testimonials() {
   const slideIndex = Math.min(currentIndex, NUM_SLIDES - 1);
   const slideOffset = slideIndex * (100 / NUM_SLIDES);
 
-  const goNext = useCallback(() => {
+  const goPrev = () =>
+    setCurrentIndex((i) => (i === 0 ? NUM_SLIDES - 1 : i - 1));
+  const goNext = () =>
     setCurrentIndex((i) => (i + 1) % NUM_SLIDES);
-  }, []);
-
-  useEffect(() => {
-    const t = setInterval(goNext, CAROUSEL_INTERVAL_MS);
-    return () => clearInterval(t);
-  }, [goNext]);
 
   const getReviewsForSlide = (slide: number) => {
     const start = slide * 3;
@@ -175,11 +204,7 @@ export default function Testimonials() {
                     )}
                     <div className="flex items-center gap-3 mt-auto">
                       <img
-                        src={
-                          isFemale(review.author_name)
-                            ? AVATAR_FEMALE
-                            : AVATAR_MALE
-                        }
+                        src={getAvatarUrl(slideIdx * 3 + i, review.author_name)}
                         alt=""
                         className="w-12 h-12 rounded-full object-cover flex-shrink-0"
                       />
@@ -194,20 +219,38 @@ export default function Testimonials() {
           </motion.div>
         </div>
 
-        <div className="flex justify-center gap-2 mt-8">
-          {Array.from({ length: NUM_SLIDES }).map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Recenzie ${i + 1}`}
-              onClick={() => setCurrentIndex(i)}
-              className={`h-2 rounded-full transition-all ${
-                i === slideIndex
-                  ? "w-6 bg-mg-yellow"
-                  : "w-2 bg-mg-yellow/40 hover:bg-mg-yellow/60"
-              }`}
-            />
-          ))}
+        <div className="flex justify-center items-center gap-4 mt-8">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Anterior"
+            className="w-10 h-10 rounded-full border-2 border-mg-yellow/60 text-mg-yellow flex items-center justify-center hover:bg-mg-yellow/20 transition-colors"
+          >
+            <i className="fas fa-chevron-left text-sm" />
+          </button>
+          <div className="flex gap-2">
+            {Array.from({ length: NUM_SLIDES }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Slide ${i + 1}`}
+                onClick={() => setCurrentIndex(i)}
+                className={`h-2 rounded-full transition-all ${
+                  i === slideIndex
+                    ? "w-6 bg-mg-yellow"
+                    : "w-2 bg-mg-yellow/40 hover:bg-mg-yellow/60"
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Următor"
+            className="w-10 h-10 rounded-full border-2 border-mg-yellow/60 text-mg-yellow flex items-center justify-center hover:bg-mg-yellow/20 transition-colors"
+          >
+            <i className="fas fa-chevron-right text-sm" />
+          </button>
         </div>
       </div>
     </section>
