@@ -1,166 +1,214 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
-type GoogleReview = {
+const AVATAR_MALE =
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150";
+const AVATAR_FEMALE =
+  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150";
+
+const FEMALE_FIRST_NAMES = [
+  "oana",
+  "roxana",
+  "denisa",
+  "corina",
+  "cristiana",
+  "maria",
+];
+
+function isFemale(authorName: string): boolean {
+  const first = authorName.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
+  return FEMALE_FIRST_NAMES.some((n) => first.startsWith(n) || first === n);
+}
+
+type Review = {
   author_name: string;
-  profile_photo_url?: string;
-  rating: number;
   text: string;
-  relative_time_description?: string;
+  time: string;
 };
 
-// Fallback manual în caz că API-ul Google nu răspunde
-const fallbackTestimonials: GoogleReview[] = [
+const REVIEWS: Review[] = [
   {
-    author_name: "Client Metallic Group",
-    rating: 5,
-    text: "Servicii foarte bune și montaj corect. Recomand!",
-    profile_photo_url:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100",
+    author_name: "Marius Baloiu",
+    text: "Foarte multumit ! Seriozitate si profesionalism !",
+    time: "acum 7 ore",
+  },
+  { author_name: "Cristian Albei", text: "", time: "acum 22 ore" },
+  { author_name: "Iancu Oana", text: "", time: "acum 5 luni" },
+  { author_name: "Ghiulendan Amet", text: "", time: "acum 7 luni" },
+  {
+    author_name: "Grig Adamov",
+    text: "Oameni amabili, serviabili, produsele corespund descrierii. Per total o experiență foarte plăcută!",
+    time: "acum 10 luni",
+  },
+  {
+    author_name: "Roxana Albei",
+    text: "Produse calitative, profesionalism din partea angajaților. Recomand!",
+    time: "acum 1 an",
+  },
+  {
+    author_name: "Marian Bajenaru",
+    text: "Mulțumesc pentru ajutorul acordat de către domnul Alexandru Croitoru, ptr. modul în care a abordat această lucrare, de la elaborarea ofertei până la detalii în amănunt despre montaj. O firmă excelentă, o recomand la toată lumea. 🙏🙏🙏",
+    time: "acum 1 an",
+  },
+  {
+    author_name: "Laurențiu Urum",
+    text: "Suntem foarte mulțumiți, sunt o echipă de profesioniști. Recomand.",
+    time: "acum 1 an",
+  },
+  {
+    author_name: "Manuc-Emanuel Vochici",
+    text: "1. Modul de interacțiune între beneficiar și firmă. 2. Respectarea termenelor impuse prin contract.",
+    time: "acum 1 an",
+  },
+  { author_name: "George Pavel", text: "", time: "acum 1 an" },
+  {
+    author_name: "Razvan Rosu",
+    text: "Cei mai buni și calitativ de pe piață! Recomand cu toată încrederea.",
+    time: "acum 1 an",
+  },
+  { author_name: "Denisa Maria Balint", text: "", time: "acum 1 an" },
+  {
+    author_name: "Corina Stefan",
+    text: "O echipă cu valori reale, oneste, puse în lucru de oameni faini. Sunt în categoria „furnizori”, unul dintre cei atenți la detalii și apreciez cum echipa e orientată spre clienți.",
+    time: "acum 1 an",
+  },
+  { author_name: "Florin Daniel Ungureanu", text: "", time: "acum 1 an" },
+  {
+    author_name: "Ionel Rasia",
+    text: "Calitate, seriozitate și promptitudine.",
+    time: "acum 1 an",
+  },
+  { author_name: "Cristiana C.", text: "", time: "acum 1 an" },
+  {
+    author_name: "Mircea Stoean",
+    text: "Foarte mulțumit!",
+    time: "acum 1 an",
+  },
+  {
+    author_name: "Marcel Plopeanu",
+    text: "Calitate, seriozitate, promptitudine și lucrare bine făcută. Recomand tuturor celor care au nevoie de un acoperiș de calitate.",
+    time: "acum 1 an",
+  },
+  {
+    author_name: "Toni Stanescu",
+    text: "Sunt foarte mulțumit de produsul cumpărat de la firma dvs. Comunicarea cu personalul dvs a fost excelentă! Toate cele bune!",
+    time: "acum 1 an",
   },
 ];
 
+const CAROUSEL_INTERVAL_MS = 2000;
+
+const NUM_SLIDES = Math.ceil(REVIEWS.length / 3);
+
 export default function Testimonials() {
   const { ref, isVisible } = useScrollReveal();
-  const [reviews, setReviews] = useState<GoogleReview[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
-    const apiKey = import.meta.env.VITE_GOOGLE_PLACES_API_KEY;
-    const placeId = import.meta.env.VITE_GOOGLE_PLACE_ID;
+  const slideIndex = Math.min(currentIndex, NUM_SLIDES - 1);
+  const slideOffset = slideIndex * (100 / NUM_SLIDES);
 
-    if (!apiKey || !placeId) {
-      setError("Lipsește configurarea pentru Google Places API.");
-      setLoading(false);
-      return;
-    }
-
-    const controller = new AbortController();
-
-    const fetchReviews = async () => {
-      try {
-        const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=rating,user_ratings_total,reviews&key=${apiKey}&language=ro`;
-        const res = await fetch(url, { signal: controller.signal });
-        const data = await res.json();
-
-        if (data.status !== "OK" || !data.result?.reviews) {
-          setError("Nu am putut încărca recenziile Google.");
-          setReviews(fallbackTestimonials);
-        } else {
-          const onlyFiveStars: GoogleReview[] = data.result.reviews
-            .filter((r: any) => r.rating === 5)
-            .map((r: any) => ({
-              author_name: r.author_name,
-              profile_photo_url: r.profile_photo_url,
-              rating: r.rating,
-              text: r.text,
-              relative_time_description: r.relative_time_description,
-            }));
-
-          setReviews(onlyFiveStars.length > 0 ? onlyFiveStars : fallbackTestimonials);
-        }
-      } catch (e) {
-        if (e instanceof DOMException && e.name === "AbortError") return;
-        setError("Nu am putut încărca recenziile Google.");
-        setReviews(fallbackTestimonials);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchReviews();
-    return () => controller.abort();
+  const goNext = useCallback(() => {
+    setCurrentIndex((i) => (i + 1) % NUM_SLIDES);
   }, []);
 
-  const displayedReviews = reviews.slice(0, 6);
+  useEffect(() => {
+    const t = setInterval(goNext, CAROUSEL_INTERVAL_MS);
+    return () => clearInterval(t);
+  }, [goNext]);
+
+  const getReviewsForSlide = (slide: number) => {
+    const start = slide * 3;
+    return REVIEWS.slice(start, start + 3);
+  };
 
   return (
-    <section className="py-20 bg-mg-black">
+    <section className="py-20 bg-mg-black" ref={ref}>
       <div className="container mx-auto px-4">
         <motion.div
-          ref={ref}
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow mb-4">
-            Recenzii Google
+          <h2 className="text-4xl md:text-5xl font-bold text-mg-yellow">
+            Recenzii
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-2">
-            Doar recenziile de <span className="font-bold text-mg-yellow">5 stele</span>,
-            preluate direct din profilul Google Metallic Group.
-          </p>
-          <div className="flex items-center justify-center gap-2 text-gray-400 text-sm">
-            <i className="fab fa-google text-mg-yellow" />
-            <span>Recenzii afișate prin Google Places API</span>
-          </div>
-          {error && (
-            <p className="mt-3 text-sm text-red-400">
-              {error} – momentan afișăm un testimonial de rezervă.
-            </p>
-          )}
         </motion.div>
 
-        {loading ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 3 }).map((_, i) => (
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex"
+            style={{ width: `${NUM_SLIDES * 100}%` }}
+            animate={{ x: `-${slideOffset}%` }}
+            transition={{ type: "tween", duration: 0.5, ease: "easeInOut" }}
+          >
+            {Array.from({ length: NUM_SLIDES }).map((_, slideIdx) => (
               <div
-                key={i}
-                className="bg-mg-gray rounded-xl p-6 animate-pulse h-48"
+                key={slideIdx}
+                className="flex gap-4 md:gap-6 px-1"
+                style={{ flex: `0 0 ${100 / NUM_SLIDES}%` }}
               >
-                <div className="h-4 w-24 bg-gray-700 rounded mb-4" />
-                <div className="h-3 w-full bg-gray-700 rounded mb-2" />
-                <div className="h-3 w-3/4 bg-gray-700 rounded mb-2" />
-                <div className="h-3 w-2/3 bg-gray-700 rounded" />
+                {getReviewsForSlide(slideIdx).map((review, i) => (
+                  <div
+                    key={`${review.author_name}-${slideIdx}-${i}`}
+                    className="flex-1 min-w-0 rounded-xl bg-mg-gray/80 border border-mg-yellow/20 p-6 flex flex-col"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex text-mg-yellow text-sm">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <i key={star} className="fas fa-star" />
+                        ))}
+                      </div>
+                      <span className="text-xs text-gray-400">
+                        {review.time}
+                      </span>
+                    </div>
+                    {review.text ? (
+                      <p className="text-gray-300 text-sm md:text-base italic flex-1 mb-4">
+                        „{review.text}”
+                      </p>
+                    ) : (
+                      <p className="text-gray-500 text-sm italic flex-1 mb-4">
+                        Recenzie 5 stele
+                      </p>
+                    )}
+                    <div className="flex items-center gap-3 mt-auto">
+                      <img
+                        src={
+                          isFemale(review.author_name)
+                            ? AVATAR_FEMALE
+                            : AVATAR_MALE
+                        }
+                        alt=""
+                        className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+                      />
+                      <span className="font-semibold text-mg-yellow text-sm truncate">
+                        {review.author_name}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
             ))}
-          </div>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {displayedReviews.map((review, index) => (
-              <motion.div
-                key={`${review.author_name}-${index}`}
-                className="bg-mg-gray rounded-xl p-6 hover:scale-105 transition-all duration-300"
-                initial={{ opacity: 0, y: 50 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.8, delay: index * 0.15 }}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex text-mg-yellow">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <i key={i} className="fas fa-star" />
-                    ))}
-                  </div>
-                  {review.relative_time_description && (
-                    <span className="text-xs text-gray-400">
-                      {review.relative_time_description}
-                    </span>
-                  )}
-                </div>
-                <p className="text-gray-300 mb-6 italic">"{review.text}"</p>
-                <div className="flex items-center">
-                  <img
-                    src={
-                      review.profile_photo_url ||
-                      "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/restaurant-71.png"
-                    }
-                    alt={review.author_name}
-                    className="w-12 h-12 rounded-full mr-4 object-cover"
-                  />
-                  <div>
-                    <div className="font-bold text-mg-yellow">
-                      {review.author_name}
-                    </div>
-                    <div className="text-xs text-gray-400">Recenzie Google</div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        )}
+          </motion.div>
+        </div>
+
+        <div className="flex justify-center gap-2 mt-8">
+          {Array.from({ length: NUM_SLIDES }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Recenzie ${i + 1}`}
+              onClick={() => setCurrentIndex(i)}
+              className={`h-2 rounded-full transition-all ${
+                i === slideIndex
+                  ? "w-6 bg-mg-yellow"
+                  : "w-2 bg-mg-yellow/40 hover:bg-mg-yellow/60"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
