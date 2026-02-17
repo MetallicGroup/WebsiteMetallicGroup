@@ -303,22 +303,34 @@ export default function Footer() {
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-            {/* ANPC Logo - Left side */}
-            <div className="flex-shrink-0">
-              <a 
-                href="https://reclamatiisal.anpc.ro" 
-                target="_blank" 
+          <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 gap-6">
+            {/* Parteneri / Oferte - ANPC + CEL.ro */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-6">
+              <a
+                href="https://reclamatiisal.anpc.ro"
+                target="_blank"
                 rel="noopener noreferrer"
               >
-                <img 
-                  src={anpcLogo} 
-                  alt="ANPC - Soluționarea online și alternativă a litigiilor" 
+                <img
+                  src={anpcLogo}
+                  alt="ANPC - Soluționarea online și alternativă a litigiilor"
                   className="h-24 md:h-32 w-auto opacity-80 hover:opacity-100 transition-opacity"
                 />
               </a>
+              <a
+                href="https://www.cel.ro/marketplace/metallic-group/a6z8/oferte"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://s1.cel.ro/images/logo_backlink.png"
+                  alt="www.cel.ro"
+                  className="h-12 md:h-14 w-auto opacity-80 hover:opacity-100 transition-opacity"
+                  style={{ border: 0 }}
+                />
+              </a>
             </div>
-            
+
             {/* Copyright text - Center/Right */}
             <div className="text-center md:text-right">
               <p className="text-gray-400">
