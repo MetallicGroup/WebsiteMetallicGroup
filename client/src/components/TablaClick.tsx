@@ -87,8 +87,46 @@ export default function TablaClick() {
           </p>
         </motion.div>
 
-        {/* Carousel Container */}
-        <div className="relative max-w-6xl mx-auto">
+        {/* Mobile layout: simplu, fără carusel ca să nu se suprapună butoanele */}
+        <div className="md:hidden grid grid-cols-1 gap-6 max-w-xl mx-auto">
+          {tablaClickModels.map((model) => (
+            <div
+              key={model.id}
+              className="rounded-2xl bg-mg-black/40 border border-mg-yellow/30 overflow-hidden"
+            >
+              <div className="bg-mg-black/40">
+                <img
+                  src={model.image}
+                  alt={model.name}
+                  className="w-full h-56 object-contain"
+                />
+              </div>
+              <div className="p-4 flex flex-col items-center gap-3">
+                <h3 className="text-xl font-bold text-mg-yellow">
+                  {model.name}
+                </h3>
+                <EnhancedButton
+                  variant="primary"
+                  size="md"
+                  icon="fas fa-info-circle"
+                  className="w-full max-w-xs"
+                  onClick={() => {
+                    if (model.name === "CANTO") {
+                      window.location.href = "/tabla-click-canto";
+                    } else if (model.name === "CANTO SMART") {
+                      window.location.href = "/tabla-click-canto-smart";
+                    }
+                  }}
+                >
+                  VEZI DETALII
+                </EnhancedButton>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop carousel */}
+        <div className="hidden md:block relative max-w-6xl mx-auto">
           <div className="overflow-hidden rounded-xl">
             <div 
               className={`flex transition-transform duration-500 ease-in-out ${isTransitioning ? 'transition-none' : ''}`}

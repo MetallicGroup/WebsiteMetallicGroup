@@ -54,7 +54,30 @@ const fencingModels = [
   }
 ];
 
-// Create extended array for infinite loop effect
+const getModelUrl = (id: string): string => {
+  switch (id) {
+    case "mx15-duo":
+      return "/gard-mx-15-duo";
+    case "mx25-duo":
+      return "/gard-mx-25-duo";
+    case "mx60-duo":
+      return "/gard-mx-60-duo";
+    case "mx15":
+      return "/gard-mx-15";
+    case "mx25":
+      return "/gard-mx-25";
+    case "mx60":
+      return "/gard-mx-60";
+    case "mx75":
+      return "/gard-mc-75";
+    case "mx150":
+      return "/gard-mc-105";
+    default:
+      return "/garduri-mx";
+  }
+};
+
+// Create extended array for infinite loop effect (desktop only)
 const createExtendedArray = (arr: typeof fencingModels) => {
   return [...arr, ...arr, ...arr];
 };
@@ -129,15 +152,49 @@ export default function MetalFencing() {
           </p>
         </motion.div>
 
-        {/* Carousel */}
-        <div className="relative max-w-7xl mx-auto">
+        {/* Mobile layout: simple grid, fără carusel pentru a nu tăia butoanele */}
+        <div className="md:hidden grid grid-cols-1 gap-6">
+          {fencingModels.map((model) => (
+            <div
+              key={model.id}
+              className="rounded-2xl bg-mg-black/40 border border-mg-yellow/30 overflow-hidden"
+            >
+              <div className="bg-mg-black/40">
+                <img
+                  src={model.image}
+                  alt={model.name}
+                  className="w-full h-60 object-contain"
+                />
+              </div>
+              <div className="p-4 flex flex-col items-center gap-3">
+                <h3 className="text-xl font-bold text-mg-yellow">
+                  {model.name}
+                </h3>
+                <EnhancedButton
+                  variant="primary"
+                  size="md"
+                  icon="fas fa-info-circle"
+                  className="w-full max-w-xs"
+                  onClick={() => {
+                    window.location.href = getModelUrl(model.id);
+                  }}
+                >
+                  VEZI DETALII
+                </EnhancedButton>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop carousel */}
+        <div className="hidden md:block relative max-w-7xl mx-auto">
           <div className="overflow-hidden rounded-2xl">
             <div 
               className={`flex transition-transform duration-500 ease-in-out ${isTransitioning ? 'transition-none' : ''}`}
               style={{ transform: `translateX(-${currentSlide * (100/3)}%)` }}
             >
               {extendedModels.map((model, index) => (
-                <div key={`${model.id}-${index}`} className="w-1/3 flex-shrink-0 px-4">
+              <div key={`${model.id}-${index}`} className="w-1/3 flex-shrink-0 px-4">
                   <motion.div
                     className="group h-full relative"
                     whileHover={{ y: -8 }}
@@ -167,12 +224,7 @@ export default function MetalFencing() {
                         icon="fas fa-info-circle"
                         className="px-6 group-hover:scale-105 transition-transform duration-300"
                         onClick={() => {
-                          const sectionId = model.id.includes('duo') ? 'duo' : 
-                                          model.id.includes('casetat') ? 'casetat' : 'mx';
-                          const element = document.getElementById(sectionId);
-                          if (element) {
-                            element.scrollIntoView({ behavior: 'smooth' });
-                          }
+                          window.location.href = getModelUrl(model.id);
                         }}
                       >
                         VEZI DETALII
