@@ -239,7 +239,15 @@ export default function Header() {
                 { text: "CANTO SMART", onClick: () => window.location.href = "/tabla-click-canto-smart" }
               ]}
             />
-            
+
+            <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
+
+            <NavItem
+              icon="fas fa-blog"
+              text="Blog"
+              onClick={() => { setIsMenuOpen(false); setLocation("/blog/"); }}
+            />
+
             <div className="w-px h-6 bg-mg-yellow/30 transform rotate-12 mx-2"></div>
             
             {/* Buton Oferta Special */}
@@ -296,6 +304,12 @@ export default function Header() {
                   className="text-white hover:text-mg-yellow transition-colors text-left"
                 >
                   Tabla Click
+                </button>
+                <button
+                  onClick={() => { setIsMenuOpen(false); setLocation("/blog/"); }}
+                  className="text-white hover:text-mg-yellow transition-colors text-left"
+                >
+                  Blog
                 </button>
                 <button
                   onClick={() => window.open("https://app.metallicgroup.ro", "_blank")}

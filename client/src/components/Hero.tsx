@@ -70,6 +70,14 @@ export default function Hero() {
               size="lg"
               icon="fas fa-info-circle"
               className="text-lg"
+              onClick={() => {
+                const section = document.getElementById("garduri");
+                if (section) {
+                  section.scrollIntoView({ behavior: "smooth" });
+                } else {
+                  window.location.href = "/garduri-mx";
+                }
+              }}
             >
               Află mai multe
             </EnhancedButton>

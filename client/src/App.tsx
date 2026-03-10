@@ -35,6 +35,7 @@ const CatCostaGardMetalic2026 = lazy(
 const GreseliMontajGardMetalic = lazy(
   () => import("./pages/greseli-montaj-gard-metalic")
 );
+const Blog = lazy(() => import("./pages/blog"));
 
 // Loading component for better UX
 const LoadingFallback = () => (
@@ -80,6 +81,7 @@ function Router() {
           path="/greseli-montaj-gard-metalic/"
           component={GreseliMontajGardMetalic}
         />
+        <Route path="/blog/" component={Blog} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

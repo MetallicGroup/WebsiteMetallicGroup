@@ -252,6 +252,12 @@ export default function Footer() {
               >
                 Greseli de montaj gard
               </a>
+              <a 
+                href="/blog/"
+                className="block text-left text-gray-300 hover:text-mg-yellow transition-colors"
+              >
+                Blog
+              </a>
             </div>
           </motion.div>
         </div>
