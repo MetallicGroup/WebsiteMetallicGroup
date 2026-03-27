@@ -4,6 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import NonRefundableAdvanceNotice from "../components/NonRefundableAdvanceNotice";
 
 // MC 75 Images
 import mc75Image1 from "@assets/MX_75-5008_Lupa_64402631-1-2048x2048_1750230472699.webp";
@@ -376,6 +377,7 @@ export default function GardMC75() {
         </div>
       </section>
 
+      <NonRefundableAdvanceNotice />
       <Footer />
     </div>
   );

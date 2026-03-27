@@ -18,6 +18,9 @@ const tablaClickModels = [
   }
 ];
 
+const nonRefundableAdvanceNotice =
+  "Produsele sunt realizate exclusiv pe bază de comandă. Din acest motiv, avansul achitat pentru aceste produse nu este returnabil după plasarea comenzii, conform OUG 34/2014, Art. 16, litera C. Excepție: avansul poate fi returnat doar în cazul în care produsul prezintă defecte, este deteriorat sau nu corespunde specificațiilor din cauza noastră. În aceste situații, produsul poate fi înlocuit. După confirmarea comenzii, avansul nu se restituie, deoarece produsele nu sunt disponibile în stoc și sunt realizate special pentru fiecare client. Pentru orice problemă apărută, oferim suport printr-o procedură de retur și soluționare, însă avansul nu se rambursează.";
+
 export default function TablaClick() {
   const { ref, isVisible } = useScrollReveal();
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -104,6 +107,7 @@ export default function TablaClick() {
               <div className="p-4 flex flex-col items-center gap-3">
                 <h3 className="text-xl font-bold text-mg-yellow">
                   {model.name}
+                  <span className="align-top text-xs ml-1">*</span>
                 </h3>
                 <EnhancedButton
                   variant="primary"
@@ -155,7 +159,10 @@ export default function TablaClick() {
                     </div>
                     
                     <div className="text-center relative z-10">
-                      <h3 className="text-2xl font-bold text-mg-yellow mb-4 group-hover:text-yellow-400 transition-colors duration-300 group-hover:drop-shadow-[0_0_8px_rgba(230,178,0,0.8)]">{model.name}</h3>
+                      <h3 className="text-2xl font-bold text-mg-yellow mb-4 group-hover:text-yellow-400 transition-colors duration-300 group-hover:drop-shadow-[0_0_8px_rgba(230,178,0,0.8)]">
+                        {model.name}
+                        <span className="align-top text-sm ml-1">*</span>
+                      </h3>
                       
                       <EnhancedButton
                         variant="primary"
@@ -208,6 +215,11 @@ export default function TablaClick() {
               />
             ))}
           </div>
+
+          <p className="mt-8 text-xs leading-relaxed text-gray-400">
+            <span className="text-mg-yellow font-semibold mr-1">*</span>
+            {nonRefundableAdvanceNotice}
+          </p>
         </div>
       </div>
     </section>

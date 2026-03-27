@@ -4,6 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import NonRefundableAdvanceNotice from "../components/NonRefundableAdvanceNotice";
 
 // MX 15 DUO Images
 import mx15DuoImage1 from "@assets/MX_15_DUO-3005_Lupa-2_1750239543607.webp";
@@ -278,6 +279,7 @@ export default function GardMX15Duo() {
         </div>
       </section>
 
+      <NonRefundableAdvanceNotice />
       <Footer />
     </div>
   );

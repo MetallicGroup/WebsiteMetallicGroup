@@ -4,6 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import NonRefundableAdvanceNotice from "../components/NonRefundableAdvanceNotice";
 
 // MX 60 Images
 import mx60Image1 from "@assets/MX_60-3005_Lupa2_64406257_1750240085678.webp";
@@ -278,6 +279,7 @@ export default function GardMX60() {
         </div>
       </section>
 
+      <NonRefundableAdvanceNotice />
       <Footer />
     </div>
   );

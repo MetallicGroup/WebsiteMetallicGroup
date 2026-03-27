@@ -14,14 +14,6 @@ const blogPosts = [
       "Comparăm tipurile principale de garduri metalice și îți arătăm când are sens să mergi pe jaluzea, casetat sau combinații.",
   },
   {
-    href: "/cat-costa-gard-metalic-2026/",
-    title: "Cât costă un gard metalic în 2026?",
-    category: "Prețuri & bugete",
-    readingTime: "7 min",
-    excerpt:
-      "Explicăm factorii care influențează prețul unui gard metalic și cum să citești corect o ofertă, linie cu linie.",
-  },
-  {
     href: "/gard-metalic-vs-lemn/",
     title: "Gard metalic vs gard de lemn",
     category: "Comparative",

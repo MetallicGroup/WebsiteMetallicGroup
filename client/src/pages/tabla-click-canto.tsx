@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import NonRefundableAdvanceNotice from "../components/NonRefundableAdvanceNotice";
 import dailyImage from "@assets/hero_1750271286937.webp";
 import tiglaImage from "@assets/briliant_1750271685526.webp";
 import gardImage from "@assets/fresco_1750271713206.webp";
@@ -690,6 +691,7 @@ function TablaClickCanto() {
           </div>
         </div>
       </section>
+      <NonRefundableAdvanceNotice />
       <Footer />
     </div>
   );

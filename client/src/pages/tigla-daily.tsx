@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { EnhancedButton } from "../components/ui/enhanced-button";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import NonRefundableAdvanceNotice from "../components/NonRefundableAdvanceNotice";
 import dailyImage from "@assets/daily smart_1750235384722.webp";
 import tiglaImage from "@assets/Daily-Finisaj-Briliant_24984824-1_62865725 (1)_1750245314552.png";
 import gardImage from "@assets/fresco_1750245361928.webp";
@@ -664,6 +665,7 @@ export default function TiglaDaily() {
           </div>
         </div>
       </section>
+      <NonRefundableAdvanceNotice />
       <Footer />
     </div>
   );

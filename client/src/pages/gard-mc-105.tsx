@@ -4,6 +4,7 @@ import { EnhancedButton } from "../components/ui/enhanced-button";
 import { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import NonRefundableAdvanceNotice from "../components/NonRefundableAdvanceNotice";
 
 // MC 105 Images - folosind imaginile MX_150 care par să fie pentru MC 105
 import mc105Image1 from "@assets/MX_150-6020_Lupa_64404233-1-2048x2048_1750230472699.webp";
@@ -376,6 +377,7 @@ export default function GardMC105() {
         </div>
       </section>
 
+      <NonRefundableAdvanceNotice />
       <Footer />
     </div>
   );
