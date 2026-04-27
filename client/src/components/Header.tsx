@@ -208,7 +208,8 @@ export default function Header() {
               dropdownItems={[
                 { text: "CASETAT", onClick: () => window.location.href = "/garduri-casetat" },
                 { text: "DUO", onClick: () => window.location.href = "/garduri-duo" },
-                { text: "MX", onClick: () => window.location.href = "/garduri-mx" }
+                { text: "MX", onClick: () => window.location.href = "/garduri-mx" },
+                { text: "PORTOFOLIU", onClick: () => window.location.href = "/portofoliu" }
               ]}
             />
             
@@ -292,6 +293,12 @@ export default function Header() {
                   className="text-white hover:text-mg-yellow transition-colors text-left"
                 >
                   Garduri Metalice
+                </button>
+                <button
+                  onClick={() => { setIsMenuOpen(false); setLocation("/portofoliu"); }}
+                  className="text-white hover:text-mg-yellow transition-colors text-left"
+                >
+                  Portofoliu
                 </button>
                 <button
                   onClick={() => scrollToSection("tigla")}
