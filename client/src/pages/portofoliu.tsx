@@ -32,8 +32,18 @@ import mx60Img12 from "@assets/portfolio-mx60-12.png";
 import mx15DuoImg from "@assets/MX_15_DUO-3005_Lupa-3-2048x2048_1750230461821.webp";
 import mx25DuoImg from "@assets/MX_25_DUO-8004_Lupa-3-2048x2048 (2)_1750230461830.webp";
 import mx60DuoImg from "@assets/MX_60_DUO-1015_Lupa_64407569-2048x2048_1750230461831.webp";
-import mc75Img from "@assets/MX_75-5008_Lupa_64402631-1-2048x2048_1750230472699.webp";
-import mc105Img from "@assets/MX_150-6020_Lupa_64404233-1-2048x2048_1750230472699.webp";
+import mc75Img1 from "@assets/portfolio-mc75-1.png";
+import mc75Img2 from "@assets/portfolio-mc75-2.png";
+import mc75Img3 from "@assets/portfolio-mc75-3.png";
+import mc75Img4 from "@assets/portfolio-mc75-4.png";
+import mc75Img5 from "@assets/portfolio-mc75-5.png";
+import mc75Img6 from "@assets/portfolio-mc75-6.png";
+import mc75Img7 from "@assets/portfolio-mc75-7.png";
+import mc105Img1 from "@assets/portfolio-mc105-1.png";
+import mc105Img2 from "@assets/portfolio-mc105-2.png";
+import mc105Img3 from "@assets/portfolio-mc105-3.png";
+import mc105Img4 from "@assets/portfolio-mc105-4.png";
+import mc105Img5 from "@assets/portfolio-mc105-5.png";
 
 type PortfolioModel = {
   id: string;
@@ -79,8 +89,16 @@ const portfolioModels: PortfolioModel[] = [
   { id: "mx-15-duo", label: "MX 15 DUO", images: [mx15DuoImg] },
   { id: "mx-25-duo", label: "MX 25 DUO", images: [mx25DuoImg] },
   { id: "mx-60-duo", label: "MX 60 DUO", images: [mx60DuoImg] },
-  { id: "mc-75", label: "MC 75", images: [mc75Img] },
-  { id: "mc-105", label: "MC 105", images: [mc105Img] },
+  {
+    id: "mc-75",
+    label: "MC 75",
+    images: [mc75Img1, mc75Img2, mc75Img3, mc75Img4, mc75Img5, mc75Img6, mc75Img7],
+  },
+  {
+    id: "mc-105",
+    label: "MC 105",
+    images: [mc105Img1, mc105Img2, mc105Img3, mc105Img4, mc105Img5],
+  },
 ];
 
 export default function Portofoliu() {
