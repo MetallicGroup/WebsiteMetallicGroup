@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -103,7 +103,29 @@ const portfolioModels: PortfolioModel[] = [
 
 export default function Portofoliu() {
   const [activeModelId, setActiveModelId] = useState(portfolioModels[0].id);
+  const [selectedImage, setSelectedImage] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
   const activeModel = portfolioModels.find((model) => model.id === activeModelId) || portfolioModels[0];
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedImage(null);
+      }
+    };
+
+    if (selectedImage) {
+      window.addEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [selectedImage]);
 
   return (
     <div className="bg-mg-black text-white min-h-screen">
@@ -165,22 +187,51 @@ export default function Portofoliu() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                 {activeModel.images.map((image, index) => (
-                  <div
+                  <button
                     key={`${activeModel.id}-${index}`}
+                    type="button"
+                    onClick={() =>
+                      setSelectedImage({
+                        src: image,
+                        alt: `${activeModel.label} - imagine ${index + 1}`,
+                      })
+                    }
                     className="rounded-xl overflow-hidden bg-mg-black/40 border border-mg-yellow/20"
                   >
                     <img
                       src={image}
                       alt={`${activeModel.label} - imagine ${index + 1}`}
-                      className="w-full h-64 object-contain bg-black"
+                      className="w-full h-64 object-contain bg-black cursor-zoom-in"
                     />
-                  </div>
+                  </button>
                 ))}
               </div>
             </motion.div>
           </div>
         </div>
       </section>
+
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 p-4 md:p-8 flex items-center justify-center"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button
+            type="button"
+            aria-label="Inchide imaginea"
+            onClick={() => setSelectedImage(null)}
+            className="absolute top-4 right-4 md:top-6 md:right-6 text-white text-3xl leading-none bg-black/50 w-10 h-10 rounded-full hover:bg-black/80 transition-colors"
+          >
+            ×
+          </button>
+          <img
+            src={selectedImage.src}
+            alt={selectedImage.alt}
+            className="max-w-full max-h-full object-contain"
+            onClick={(event) => event.stopPropagation()}
+          />
+        </div>
+      )}
 
       <NonRefundableAdvanceNotice />
       <Footer />
