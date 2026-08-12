@@ -1,8 +1,35 @@
-import { useEffect, useRef, useState, type ComponentType, type MutableRefObject } from "react";
+import React, { useEffect, useRef, useState, type ComponentType, type MutableRefObject, type ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Hand, X, ZoomIn } from "lucide-react";
 
 type SceneProps = { progressRef: MutableRefObject<number>; interactive?: boolean };
+
+function SceneErrorBoundary({ children }: { children: ReactNode }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return <div className="absolute inset-0 bg-black" aria-hidden />;
+  }
+  return (
+    <ErrorBoundaryInner onError={() => setFailed(true)}>{children}</ErrorBoundaryInner>
+  );
+}
+
+class ErrorBoundaryInner extends React.Component<
+  { children: ReactNode; onError: () => void },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 export function FenceAssembly() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -38,7 +65,9 @@ export function FenceAssembly() {
     <section id="asamblare" ref={sectionRef} className="relative h-[230vh] bg-black">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {Scene ? (
-          <Scene progressRef={progressRef} interactive={playing} />
+          <SceneErrorBoundary>
+            <Scene progressRef={progressRef} interactive={playing} />
+          </SceneErrorBoundary>
         ) : (
           <div className="absolute inset-0 bg-black" />
         )}

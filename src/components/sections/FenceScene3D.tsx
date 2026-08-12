@@ -13,11 +13,9 @@ import {
 } from "react";
 import * as THREE from "three";
 
-import modelAsset from "@/assets/mx25-duo.glb.asset.json";
-
 const ProgressCtx = createContext<MutableRefObject<number> | null>(null);
-
-const MODEL_URL = modelAsset.url;
+/** Self-hosted — Lovable CDN paths (/__l5e/...) do not exist on Render */
+const MODEL_URL = "/models/mx60-duo.glb";
 
 function useProgress() {
   const ctx = useContext(ProgressCtx);
