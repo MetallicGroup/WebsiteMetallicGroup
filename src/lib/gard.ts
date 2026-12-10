@@ -77,17 +77,77 @@ export const MODELE = FAMILII.flatMap((f) =>
     : [{ id: f.id, nume: f.nume, familie: f.id, duo: false }],
 );
 
-export type Culoare = { id: string; nume: string; hex: string; lemn?: boolean };
+export const FINISAJE = [
+  { id: "mat", nume: "Mat" },
+  { id: "lucios", nume: "Lucios" },
+  { id: "briliant", nume: "Briliant" },
+  { id: "neo", nume: "Neo" },
+  { id: "lemn", nume: "Lemn" },
+] as const;
+export type Finisaj = (typeof FINISAJE)[number]["id"];
 
-// Hex-urile sunt aproximări pentru ecran.
+export type Culoare = {
+  id: string;
+  /** Codul RAL, gol la imprimeuri. */
+  ral: string;
+  /** Numele scurt, fără finisaj: „Gri închis”. */
+  scurt: string;
+  /** Numele complet, pentru ofertă: „RAL 7016 gri închis, mat”. */
+  nume: string;
+  finisaj: Finisaj;
+  hex: string;
+  lemn?: boolean;
+};
+
+// Aproximări pentru ecran ale culorilor RAL. Numele vin din lista Metallic Group.
+const NUANTE: Record<string, [string, string]> = {
+  "1015": ["Bej", "#e6d690"],
+  "3000": ["Roșu aprins", "#a72920"],
+  "3005": ["Vișiniu", "#5e2129"],
+  "3011": ["Roșu", "#781f19"],
+  "3018": ["Roz", "#d36e70"],
+  "5008": ["Albastru gri", "#2b3a44"],
+  "5010": ["Albastru", "#0e4c8a"],
+  "5024": ["Albastru pastel", "#5d9b9b"],
+  "6005": ["Verde", "#114232"],
+  "6019": ["Verde pastel", "#b9ceac"],
+  "6020": ["Verde închis", "#2e3a23"],
+  "6027": ["Verde deschis", "#84c3be"],
+  "7001": ["Gri silver", "#8a9597"],
+  "7016": ["Gri închis", "#383e42"],
+  "7024": ["Gri grafit", "#474a51"],
+  "8004": ["Cărămiziu", "#8e402a"],
+  "8017": ["Maro", "#45322e"],
+  "8019": ["Maro brun", "#403a3a"],
+  "9002": ["Alb", "#e7ebda"],
+  "9005": ["Negru", "#0e0e10"],
+  "9006": ["Argintiu", "#a5a8a6"],
+};
+
+const PE_FINISAJ: Record<Exclude<Finisaj, "lemn">, string[]> = {
+  lucios: ["9002", "9006", "3005", "3011", "7016", "8017", "5010"],
+  mat: ["1015", "3000", "3018", "6019", "3005", "3011", "5010", "7001", "6020", "7016", "7024", "8004", "8017", "8019", "9005"],
+  briliant: ["3005", "3011", "5008", "6005", "6020", "7024", "7016", "8004", "8017", "8019", "9005", "6019", "6027", "5024"],
+  neo: ["3005", "3011", "5008", "6005", "6020", "7024", "8004", "8017", "8019", "9005"],
+};
+
+const NUME_FINISAJ: Record<Finisaj, string> = { mat: "mat", lucios: "lucios", briliant: "briliant", neo: "Neo", lemn: "" };
+
 export const CULORI: Culoare[] = [
-  { id: "ral-7016", nume: "RAL 7016 gri antracit", hex: "#383e42" },
-  { id: "ral-9005", nume: "RAL 9005 negru", hex: "#1b1b1d" },
-  { id: "ral-8017", nume: "RAL 8017 maro", hex: "#44322d" },
-  { id: "ral-8019", nume: "RAL 8019 maro închis", hex: "#3d3635" },
-  { id: "ral-3005", nume: "RAL 3005 vișiniu", hex: "#5e1a24" },
-  { id: "lemn", nume: "Imitație de lemn", hex: "#9a5b2e", lemn: true },
+  ...(Object.entries(PE_FINISAJ) as [Exclude<Finisaj, "lemn">, string[]][]).flatMap(([finisaj, coduri]) =>
+    coduri.map((ral) => {
+      const [scurt, hex] = NUANTE[ral]!;
+      return { id: `ral-${ral}-${finisaj}`, ral, scurt, nume: `RAL ${ral} ${scurt.toLowerCase()}, ${NUME_FINISAJ[finisaj]}`, finisaj, hex };
+    }),
+  ),
+  { id: "mahon", ral: "", scurt: "Mahon", nume: "Imprimeu lemn mahon", finisaj: "lemn", hex: "#6a2f1f", lemn: true },
+  { id: "stejar-auriu", ral: "", scurt: "Stejar auriu", nume: "Imprimeu lemn stejar auriu", finisaj: "lemn", hex: "#a8692e", lemn: true },
+  { id: "mesteacan", ral: "", scurt: "Mesteacăn", nume: "Imprimeu lemn mesteacăn", finisaj: "lemn", hex: "#c9a574", lemn: true },
+  { id: "graphite", ral: "", scurt: "Graphite", nume: "Imprimeu Graphite", finisaj: "lemn", hex: "#3a3c3f", lemn: true },
 ];
+
+export const CULOARE_IMPLICITA = "ral-7016-mat";
+export const culoare = (id: string) => CULORI.find((c) => c.id === id) ?? CULORI.find((c) => c.id === CULOARE_IMPLICITA)!;
 
 // Opresc greșeli de tipul 143 în loc de 1,43.
 export const LIMITE = {

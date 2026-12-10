@@ -25,7 +25,7 @@ const SISTEME: Sistem[] = [
     varianta: { img: "/images/produs-duo.webp", alt: "Gard metalic DUO în culoarea roșu vișiniu" },
     puncte: [
       "Modele MX 15, MX 25 și MX 60, DUO și casetate",
-      "Orice culoare din paleta RAL, finisaje mat și imitație de lemn",
+      "21 de culori RAL, în finisaj mat, lucios, briliant sau Neo, plus 4 imprimeuri lemn",
       "Tablă zincată, cu strat de protecție",
       "Producție proprie, livrare în toată țara",
     ],

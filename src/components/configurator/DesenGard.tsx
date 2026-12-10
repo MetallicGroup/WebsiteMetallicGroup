@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { CULORI, FAMILII, ePoarta, formatNr, infoPoarta, type Element } from "@/lib/gard";
+import { culoare as culoareDupaId, FAMILII, ePoarta, formatNr, infoPoarta, type Element } from "@/lib/gard";
 
 const STALP = 10; // cm
 export const MAX_DESENATE = 30;
@@ -19,7 +19,7 @@ export function DesenGard({
   eticheta: string;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const c = CULORI.find((x) => x.id === culoare) ?? CULORI[0]!;
+  const c = culoareDupaId(culoare);
   const f = FAMILII.find((x) => x.id === familie) ?? FAMILII[1]!;
   const pas = f.pas * 100;
   const casetat = f.tip === "casetat";
