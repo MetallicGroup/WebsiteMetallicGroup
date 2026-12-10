@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Metallic Group design system — industrial premium.
- * Negru/antracit + gri metalic + accent galben brand (#f0c018).
+ * Metallic Group: arhitectural, luminos. Fundal piatră caldă, text grafit, auriul din logo doar ca accent.
+ * Benzile închise (.band-dark) rămân pentru video, montajul 3D, portofoliu și final.
+ * Diferit intenționat de GardMax (închis, vișiniu și auriu, majuscule).
  */
 
 @theme inline {
@@ -15,8 +16,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -38,42 +39,62 @@
   --color-ring: var(--ring);
   --color-steel: var(--steel);
   --color-steel-light: var(--steel-light);
+  --color-gold: var(--gold);
+  --color-paper: var(--paper);
   --color-ring-offset-background: var(--background);
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.16 0.004 260);
-  --foreground: oklch(0.97 0.002 260);
-  --card: oklch(0.21 0.005 260);
-  --card-foreground: oklch(0.97 0.002 260);
-  --popover: oklch(0.19 0.005 260);
-  --popover-foreground: oklch(0.97 0.002 260);
-  --primary: oklch(0.83 0.155 88);
-  --primary-foreground: oklch(0.16 0.004 260);
-  --secondary: oklch(0.28 0.006 260);
-  --secondary-foreground: oklch(0.97 0.002 260);
-  --muted: oklch(0.26 0.005 260);
-  --muted-foreground: oklch(0.72 0.008 260);
-  --accent: oklch(0.32 0.006 260);
-  --accent-foreground: oklch(0.97 0.002 260);
-  --destructive: oklch(0.6 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.32 0.006 260);
-  --input: oklch(0.32 0.006 260);
-  --ring: oklch(0.83 0.155 88);
-  --steel: oklch(0.45 0.008 260);
-  --steel-light: oklch(0.62 0.008 260);
-  --gradient-metal: linear-gradient(
-    135deg,
-    oklch(0.3 0.006 260) 0%,
-    oklch(0.42 0.008 260) 35%,
-    oklch(0.24 0.005 260) 55%,
-    oklch(0.38 0.008 260) 100%
-  );
-  --gradient-gold: linear-gradient(120deg, oklch(0.75 0.14 78), oklch(0.9 0.15 95));
-  --shadow-hard: 0 24px 60px -20px oklch(0 0 0 / 0.8);
-  --shadow-gold: 0 12px 40px -12px oklch(0.83 0.155 88 / 0.45);
+  --radius: 0.75rem;
+  --background: #f3f0ea;
+  --foreground: #15171a;
+  --paper: #fbfaf7;
+  --card: #fbfaf7;
+  --card-foreground: #15171a;
+  --popover: #fbfaf7;
+  --popover-foreground: #15171a;
+  --primary: #15171a;
+  --primary-foreground: #f3f0ea;
+  --secondary: #e9e4da;
+  --secondary-foreground: #15171a;
+  --muted: #e9e4da;
+  --muted-foreground: #5c5f63;
+  --accent: #e9e4da;
+  --accent-foreground: #15171a;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #d9d2c5;
+  --input: #cfc7b8;
+  --ring: #8a6a12;
+  --gold: #8a6a12;
+  --steel: #8b8d90;
+  --steel-light: #b9bab9;
+  --shadow-soft: 0 1px 2px rgb(21 23 26 / 0.06), 0 12px 32px -16px rgb(21 23 26 / 0.18);
+}
+
+/* Benzile închise: aceleași nume de culori, alte valori. */
+.band-dark {
+  --background: #121416;
+  --foreground: #f3f0ea;
+  --paper: #1b1e21;
+  --card: #1b1e21;
+  --card-foreground: #f3f0ea;
+  --popover: #1b1e21;
+  --popover-foreground: #f3f0ea;
+  --primary: #f3f0ea;
+  --primary-foreground: #121416;
+  --secondary: #24272b;
+  --secondary-foreground: #f3f0ea;
+  --muted: #24272b;
+  --muted-foreground: #a9a69f;
+  --accent: #24272b;
+  --accent-foreground: #f3f0ea;
+  --border: rgb(243 240 234 / 0.14);
+  --input: rgb(243 240 234 / 0.22);
+  --ring: #d6b45a;
+  --gold: #d6b45a;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @layer base {
@@ -81,11 +102,19 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -94,51 +123,105 @@
   h4,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: #d6b45a;
+    color: #15171a;
   }
-}
 
-@utility metal-surface {
-  background-image: var(--gradient-metal);
-}
-
-@utility brushed {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.25;
-    background-image: repeating-linear-gradient(
-      90deg,
-      oklch(1 0 0 / 0.05) 0px,
-      oklch(1 0 0 / 0.05) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
-}
 
-@utility text-gold {
-  background-image: var(--gradient-gold);
-  background-clip: text;
-  color: transparent;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @utility section-pad {
-  padding-block: 6rem;
+  padding-block: clamp(5rem, 10vw, 9rem);
 }
 
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Etichetă mică deasupra titlurilor: auriul mărcii, nu majuscule mari peste tot. */
 @utility eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.28em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--gold);
+  &::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+/* Titluri de secțiune: serif, mari, cu o a doua jumătate în gri. */
+@utility title-xl {
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 0.98;
+}
+
+@utility title-lg {
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1.02;
+}
+
+@utility lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Fotografiile se apropie puțin la hover, în rama lor. */
+@utility photo-zoom {
+  overflow: hidden;
+  & img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Link cu linie care se desenează la hover. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease;
+  &:hover {
+    background-size: 100% 1px;
+  }
 }

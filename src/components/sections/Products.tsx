@@ -1,121 +1,122 @@
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { Check } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { MetalButton } from "@/components/ui/metal-button";
 import { useLead, type ProjectType } from "@/components/lead/LeadContext";
+import { cn } from "@/lib/utils";
 
-type Card = {
-  title: string;
-  desc: string;
+type Sistem = {
+  nr: string;
+  titlu: string;
+  text: string;
   img: string;
   alt: string;
-  benefits: string[];
+  varianta: { img: string; alt: string };
+  puncte: string[];
   cta: string;
-  type: ProjectType;
+  tip: ProjectType;
 };
 
-const CARDS: Card[] = [
+const SISTEME: Sistem[] = [
   {
-    title: "Garduri metalice",
-    desc: "Gamă completă MX, DUO și casetat — design tip jaluzea, profile rigidizate și intimitate reglabilă.",
+    nr: "01",
+    titlu: "Garduri metalice",
+    text: "Garduri tip jaluzea MX, varianta DUO, finisată pe ambele fețe, și garduri casetate. Profilele rigidizate țin gardul drept, iar lamelele îți dau intimitatea pe care o vrei.",
     img: "/images/produs-garduri.webp",
-    alt: "Gard metalic Metallic Group tip jaluzea",
-    benefits: [
-      "Modele MX 15 / 25 / 60, DUO și casetat",
-      "Toată paleta RAL, finisaje mat și lemn",
-      "Tablă zincată cu strat de protecție",
+    alt: "Panou de gard metalic tip jaluzea, gri antracit, între stâlpi de boltari",
+    varianta: { img: "/images/produs-duo.webp", alt: "Gard metalic DUO în culoarea roșu vișiniu" },
+    puncte: [
+      "Modele MX 15, MX 25 și MX 60, DUO și casetate",
+      "Orice culoare din paleta RAL, finisaje mat și imitație de lemn",
+      "Tablă zincată, cu strat de protecție",
       "Producție proprie, livrare în toată țara",
     ],
-    cta: "Vreau ofertă pentru gard",
-    type: "gard",
+    cta: "Cere ofertă pentru gard",
+    tip: "gard",
   },
   {
-    title: "Țiglă metalică & tablă click",
-    desc: "Daily, Briliant, Nobel și sistemele Smart, plus tablă click Canto pentru linii moderne.",
+    nr: "02",
+    titlu: "Țiglă metalică și tablă click",
+    text: "Țiglă metalică Daily, Briliant și Nobel, sistemele Smart și tablă click Canto, pentru acoperișuri cu linii moderne. Ușoare pe șarpantă și rapide la montaj.",
     img: "/images/produs-tigla.webp",
-    alt: "Țiglă metalică Briliant Metallic Group",
-    benefits: [
-      "Sisteme complete cu accesorii originale",
-      "Montaj rapid, greutate redusă pe șarpantă",
-      "Rezistență la intemperii și decolorare",
-      "Transport gratuit la locația ta",
+    alt: "Foaie de țiglă metalică Briliant, roșu cărămiziu",
+    varianta: { img: "/images/produs-canto.webp", alt: "Tablă click Canto, roșu cărămiziu" },
+    puncte: [
+      "Sisteme complete, cu accesorii originale",
+      "Montaj rapid, greutate mică pe șarpantă",
+      "Rezistă la intemperii și nu se decolorează",
+      "Transport gratuit la adresa ta",
     ],
-    cta: "Vreau ofertă pentru acoperiș",
-    type: "acoperis",
+    cta: "Cere ofertă pentru acoperiș",
+    tip: "acoperis",
   },
 ];
 
-function TiltCard({ card, index }: { card: Card; index: number }) {
+function Rand({ s, i }: { s: Sistem; i: number }) {
   const { openForm } = useLead();
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 200, damping: 20 });
-
+  const invers = i % 2 === 1;
   return (
-    <Reveal delay={index * 0.1}>
-      <motion.article
-        onPointerMove={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          mx.set((e.clientX - r.left) / r.width - 0.5);
-          my.set((e.clientY - r.top) / r.height - 0.5);
-        }}
-        onPointerLeave={() => {
-          mx.set(0);
-          my.set(0);
-        }}
-        style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }}
-        className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-hard)]"
-      >
-        <div className="relative aspect-[4/3] overflow-hidden">
+    <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <Reveal className={cn("lg:col-span-7", invers && "lg:order-2")}>
+        <div className="photo-zoom relative aspect-[5/4] rounded-[var(--radius-2xl)] bg-paper shadow-[var(--shadow-soft)]">
           <img
-            src={card.img}
-            alt={card.alt}
+            src={s.img}
+            alt={s.alt}
             loading="lazy"
-            width={1200}
-            height={900}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            width={1600}
+            height={1280}
+            className="h-full w-full object-contain p-[6%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
-        </div>
-        <div className="flex flex-1 flex-col p-7">
-          <h3 className="text-2xl font-bold uppercase">{card.title}</h3>
-          <p className="mt-3 text-sm text-muted-foreground">{card.desc}</p>
-          <ul className="mt-6 space-y-3">
-            {card.benefits.map((b) => (
-              <li key={b} className="flex items-start gap-3 text-sm">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <span className="text-muted-foreground">{b}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 pt-2">
-            <MetalButton onClick={() => openForm(card.type)}>{card.cta}</MetalButton>
+          <div className="absolute right-5 bottom-5 hidden w-[30%] overflow-hidden rounded-[var(--radius-lg)] border border-border bg-white shadow-[var(--shadow-soft)] sm:block">
+            <img src={s.varianta.img} alt={s.varianta.alt} loading="lazy" width={600} height={600} className="aspect-square w-full object-contain p-3" />
           </div>
         </div>
-      </motion.article>
-    </Reveal>
+      </Reveal>
+
+      <Reveal delay={0.1} className={cn("lg:col-span-5", invers && "lg:order-1")}>
+        <p className="font-display text-2xl text-gold">{s.nr}</p>
+        <h3 className="mt-3 text-4xl sm:text-5xl">{s.titlu}</h3>
+        <p className="mt-5 text-muted-foreground">{s.text}</p>
+        <ul className="mt-8 border-t border-border">
+          {s.puncte.map((p) => (
+            <li key={p} className="flex gap-4 border-b border-border py-3.5 text-[0.9875rem]">
+              <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-gold" />
+              {p}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <MetalButton onClick={() => openForm(s.tip)}>{s.cta}</MetalButton>
+          {s.tip === "gard" && (
+            <a
+              href="/configurator"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-foreground/25 px-5 text-[0.9375rem] font-medium transition-colors hover:border-foreground/60 hover:bg-foreground/[0.04]"
+            >
+              Calculează prețul în configurator
+            </a>
+          )}
+        </div>
+      </Reveal>
+    </article>
   );
 }
 
 export function Products() {
   return (
-    <section id="produse" className="section-pad relative">
-      <div className="mx-auto max-w-7xl px-5">
-        <Reveal>
-          <p className="eyebrow">Produse</p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold uppercase sm:text-5xl">
-            Explorați gama noastră variată de produse moderne
-          </h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            Țiglă metalică, garduri metalice, fațade casetate și tablă click — soluții complete
-            pentru proiecte rezidențiale și comerciale.
+    <section id="produse" className="section-pad">
+      <div className="wrap">
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Produse</p>
+            <h2 className="title-lg mt-5">Garduri și acoperișuri din aceeași fabrică</h2>
+          </div>
+          <p className="lead lg:col-span-5">
+            Alegi sistemul, culoarea și finisajul. Noi îl producem la dimensiunile casei tale și ți-l
+            aducem acasă.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-2">
-          {CARDS.map((c, i) => (
-            <TiltCard key={c.title} card={c} index={i} />
+        <div className="mt-16 space-y-24 sm:mt-20 lg:space-y-32">
+          {SISTEME.map((s, i) => (
+            <Rand key={s.nr} s={s} i={i} />
           ))}
         </div>
       </div>

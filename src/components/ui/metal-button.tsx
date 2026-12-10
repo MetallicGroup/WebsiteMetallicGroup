@@ -1,64 +1,56 @@
 import { motion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Props = {
   children: ReactNode;
   onClick?: () => void;
-  variant?: "gold" | "ghost";
+  /** solid: grafit plin (pe benzile închise, piatră). ghost: contur. */
+  variant?: "gold" | "solid" | "ghost";
   size?: "md" | "lg";
   className?: string;
   type?: "button" | "submit";
   disabled?: boolean;
+  /** Săgeata de la final; implicit doar pe butonul plin. */
+  arrow?: boolean;
 };
-
-type Ripple = { id: number; x: number; y: number };
 
 export function MetalButton({
   children,
   onClick,
-  variant = "gold",
+  variant = "solid",
   size = "md",
   className,
   type = "button",
   disabled,
+  arrow,
 }: Props) {
-  const [ripples, setRipples] = useState<Ripple[]>([]);
-
+  const plin = variant !== "ghost";
+  const cuSageata = arrow ?? plin;
   return (
     <motion.button
       type={type}
       disabled={disabled}
-      whileHover={{ y: -2 }}
-      whileTap={{ y: 1, scale: 0.985 }}
-      transition={{ type: "spring", stiffness: 500, damping: 22 }}
-      onClick={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const id = Date.now();
-        setRipples((r) => [...r, { id, x: e.clientX - rect.left, y: e.clientY - rect.top }]);
-        setTimeout(() => setRipples((r) => r.filter((x) => x.id !== id)), 650);
-        onClick?.();
-      }}
+      {...(disabled ? {} : { whileHover: { y: -2 }, whileTap: { y: 0, scale: 0.98 } })}
+      transition={{ type: "spring", stiffness: 500, damping: 28 }}
+      onClick={onClick}
       className={cn(
-        "relative isolate overflow-hidden rounded-sm font-display font-bold uppercase tracking-wider transition-colors disabled:opacity-50",
-        size === "lg" ? "px-8 py-4 text-sm md:text-base" : "px-5 py-3 text-xs md:text-sm",
-        variant === "gold"
-          ? "bg-primary text-primary-foreground shadow-[var(--shadow-gold)] hover:brightness-110"
-          : "border border-border bg-secondary/60 text-foreground backdrop-blur hover:border-primary/60 hover:text-primary",
+        "group/btn relative inline-flex items-center justify-center gap-3 rounded-full font-sans font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 disabled:cursor-not-allowed disabled:opacity-45",
+        size === "lg" ? "min-h-14 px-7 text-base" : "min-h-12 px-5 text-[0.9375rem]",
+        plin
+          ? "bg-primary text-primary-foreground shadow-[0_1px_0_rgb(255_255_255/0.08)_inset,0_10px_24px_-12px_rgb(0_0_0/0.45)] hover:bg-primary/88"
+          : "border border-foreground/25 text-foreground hover:border-foreground/60 hover:bg-foreground/[0.04]",
         className,
       )}
     >
-      <span className="relative z-10">{children}</span>
-      {ripples.map((r) => (
-        <motion.span
-          key={r.id}
-          initial={{ opacity: 0.5, scale: 0 }}
-          animate={{ opacity: 0, scale: 4 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
-          style={{ left: r.x, top: r.y }}
-          className="pointer-events-none absolute -ml-12 -mt-12 h-24 w-24 rounded-full bg-foreground/40"
+      <span className="inline-flex items-center gap-2">{children}</span>
+      {cuSageata ? (
+        <ArrowRight
+          aria-hidden
+          className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1"
         />
-      ))}
+      ) : null}
     </motion.button>
   );
 }

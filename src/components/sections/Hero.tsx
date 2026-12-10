@@ -1,110 +1,85 @@
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
 import { MetalButton } from "@/components/ui/metal-button";
 import { useLead } from "@/components/lead/LeadContext";
+import { CTA } from "@/lib/site";
+
+const FAPTE = [
+  { cifra: "14+", text: "ani de experiență" },
+  { cifra: "20.000+", text: "proiecte finalizate" },
+  { cifra: "4", text: "puncte de lucru" },
+  { cifra: "Rate", text: "plată eșalonată" },
+];
+
+const intra = (delay: number) => ({
+  initial: { opacity: 0, y: 22 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const { openForm } = useLead();
 
   return (
-    <section
-      id="top"
-      ref={ref}
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden"
-    >
-      <motion.div style={{ y }} className="absolute inset-0 z-0">
-        <video
+    <section id="top" className="band-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <motion.video
           autoPlay
           muted
           loop
           playsInline
-          poster="/images/hero-gard.png"
-          className="h-[118%] w-full object-cover"
+          preload="metadata"
+          poster="/images/portfolio-mx15-2.png"
+          aria-hidden
+          initial={{ scale: 1.06 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+          className="h-full w-full object-cover"
         >
           <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70" />
-      </motion.div>
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-28 pb-24">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="eyebrow"
-        >
-          Soluțiile moderne de la Metallic Group
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 max-w-4xl text-4xl leading-[1.02] font-bold uppercase sm:text-6xl lg:text-7xl"
-        >
-          Pentru un cămin
-          <span className="block text-gold">confortabil și protejat</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg"
-        >
-          Cu o gamă diversificată de produse de înaltă calitate — garduri metalice, țiglă
-          metalică și tablă click — suntem partenerul de încredere pentru construcție și
-          amenajare. Consultanță, design, transport și montaj profesional.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-9 flex flex-wrap items-center gap-4"
-        >
-          <MetalButton size="lg" onClick={() => openForm()}>
-            Ia Consultanță Gratuită
-          </MetalButton>
-          <a href="#produse">
-            <MetalButton size="lg" variant="ghost">
-              Vezi produsele
-            </MetalButton>
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="mt-14 flex flex-wrap gap-x-10 gap-y-4 border-t border-border/60 pt-6 font-display text-sm text-muted-foreground uppercase"
-        >
-          <span>14+ ani experiență</span>
-          <span>20.000+ proiecte</span>
-          <span>Transport inclus</span>
-          <span>Plată în rate</span>
-        </motion.div>
+        </motion.video>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_20_22/0.55)_0%,rgb(18_20_22/0.15)_35%,rgb(18_20_22/0.55)_62%,rgb(18_20_22/0.94)_100%)]" />
       </div>
 
-      <motion.a
-        href="#asamblare"
-        style={{ opacity: fade }}
-        className="absolute inset-x-0 bottom-6 mx-auto flex w-fit flex-col items-center gap-2 text-xs tracking-[0.3em] text-muted-foreground uppercase"
-      >
-        Scroll
-        <motion.span
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+      <div className="wrap flex flex-1 flex-col justify-end pt-28 pb-8 sm:pt-32 sm:pb-14">
+        <motion.p {...intra(0.1)} className="eyebrow">
+          Producție proprie, livrare în toată țara
+        </motion.p>
+
+        <motion.h1 {...intra(0.2)} className="title-xl mt-5 max-w-[19ch] sm:mt-6">
+          Garduri și acoperișuri metalice pentru un cămin <em className="text-gold">protejat</em>
+        </motion.h1>
+
+        <motion.div {...intra(0.35)} className="mt-6 grid gap-7 sm:mt-8 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <p className="lead max-w-[46ch] text-foreground/80 max-sm:text-base">
+            Garduri tip jaluzea MX, DUO și casetate, țiglă metalică și tablă click, făcute în fabrica
+            noastră. Te ajutăm cu alegerea, aducem materialele la tine și le montăm.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <MetalButton size="lg" onClick={() => openForm()}>
+              {CTA}
+            </MetalButton>
+            <a
+              href="/configurator"
+              className="inline-flex min-h-14 items-center justify-center rounded-full border border-foreground/30 px-7 text-base font-medium transition-colors hover:border-foreground/70 hover:bg-foreground/[0.06]"
+            >
+              Configurează gardul
+            </a>
+          </div>
+        </motion.div>
+
+        <motion.dl
+          {...intra(0.5)}
+          className="mt-8 grid grid-cols-4 gap-x-3 border-t border-border pt-5 sm:mt-12 sm:gap-x-6 sm:pt-7"
         >
-          <ChevronDown className="h-5 w-5 text-primary" />
-        </motion.span>
-      </motion.a>
+          {FAPTE.map((f) => (
+            <div key={f.text}>
+              <dt className="sr-only">{f.text}</dt>
+              <dd className="font-display text-2xl sm:text-4xl">{f.cifra}</dd>
+              <dd className="mt-1 text-xs leading-snug text-muted-foreground sm:text-sm">{f.text}</dd>
+            </div>
+          ))}
+        </motion.dl>
+      </div>
     </section>
   );
 }

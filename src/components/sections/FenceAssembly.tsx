@@ -62,7 +62,7 @@ export function FenceAssembly() {
   const barScale = scrollYProgress;
 
   return (
-    <section id="asamblare" ref={sectionRef} className="relative h-[230vh] bg-black">
+    <section id="asamblare" ref={sectionRef} className="band-dark relative h-[230vh] bg-black">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {Scene ? (
           <SceneErrorBoundary>
@@ -72,8 +72,8 @@ export function FenceAssembly() {
           <div className="absolute inset-0 bg-black" />
         )}
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-gradient-to-b from-[#12161e]/90 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#12161e]/90 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-gradient-to-b from-[#121416]/90 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#121416]/90 to-transparent" />
 
         <AnimatePresence>
           {canPlay && !playing ? (

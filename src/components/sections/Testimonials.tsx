@@ -1,93 +1,74 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { Star } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
-const REVIEWS = [
+// Recenzii de pe Google, păstrate așa cum le-au scris clienții.
+const RECENZII = [
   {
-    name: "Marian Bajenaru",
-    city: "Client Google",
+    nume: "Marian Bajenaru",
     text: "Mulțumesc pentru ajutorul acordat de către domnul Alexandru Croitoru, de la elaborarea ofertei până la detalii în amănunt despre montaj. O firmă excelentă, o recomand la toată lumea.",
   },
   {
-    name: "Marcel Plopeanu",
-    city: "Client Google",
+    nume: "Marcel Plopeanu",
     text: "Calitate, seriozitate, promptitudine și lucrare bine făcută. Recomand tuturor celor care au nevoie de un acoperiș de calitate.",
   },
   {
-    name: "Corina Stefan",
-    city: "Client Google",
+    nume: "Corina Stefan",
     text: "O echipă cu valori reale, oneste, puse în lucru de oameni faini. Atenți la detalii și orientați spre clienți.",
   },
   {
-    name: "Razvan Rosu",
-    city: "Client Google",
-    text: "Cei mai buni și calitativ de pe piață! Recomand cu toată încrederea.",
+    nume: "Grig Adamov",
+    text: "Oameni amabili, serviabili, produsele corespund descrierii. Per total o experiență foarte plăcută!",
   },
   {
-    name: "Laurențiu Urum",
-    city: "Client Google",
+    nume: "Laurențiu Urum",
     text: "Suntem foarte mulțumiți, sunt o echipă de profesioniști. Recomand.",
   },
   {
-    name: "Grig Adamov",
-    city: "Client Google",
-    text: "Oameni amabili, serviabili, produsele corespund descrierii. Per total o experiență foarte plăcută!",
+    nume: "Razvan Rosu",
+    text: "Cei mai buni și calitativ de pe piață! Recomand cu toată încrederea.",
   },
 ];
 
+function Stele() {
+  return (
+    <div className="flex gap-0.5" role="img" aria-label="5 stele din 5">
+      {Array.from({ length: 5 }).map((_, s) => (
+        <Star key={s} aria-hidden className="h-4 w-4 fill-gold text-gold" />
+      ))}
+    </div>
+  );
+}
+
 export function Testimonials() {
-  const [i, setI] = useState(0);
-  const paused = useRef(false);
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (!paused.current) setI((v) => (v + 1) % REVIEWS.length);
-    }, 5000);
-    return () => clearInterval(t);
-  }, []);
-
-  const r = REVIEWS[i]!;
-
   return (
     <section id="recenzii" className="section-pad">
-      <div
-        className="mx-auto max-w-4xl px-5 text-center"
-        onMouseEnter={() => (paused.current = true)}
-        onMouseLeave={() => (paused.current = false)}
-      >
-        <Reveal>
-          <p className="eyebrow">Recenzii</p>
+      <div className="wrap">
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Recenzii</p>
+            <h2 className="title-lg mt-5">
+              Ce spun clienții{" "}
+              <span className="text-muted-foreground">după montaj.</span>
+            </h2>
+          </div>
+          <p className="lead lg:col-span-5">Recenzii lăsate pe Google de clienți Metallic Group.</p>
         </Reveal>
-        <div className="relative mt-8 min-h-[240px]">
-          <AnimatePresence mode="wait">
-            <motion.blockquote
-              key={i}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -18 }}
-              transition={{ duration: 0.45 }}
-            >
-              <div className="flex justify-center gap-1">
-                {Array.from({ length: 5 }).map((_, s) => (
-                  <Star key={s} className="h-4 w-4 fill-primary text-primary" />
-                ))}
-              </div>
-              <p className="mt-6 text-xl leading-relaxed font-medium sm:text-2xl">„{r.text}”</p>
-              <footer className="mt-6 font-display text-sm uppercase text-muted-foreground">
-                {r.name} — {r.city}
-              </footer>
-            </motion.blockquote>
-          </AnimatePresence>
-        </div>
-        <div className="mt-6 flex justify-center gap-2">
-          {REVIEWS.map((_, d) => (
-            <button
-              key={d}
-              aria-label={`Recenzia ${d + 1}`}
-              onClick={() => setI(d)}
-              className={`h-1.5 rounded-full transition-all ${d === i ? "w-8 bg-primary" : "w-3 bg-border"}`}
-            />
+
+        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          {RECENZII.map((r) => (
+            <figure key={r.nume} className="flex h-full flex-col rounded-[var(--radius-2xl)] border border-border bg-paper p-7 sm:p-8">
+              <Stele />
+              <blockquote className="mt-5 flex-1 text-[1.0625rem] leading-relaxed">„{r.text}”</blockquote>
+              <figcaption className="mt-7 flex items-center gap-3 border-t border-border pt-5 text-sm">
+                <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary font-display text-lg">
+                  {r.nume[0]}
+                </span>
+                <span>
+                  <span className="block font-medium">{r.nume}</span>
+                  <span className="text-muted-foreground">Recenzie Google</span>
+                </span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
