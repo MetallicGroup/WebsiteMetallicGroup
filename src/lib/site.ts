@@ -1,3 +1,6 @@
+/** Textul butonului principal, același peste tot. */
+export const CTA = "Primește consultanță gratuită";
+
 export const SITE = {
   name: "Metallic Group",
   phone: "+40 731 954 719",

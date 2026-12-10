@@ -13,6 +13,7 @@ import { Portfolio } from "@/components/sections/Portfolio";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Footer } from "@/components/sections/Footer";
 import { MetalButton } from "@/components/ui/metal-button";
+import { CTA } from "@/lib/site";
 
 const TITLE = "Garduri metalice și țiglă metalică | Metallic Group";
 const DESC =
@@ -72,7 +73,12 @@ function StickyCta() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.9);
+    // Apare după prezentare și dispare la subsol, unde butonul e deja pe ecran.
+    const onScroll = () => {
+      const subsol = document.getElementById("contact");
+      const laSubsol = subsol ? subsol.getBoundingClientRect().top < window.innerHeight : false;
+      setShow(window.scrollY > window.innerHeight * 0.9 && !laSubsol);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -84,10 +90,10 @@ function StickyCta() {
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
-          className="fixed inset-x-4 bottom-4 z-40 sm:right-6 sm:left-auto"
+          className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:right-6 sm:left-auto"
         >
-          <MetalButton size="lg" className="w-full sm:w-auto" onClick={() => openForm()}>
-            Ia Consultanță Gratuită
+          <MetalButton size="lg" className="w-full shadow-[0_18px_40px_-14px_rgb(0_0_0/0.5)] sm:w-auto" onClick={() => openForm()}>
+            {CTA}
           </MetalButton>
         </motion.div>
       )}
@@ -99,7 +105,7 @@ function Page() {
   return (
     <div className="min-h-screen bg-background">
       <Nav />
-      <main>
+      <main id="continut">
         <Hero />
         <FenceAssembly />
         <Products />

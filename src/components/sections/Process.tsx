@@ -1,47 +1,45 @@
 import { Reveal } from "@/components/Reveal";
 
-const STEPS = [
+const PASI = [
   {
-    title: "Consultanță gratuită",
-    text: "Discutăm proiectul, dimensiunile și bugetul. Recomandăm modelul potrivit, fără obligații.",
+    titlu: "Consultanță gratuită",
+    text: "Discutăm proiectul, dimensiunile și bugetul. Îți recomandăm modelul potrivit, fără nicio obligație.",
   },
   {
-    title: "Ofertă personalizată",
-    text: "Primești o ofertă clară, cu produse, cantități, culori RAL și termen de livrare.",
+    titlu: "Ofertă personalizată",
+    text: "Primești o ofertă clară, cu produsele, cantitățile, culorile RAL și termenul de livrare.",
   },
   {
-    title: "Producție",
-    text: "Producem gardul sau sistemul de acoperiș la dimensiunile tale, în fabrica proprie.",
+    titlu: "Producție",
+    text: "Facem gardul sau sistemul de acoperiș la dimensiunile tale, în fabrica noastră.",
   },
   {
-    title: "Livrare & montaj",
-    text: "Transportăm produsele la tine, iar montajul se face prin colaboratorii noștri certificați.",
+    titlu: "Livrare și montaj",
+    text: "Aducem produsele la tine, iar montajul îl fac colaboratorii noștri certificați.",
   },
 ];
 
 export function Process() {
   return (
-    <section id="proces" className="section-pad relative border-y border-border/60 bg-card/40">
-      <div className="mx-auto max-w-7xl px-5">
-        <Reveal>
+    <section id="proces" className="section-pad bg-secondary">
+      <div className="wrap">
+        <Reveal className="max-w-3xl">
           <p className="eyebrow">Cum lucrăm</p>
-          <h2 className="mt-3 text-3xl font-bold uppercase sm:text-5xl">
-            De la prima discuție <span className="text-gold">la gardul montat</span>
+          <h2 className="title-lg mt-5">
+            De la prima discuție până la montaj{" "}
+            <span className="text-muted-foreground">în patru pași.</span>
           </h2>
         </Reveal>
 
-        <div className="relative mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <div className="absolute top-7 right-0 left-0 hidden h-px bg-border lg:block" />
-          {STEPS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.12} className="relative">
-              <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-sm border border-primary/40 bg-background font-display text-lg font-bold text-primary">
-                0{i + 1}
-              </div>
-              <h3 className="mt-6 font-display text-lg font-bold uppercase">{s.title}</h3>
-              <p className="mt-3 text-sm text-muted-foreground">{s.text}</p>
-            </Reveal>
+        <ol className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-2xl)] border border-border bg-border sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+          {PASI.map((p, i) => (
+            <li key={p.titlu} className="flex flex-col bg-background p-7 sm:min-h-[19rem] sm:p-8">
+              <span className="font-display text-6xl text-gold">{i + 1}</span>
+              <h3 className="mt-6 text-3xl sm:mt-auto sm:pt-10">{p.titlu}</h3>
+              <p className="mt-3 text-[0.9875rem] text-muted-foreground sm:min-h-[4.8em]">{p.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

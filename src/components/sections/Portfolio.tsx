@@ -1,179 +1,111 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { cn } from "@/lib/utils";
 
-type Cat = "toate" | "garduri" | "acoperisuri";
-
-const PROJECTS = [
-  {
-    img: "/images/portfolio-mx15-1.png",
-    cat: "garduri" as const,
-    title: "Gard MX 15",
-    alt: "Proiect gard metalic MX 15 Metallic Group",
-  },
-  {
-    img: "/images/portfolio-mx25-1.png",
-    cat: "garduri" as const,
-    title: "Gard MX 25",
-    alt: "Proiect gard metalic MX 25 Metallic Group",
-  },
-  {
-    img: "/images/portfolio-mx60-1.png",
-    cat: "garduri" as const,
-    title: "Gard MX 60",
-    alt: "Proiect gard metalic MX 60 Metallic Group",
-  },
-  {
-    img: "/images/portfolio-mc75-1.png",
-    cat: "garduri" as const,
-    title: "Gard MC 75 casetat",
-    alt: "Proiect gard casetat MC 75 Metallic Group",
-  },
-  {
-    img: "/images/portfolio-mx15-2.png",
-    cat: "garduri" as const,
-    title: "Gard MX 15 — montaj",
-    alt: "Montaj gard MX 15 Metallic Group",
-  },
-  {
-    img: "/images/portfolio-mx25-2.png",
-    cat: "garduri" as const,
-    title: "Gard MX 25 — proprietate",
-    alt: "Gard MX 25 la proprietate rezidențială",
-  },
-  {
-    img: "/images/portfolio-mx60-2.png",
-    cat: "garduri" as const,
-    title: "Gard MX 60 — proiect",
-    alt: "Proiect gard MX 60 Metallic Group",
-  },
-  {
-    img: "/images/portfolio-mc105-1.png",
-    cat: "garduri" as const,
-    title: "Gard MC 105",
-    alt: "Proiect gard casetat MC 105 Metallic Group",
-  },
-  {
-    img: "/images/produs-tigla.webp",
-    cat: "acoperisuri" as const,
-    title: "Țiglă metalică Briliant",
-    alt: "Țiglă metalică Briliant Metallic Group",
-  },
-  {
-    img: "/images/produs-canto.webp",
-    cat: "acoperisuri" as const,
-    title: "Tablă click Canto",
-    alt: "Tablă click Canto Metallic Group",
-  },
-  {
-    img: "/images/produs-nobel.webp",
-    cat: "acoperisuri" as const,
-    title: "Țiglă metalică Nobel",
-    alt: "Țiglă metalică Nobel Metallic Group",
-  },
-  {
-    img: "/images/produs-duo.webp",
-    cat: "garduri" as const,
-    title: "Gard MX 15 DUO",
-    alt: "Gard metalic MX 15 DUO Metallic Group",
-  },
-] as const;
-
-const FILTERS: { key: Cat; label: string }[] = [
-  { key: "toate", label: "Toate" },
-  { key: "garduri", label: "Garduri" },
-  { key: "acoperisuri", label: "Acoperișuri" },
+const PROIECTE = [
+  { img: "/images/portfolio-mx25-2.png", model: "MX 25", alt: "Gard și porți MX 25 gri antracit la o casă cu stâlpi albi", span: "col-span-2 row-span-2" },
+  { img: "/images/portfolio-mx15-2.png", model: "MX 15", alt: "Gard MX 15 antracit pe soclu bej, cu gazon în față", span: "" },
+  { img: "/images/portfolio-mx60-1.png", model: "MX 60", alt: "Gard MX 60 în finisaj imitație de lemn, de-a lungul unei alei", span: "" },
+  { img: "/images/portfolio-mx60-2.png", model: "MX 60", alt: "Gard MX 60 antracit pe soclu alb, pe o stradă", span: "" },
+  { img: "/images/portfolio-mc75-1.png", model: "MC 75", alt: "Gard casetat MC 75 gri, cu stâlpi metalici", span: "" },
+  { img: "/images/portfolio-mx25-1.png", model: "MX 25", alt: "Gard MX 25 negru, cu poartă pietonală, între stâlpi de boltari", span: "col-span-2" },
+  { img: "/images/portfolio-mc105-1.png", model: "MC 105", alt: "Gard MC 105 antracit pe zid alb, cu stâlpi albi", span: "" },
+  { img: "/images/portfolio-mx15-1.png", model: "MX 15", alt: "Gard MX 15 antracit lângă o casă cu acoperiș închis", span: "" },
 ];
 
 export function Portfolio() {
-  const [cat, setCat] = useState<Cat>("toate");
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const items = PROJECTS.filter((p) => cat === "toate" || p.cat === cat);
-  const active = lightbox !== null ? PROJECTS[lightbox] : null;
+  const [activ, setActiv] = useState<number | null>(null);
+  const inchide = useCallback(() => setActiv(null), []);
+  const muta = useCallback(
+    (d: number) => setActiv((i) => (i === null ? i : (i + d + PROIECTE.length) % PROIECTE.length)),
+    [],
+  );
+
+  useEffect(() => {
+    if (activ === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") inchide();
+      if (e.key === "ArrowRight") muta(1);
+      if (e.key === "ArrowLeft") muta(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [activ, inchide, muta]);
+
+  const p = activ !== null ? PROIECTE[activ] : null;
 
   return (
-    <section id="portofoliu" className="section-pad border-y border-border/60 bg-card/40">
-      <div className="mx-auto max-w-7xl px-5">
-        <Reveal>
-          <p className="eyebrow">Portofoliu</p>
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="text-3xl font-bold uppercase sm:text-5xl">Proiecte finalizate</h2>
-            <div className="flex gap-2">
-              {FILTERS.map((f) => (
-                <button
-                  key={f.key}
-                  onClick={() => setCat(f.key)}
-                  className={`rounded-sm border px-4 py-2 font-display text-xs uppercase transition-colors ${
-                    cat === f.key
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+    <section id="portofoliu" className="band-dark section-pad">
+      <div className="wrap">
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Portofoliu</p>
+            <h2 className="title-lg mt-5">Garduri montate la clienții noștri</h2>
           </div>
+          <p className="lead lg:col-span-5">
+            Câteva dintre cele peste 20.000 de proiecte. Apasă pe o fotografie ca s-o vezi mare.
+          </p>
         </Reveal>
 
-        <motion.div layout className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <AnimatePresence mode="popLayout">
-            {items.map((p) => (
-              <motion.button
-                key={p.title}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4 }}
-                onClick={() => setLightbox(PROJECTS.indexOf(p))}
-                className="group relative aspect-square overflow-hidden rounded-md border border-border"
-              >
-                <img
-                  src={p.img}
-                  alt={p.alt}
-                  loading="lazy"
-                  width={1000}
-                  height={1000}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80" />
-                <p className="absolute inset-x-0 bottom-0 p-4 text-left font-display text-sm font-bold uppercase">
-                  {p.title}
-                </p>
-              </motion.button>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="mt-14 grid auto-rows-[10.5rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:mt-16 lg:auto-rows-[16rem] lg:grid-cols-4">
+          {PROIECTE.map((x, i) => (
+            <button
+              key={x.img}
+              type="button"
+              onClick={() => setActiv(i)}
+              aria-label={`Mărește fotografia: gard ${x.model}`}
+              className={cn(
+                "photo-zoom relative rounded-[var(--radius-xl)] bg-secondary transition-transform duration-300 hover:-translate-y-0.5",
+                x.span,
+              )}
+            >
+              <img src={x.img} alt={x.alt} loading="lazy" width={1024} height={768} className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
       </div>
 
       <AnimatePresence>
-        {active && (
+        {p && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Gard ${p.model}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightbox(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-background/95 p-6 backdrop-blur"
+            onClick={inchide}
+            className="band-dark fixed inset-0 z-[60] flex items-center justify-center !bg-[#0d0f10]/95 p-4 backdrop-blur sm:p-10"
           >
-            <button
-              aria-label="Închide"
-              className="absolute top-6 right-6 rounded-sm border border-border p-2"
-            >
+            <motion.img
+              key={p.img}
+              src={p.img}
+              alt={p.alt}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[80svh] max-w-full rounded-[var(--radius-lg)] object-contain"
+            />
+            <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-3" onClick={(e) => e.stopPropagation()}>
+              <button type="button" aria-label="Fotografia anterioară" onClick={() => muta(-1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-border hover:border-foreground/60">
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+              <span className="min-w-20 text-center text-sm text-muted-foreground">
+                {(activ ?? 0) + 1} / {PROIECTE.length}
+              </span>
+              <button type="button" aria-label="Fotografia următoare" onClick={() => muta(1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-border hover:border-foreground/60">
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </div>
+            <button type="button" aria-label="Închide" onClick={inchide} className="absolute top-4 right-4 flex h-12 w-12 items-center justify-center rounded-full border border-border hover:border-foreground/60">
               <X className="h-5 w-5" />
             </button>
-            <motion.figure
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              className="max-w-3xl"
-            >
-              <img src={active.img} alt={active.alt} className="rounded-md" />
-              <figcaption className="mt-4 text-center font-display uppercase">
-                {active.title}
-              </figcaption>
-            </motion.figure>
           </motion.div>
         )}
       </AnimatePresence>
