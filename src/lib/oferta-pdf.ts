@@ -2,7 +2,7 @@
 // pdf-lib se încarcă doar când omul apasă pe buton.
 
 import {
-  CULORI,
+  culoare as culoareDupaId,
   FAMILII,
   GROSIMI,
   MODELE,
@@ -68,7 +68,7 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
   const logo = await doc.embedPng(bLogo);
 
   const model = numeModel(o.familie, o.duo);
-  const culoare = CULORI.find((c) => c.id === o.culoare) ?? CULORI[0]!;
+  const culoare = culoareDupaId(o.culoare);
   const fam = FAMILII.find((f) => f.id === o.familie)!;
   const s = suprafete(o.elemente);
   const pretMp = PRETURI[idModel(o.familie, o.duo)]![o.grosime];
@@ -330,7 +330,7 @@ export function mesajWhatsApp(o: DateOferta) {
   const s = suprafete(o.elemente);
   const model = numeModel(o.familie, o.duo);
   const pretMp = PRETURI[idModel(o.familie, o.duo)]![o.grosime];
-  const culoare = CULORI.find((c) => c.id === o.culoare)?.nume ?? o.culoare;
+  const culoare = culoareDupaId(o.culoare).nume;
   const randuri = o.elemente.map((e, i) => `${i + 1}. ${numeElement(e)} ${dimensiuni(e)}`);
   return [
     `Bună ziua! Am configurat un gard pe site (oferta ${o.numar}):`,

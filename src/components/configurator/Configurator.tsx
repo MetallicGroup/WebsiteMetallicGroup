@@ -4,8 +4,13 @@ import { ArrowDown, ArrowUp, Check, FileDown, Loader2, MessageCircle, Phone, Plu
 import { MetalButton } from "@/components/ui/metal-button";
 import { DesenGard, MAX_DESENATE } from "@/components/configurator/DesenGard";
 import {
+  CULOARE_IMPLICITA,
   CULORI,
   FAMILII,
+  FINISAJE,
+  culoare as culoareDupaId,
+  type Culoare,
+  type Finisaj,
   GROSIMI,
   LIMITE,
   PORTI,
@@ -76,7 +81,7 @@ export function Configurator() {
   const [familie, setFamilie] = useState<string>("mx25");
   const [duo, setDuo] = useState(false);
   const [grosime, setGrosime] = useState<Grosime>("0.45");
-  const [culoare, setCuloare] = useState("ral-7016");
+  const [culoare, setCuloare] = useState(CULOARE_IMPLICITA);
   const [randuri, setRanduri] = useState<Rand[]>(START);
   const [atinse, setAtinse] = useState<Record<string, boolean>>({});
   const [nume, setNume] = useState("");
@@ -96,7 +101,15 @@ export function Configurator() {
   const panouri = bune.reduce((n, e) => n + (ePoarta(e) ? 0 : e.bucati), 0);
   const porti = bune.filter(ePoarta).length;
   const ascunse = Math.max(0, panouri + porti - MAX_DESENATE);
-  const numeCuloare = CULORI.find((c) => c.id === culoare)!.nume;
+  const numeCuloare = culoareDupaId(culoare).nume;
+  const [finisaj, setFinisaj] = useState<Finisaj>(culoareDupaId(CULOARE_IMPLICITA).finisaj);
+  /** La schimbarea finisajului păstrez nuanța RAL, dacă există și în noul finisaj. */
+  const alegeFinisaj = (f: Finisaj) => {
+    setFinisaj(f);
+    const acum = culoareDupaId(culoare);
+    const aceeasi = CULORI.find((c) => c.finisaj === f && c.ral && c.ral === acum.ral);
+    setCuloare((aceeasi ?? CULORI.find((c) => c.finisaj === f)!).id);
+  };
 
   const pune = (i: number, v: Partial<Rand>) => setRanduri((rs) => rs.map((r, j) => (j === i ? { ...r, ...v } : r)));
   const muta = (i: number, d: -1 | 1) =>
@@ -169,9 +182,9 @@ export function Configurator() {
 
   return (
     <div className="wrap pb-32 lg:pb-24">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Schița și prețul, mereu la vedere pe desktop. */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="space-y-4 lg:sticky lg:top-24">
             <div className="band-dark relative overflow-hidden rounded-[var(--radius-2xl)]">
               <div className="flex items-start justify-between gap-4 p-5 sm:p-7">
@@ -184,7 +197,7 @@ export function Configurator() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">
-                  <span className="h-3 w-3 rounded-full border border-white/20" style={{ background: CULORI.find((c) => c.id === culoare)!.hex }} />
+                  <span className="h-3 w-3 rounded-full border border-white/20" style={{ background: fundalMostra(culoareDupaId(culoare)) }} />
                   {numeCuloare}
                 </div>
               </div>
@@ -264,7 +277,7 @@ export function Configurator() {
         </div>
 
         {/* Pașii. */}
-        <div className="space-y-12 lg:col-span-5">
+        <div className="min-w-0 space-y-12 lg:col-span-5">
           <Pas nr="01" titlu="Modelul" ajutor="Seria MX e gard tip jaluzea; MC e gard casetat.">
             <div className="grid gap-3" role="radiogroup" aria-label="Modelul">
               {FAMILII.map((f) => {
@@ -364,9 +377,38 @@ export function Configurator() {
             </div>
           </Pas>
 
-          <Pas nr="03" titlu="Culoarea" ajutor="Pe ecran culorile sunt orientative. Alte nuanțe RAL, la cerere.">
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6" role="radiogroup" aria-label="Culoarea">
-              {CULORI.map((c) => {
+          <Pas nr="03" titlu="Culoarea" ajutor="Alege finisajul, apoi nuanța. Pe ecran culorile sunt orientative.">
+            <div
+              className="flex gap-1 overflow-x-auto rounded-full border border-border bg-secondary p-1 [scrollbar-width:none]"
+              role="radiogroup"
+              aria-label="Finisajul"
+            >
+              {FINISAJE.map((f) => {
+                const ales = f.id === finisaj;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={ales}
+                    onClick={() => alegeFinisaj(f.id)}
+                    className={cn(
+                      "min-h-11 shrink-0 grow rounded-full px-3 text-sm whitespace-nowrap transition-colors sm:px-4",
+                      ales ? "bg-background font-medium shadow-sm" : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {f.nume}
+                    <span className="ml-1.5 hidden text-xs text-muted-foreground sm:inline">{CULORI.filter((c) => c.finisaj === f.id).length}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              className="mt-6 grid grid-cols-5 gap-x-2 gap-y-5 sm:grid-cols-7 lg:grid-cols-5 xl:grid-cols-7"
+              role="radiogroup"
+              aria-label={`Culori, finisaj ${FINISAJE.find((f) => f.id === finisaj)!.nume.toLowerCase()}`}
+            >
+              {CULORI.filter((c) => c.finisaj === finisaj).map((c) => {
                 const ales = c.id === culoare;
                 return (
                   <button
@@ -375,27 +417,30 @@ export function Configurator() {
                     role="radio"
                     aria-checked={ales}
                     aria-label={c.nume}
+                    title={c.nume}
                     onClick={() => setCuloare(c.id)}
-                    className="group flex flex-col items-center gap-2 text-center"
+                    className="group flex min-w-0 flex-col items-center gap-2 text-center"
                   >
                     <span
                       className={cn(
-                        "flex h-14 w-14 items-center justify-center rounded-full ring-offset-2 ring-offset-background transition-[box-shadow,transform] duration-200 group-hover:-translate-y-0.5",
-                        ales ? "ring-2 ring-foreground" : "ring-1 ring-border",
+                        "flex h-12 w-12 items-center justify-center rounded-full ring-offset-2 ring-offset-background transition-[box-shadow,transform] duration-200 group-hover:-translate-y-0.5",
+                        ales ? "ring-2 ring-foreground" : "ring-1 ring-black/10",
                       )}
-                      style={{
-                        background: c.lemn
-                          ? "repeating-linear-gradient(170deg,#a5642f 0 6px,#8c4f22 6px 9px,#b3733b 9px 14px)"
-                          : c.hex,
-                      }}
+                      style={{ background: fundalMostra(c) }}
                     >
-                      {ales && <Check className="h-4 w-4 text-white" aria-hidden />}
+                      {ales && <Check className={cn("h-4 w-4", deschisa(c.hex) ? "text-black" : "text-white")} aria-hidden />}
                     </span>
-                    <span className="text-xs leading-tight whitespace-pre-line text-muted-foreground">{c.nume.replace(/^RAL (\d+) /, "RAL $1\n")}</span>
+                    <span className="w-full text-[0.6875rem] leading-tight text-muted-foreground">
+                      {c.ral && <span className="block font-medium text-foreground">{c.ral}</span>}
+                      {c.scurt}
+                    </span>
                   </button>
                 );
               })}
             </div>
+            <p className="mt-5 text-sm text-muted-foreground">
+              Ai ales: <span className="font-medium text-foreground">{numeCuloare}</span>
+            </p>
           </Pas>
 
           <Pas
@@ -563,4 +608,21 @@ function numarOfertaSigur() {
   const v = new Uint32Array(4);
   crypto.getRandomValues(v);
   return `MG-${String(d.getFullYear()).slice(2)}${z(d.getMonth() + 1)}${z(d.getDate())}-${[...v].map((n) => lit[n % lit.length]).join("")}`;
+}
+
+/** Mostra arată și finisajul: lucios cu reflexie, briliant cu sclipire, Neo cu textură fină, lemn cu fibră. */
+function fundalMostra(c: Culoare) {
+  if (c.lemn)
+    return `repeating-linear-gradient(170deg, ${c.hex} 0 6px, color-mix(in srgb, ${c.hex} 78%, black) 6px 9px, color-mix(in srgb, ${c.hex} 88%, white) 9px 14px)`;
+  if (c.finisaj === "lucios") return `linear-gradient(145deg, rgb(255 255 255 / 0.42), transparent 48%), ${c.hex}`;
+  if (c.finisaj === "briliant")
+    return `radial-gradient(circle at 30% 26%, rgb(255 255 255 / 0.55), transparent 32%), radial-gradient(circle at 70% 75%, rgb(255 255 255 / 0.14), transparent 40%), ${c.hex}`;
+  if (c.finisaj === "neo")
+    return `repeating-radial-gradient(circle at 0 0, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px), ${c.hex}`;
+  return c.hex;
+}
+
+function deschisa(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.6;
 }
