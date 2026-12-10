@@ -83,8 +83,16 @@ function Rand({ s, i }: { s: Sistem; i: number }) {
             </li>
           ))}
         </ul>
-        <div className="mt-9">
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <MetalButton onClick={() => openForm(s.tip)}>{s.cta}</MetalButton>
+          {s.tip === "gard" && (
+            <a
+              href="/configurator"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-foreground/25 px-5 text-[0.9375rem] font-medium transition-colors hover:border-foreground/60 hover:bg-foreground/[0.04]"
+            >
+              Calculează prețul în configurator
+            </a>
+          )}
         </div>
       </Reveal>
     </article>

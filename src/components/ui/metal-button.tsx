@@ -44,7 +44,7 @@ export function MetalButton({
         className,
       )}
     >
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2">{children}</span>
       {cuSageata ? (
         <ArrowRight
           aria-hidden

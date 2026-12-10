@@ -6,15 +6,16 @@ import { useLead } from "@/components/lead/LeadContext";
 import { CTA, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+// Cu „/” în față, legăturile merg și de pe pagina configuratorului.
 const links = [
-  { label: "Produse", href: "#produse" },
-  { label: "Cum lucrăm", href: "#proces" },
-  { label: "Despre noi", href: "#despre" },
-  { label: "Portofoliu", href: "#portofoliu" },
-  { label: "Recenzii", href: "#recenzii" },
+  { label: "Produse", href: "/#produse" },
+  { label: "Configurator", href: "/configurator" },
+  { label: "Cum lucrăm", href: "/#proces" },
+  { label: "Portofoliu", href: "/#portofoliu" },
+  { label: "Recenzii", href: "/#recenzii" },
 ];
 
-export function Nav() {
+export function Nav({ solidMereu = false }: { solidMereu?: boolean }) {
   const [solid, setSolid] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
   const { openForm } = useLead();
@@ -34,7 +35,7 @@ export function Nav() {
   }, [openMenu]);
 
   // Peste videoclip bara e închisă (text deschis); după derulare devine piatră, cu text grafit.
-  const inchisa = !solid || openMenu;
+  const inchisa = (!solid && !solidMereu) || openMenu;
 
   return (
     <header
@@ -51,7 +52,7 @@ export function Nav() {
         Sari la conținut
       </a>
       <div className="wrap flex h-20 items-center justify-between gap-6">
-        <a href="#top" className="flex shrink-0 items-center" aria-label="Metallic Group, începutul paginii">
+        <a href="/" className="flex shrink-0 items-center" aria-label="Metallic Group, prima pagină">
           <img src="/images/metallic-logo.png" alt="Metallic Group" className="h-8 w-auto object-contain sm:h-9" />
         </a>
 

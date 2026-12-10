@@ -4,11 +4,12 @@ import { useLead } from "@/components/lead/LeadContext";
 import { CTA, SITE } from "@/lib/site";
 
 const LINKURI = [
-  { label: "Produse", href: "#produse" },
-  { label: "Cum lucrăm", href: "#proces" },
-  { label: "Despre noi", href: "#despre" },
-  { label: "Portofoliu", href: "#portofoliu" },
-  { label: "Recenzii", href: "#recenzii" },
+  { label: "Produse", href: "/#produse" },
+  { label: "Configurator gard", href: "/configurator" },
+  { label: "Cum lucrăm", href: "/#proces" },
+  { label: "Despre noi", href: "/#despre" },
+  { label: "Portofoliu", href: "/#portofoliu" },
+  { label: "Recenzii", href: "/#recenzii" },
 ];
 
 const EXTERNE = [

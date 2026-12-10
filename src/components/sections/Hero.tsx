@@ -59,10 +59,10 @@ export function Hero() {
               {CTA}
             </MetalButton>
             <a
-              href="#produse"
+              href="/configurator"
               className="inline-flex min-h-14 items-center justify-center rounded-full border border-foreground/30 px-7 text-base font-medium transition-colors hover:border-foreground/70 hover:bg-foreground/[0.06]"
             >
-              Vezi produsele
+              Configurează gardul
             </a>
           </div>
         </motion.div>
