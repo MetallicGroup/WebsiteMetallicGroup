@@ -38,7 +38,12 @@ const hex = (h: string) => {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] as const;
 };
 
-export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Promise<Uint8Array> {
+/** Imaginile 3D, făcute în browser din modelele Metallic Group; fără ele rămân schița și pozele. */
+export type Imagini3D = { gard: Uint8Array; modele: Record<string, Uint8Array> };
+/** Mărimea în pixeli la care se randează imaginile 3D (de 3 ori mărimea din PDF, ca să fie clare la tipar). */
+export const MARIME_3D = { gard: { w: 1497, h: 390 }, model: { w: 300, h: 224 } };
+
+export async function genereazaOferta(o: DateOferta & { preturi: Preturi; imagini?: Imagini3D | undefined }): Promise<Uint8Array> {
   const { PDFDocument, rgb } = await import("pdf-lib");
   const fontkit = (await import("@pdf-lib/fontkit")).default;
   const ia = (u: string) => fetch(u).then((r) => {
@@ -63,6 +68,10 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
   const sansB = await doc.embedFont(bSansB, { subset: true });
   const logo = await doc.embedPng(bLogo);
   const poze = new Map(await Promise.all(fotoUrl.map(async (u, i) => [u, await doc.embedJpg(fotoBytes[i]!)] as const)));
+  const gard3d = o.imagini ? await doc.embedJpg(o.imagini.gard) : null;
+  const modele3d = new Map(
+    o.imagini ? await Promise.all(Object.entries(o.imagini.modele).map(async ([f, b]) => [f, await doc.embedJpg(b)] as const)) : [],
+  );
 
   const model = FAMILII.find((f) => f.id === o.familie)!.nume;
   const culoare = culoareDupaId(o.culoare);
@@ -158,9 +167,13 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
     y += 18;
   }
 
-  // Schița gardului, la scară.
+  // Gardul în 3D, în modelul și culoarea alese; dacă browserul n-a putut face 3D, schița la scară.
   y += 10;
-  {
+  if (gard3d) {
+    const ih = (LAT * MARIME_3D.gard.h) / MARIME_3D.gard.w;
+    pagina.drawImage(gard3d, { x: M, y: H - y - ih, width: LAT, height: ih });
+    y += ih;
+  } else {
     const bucati: { x: number; w: number; h: number }[] = [];
     let x = 0.1;
     for (const e of o.elemente) {
@@ -202,7 +215,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
   }
   if (n > 30) {
     y += 8;
-    scrie("În schiță apar primele 30 de panouri. Toate sunt în lista de mai jos.", M, y, 8, sans, MUT);
+    scrie(`În ${gard3d ? "imagine" : "schiță"} apar primele 30 de panouri. Toate sunt în lista de mai jos.`, M, y, 8, sans, MUT);
     y += 4;
   }
 
@@ -288,7 +301,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
       pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: LAT + 16, height: RH, color: PIATRA });
       pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: 2.5, height: RH, color: AUR });
     }
-    const poza = poze.get(m.foto)!;
+    const poza = modele3d.get(m.familie) ?? poze.get(m.foto)!;
     pagina.drawImage(poza, { x: M, y: H - y - 7 - 56, width: 75, height: 56 });
     scrie(m.nume, cP, y + 12, 17, serif);
     scrie(m.duo ? "DUO, finisat pe ambele fețe" : FAMILII.find((f) => f.id === m.familie)!.areDuo ? "O față finisată" : "Gard casetat", cP, y + 35, 8.5, sans, MUT);
@@ -303,7 +316,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
   }
   y += 14;
   paragraf(
-    "DUO înseamnă gard finisat pe ambele fețe: arată la fel din curte și din stradă. Pozele arată modelul; culoarea gardului tău este cea aleasă în configurator. Prețuri de listă, calculate pe suprafața din cotele tale. Oferta are caracter informativ: prețul final se confirmă după verificarea cotelor.",
+    `DUO înseamnă gard finisat pe ambele fețe: arată la fel din curte și din stradă. ${gard3d ? `Imaginile arată gardul din față, în ${culoare.nume}.` : "Pozele arată modelul; culoarea gardului tău este cea aleasă în configurator."} Prețuri de listă, calculate pe suprafața din cotele tale. Oferta are caracter informativ: prețul final se confirmă după verificarea cotelor.`,
     M, y, LAT, 8.5, sans, MUT,
   );
 

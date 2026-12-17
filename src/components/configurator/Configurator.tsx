@@ -1,7 +1,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, Check, FileDown, Loader2, MessageCircle, Phone, Plus, X } from "lucide-react";
 import { MetalButton } from "@/components/ui/metal-button";
-import { DesenGard, MAX_DESENATE } from "@/components/configurator/DesenGard";
+import { MAX_DESENATE } from "@/components/configurator/DesenGard";
+import { Gard3D } from "@/components/configurator/Gard3D";
 import {
   CULOARE_IMPLICITA,
   CULORI,
@@ -63,6 +64,31 @@ function Pas({ nr, titlu, ajutor, children }: { nr: string; titlu: string; ajuto
       <div className="mt-6">{children}</div>
     </fieldset>
   );
+}
+
+/**
+ * Imaginile 3D pentru ofertă: gardul omului în modelul ales și câte un panou de-al lui în fiecare model.
+ * DUO arată la fel din față, așa că folosește imaginea modelului cu o față. Dacă 3D-ul nu merge pe
+ * telefonul omului, oferta iese cu schița și cu pozele.
+ */
+async function imagini3D(
+  d: { familie: string; culoare: string; elemente: Panou[] },
+  marime: { gard: { w: number; h: number }; model: { w: number; h: number } },
+) {
+  try {
+    const { imagini } = await import("@/lib/gard3d");
+    const culoare = culoareDupaId(d.culoare);
+    const primul = d.elemente[0]!;
+    const unPanou = [{ ...primul, bucati: 1 }];
+    const [gard, ...modele] = await imagini([
+      { familie: d.familie, culoare, elemente: d.elemente, ...marime.gard },
+      ...FAMILII.map((f) => ({ familie: f.id, culoare, elemente: unPanou, ...marime.model })),
+    ]);
+    return { gard: gard!, modele: Object.fromEntries(FAMILII.map((f, i) => [f.id, modele[i]!])) };
+  } catch (e) {
+    console.error(e);
+    return undefined;
+  }
 }
 
 export function Configurator() {
@@ -139,11 +165,12 @@ export function Configurator() {
     try {
       const d = date();
       // Prețurile vin de pe server abia acum, pentru cotele scrise; pe pagină nu apar.
-      const [preturi, { genereazaOferta, descarca }] = await Promise.all([
+      const [preturi, { genereazaOferta, descarca, MARIME_3D }] = await Promise.all([
         calculeazaPreturi({ data: d.elemente }),
         import("@/lib/oferta-pdf"),
       ]);
-      descarca(await genereazaOferta({ ...d, preturi }), `Oferta-Metallic-${d.numar}.pdf`);
+      const imagini = await imagini3D(d, MARIME_3D);
+      descarca(await genereazaOferta({ ...d, preturi, imagini }), `Oferta-Metallic-${d.numar}.pdf`);
       setStare("gata");
     } catch (e) {
       console.error(e);
@@ -204,10 +231,10 @@ export function Configurator() {
   return (
     <div className="wrap pb-32 lg:pb-24">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Schița și rezumatul, mereu la vedere pe desktop. */}
+        {/* Gardul în 3D și rezumatul, mereu la vedere pe desktop. */}
         <div className="min-w-0 lg:col-span-7">
           <div className="space-y-4 lg:sticky lg:top-24">
-            <div className="band-dark relative overflow-hidden rounded-[var(--radius-2xl)]">
+            <div className="relative overflow-hidden rounded-[var(--radius-2xl)] border border-border bg-[radial-gradient(ellipse_at_50%_35%,#f7f5f0,#e6e1d7_75%)]">
               <div className="flex items-start justify-between gap-4 p-5 sm:p-7">
                 <div>
                   <p className="text-xs font-medium tracking-[0.16em] text-gold uppercase">Gardul tău</p>
@@ -217,23 +244,22 @@ export function Configurator() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">
-                  <span className="h-3 w-3 rounded-full border border-white/20" style={{ background: fundalMostra(culoareDupaId(culoare)) }} />
+                  <span className="h-3 w-3 rounded-full border border-black/15" style={{ background: fundalMostra(culoareDupaId(culoare)) }} />
                   {numeCuloare}
                 </div>
               </div>
-              <div className="relative h-[8.5rem] px-4 pb-5 sm:h-[17rem] sm:px-8 lg:h-[19rem]">
-                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[radial-gradient(ellipse_at_50%_100%,rgb(214_180_90/0.12),transparent_70%)]" />
+              <div className="relative h-[13rem] sm:h-[18rem] lg:h-[21rem]">
                 {bune.length > 0 ? (
-                  <DesenGard elemente={bune} culoare={culoare} familie={familie} eticheta={`Schița gardului: ${rezumat}, ${formatNr(mp)} metri pătrați, ${numeCuloare}`} />
+                  <Gard3D elemente={bune} culoare={culoare} familie={familie} eticheta={`Gardul tău: ${fam.nume}, ${rezumat}, ${formatNr(mp)} metri pătrați, ${numeCuloare}`} />
                 ) : (
-                  <p className="flex h-full items-center justify-center text-center text-muted-foreground">
-                    Scrie cotele gardului la pasul 04 și schița apare aici.
+                  <p className="flex h-full items-center justify-center px-6 text-center text-muted-foreground">
+                    Scrie cotele gardului la pasul 04 și gardul apare aici.
                   </p>
                 )}
               </div>
               {ascunse > 0 && (
                 <p className="px-7 pb-5 text-xs text-muted-foreground">
-                  În schiță nu mai încap {ascunse} panouri. Sunt toate în ofertă.
+                  În imagine nu mai încap {ascunse} panouri. Sunt toate în ofertă.
                 </p>
               )}
             </div>
