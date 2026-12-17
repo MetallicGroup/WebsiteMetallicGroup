@@ -1,38 +1,32 @@
-// Oferta PDF, făcută în browser: nu are nevoie de server și merge și fără conexiune după încărcare.
-// pdf-lib se încarcă doar când omul apasă pe buton.
+// Oferta PDF, făcută în browser din cotele omului și din prețurile primite de la server
+// abia la generare. pdf-lib se încarcă doar când omul apasă pe buton.
 
 import {
   culoare as culoareDupaId,
+  cote,
   FAMILII,
   GROSIMI,
   MODELE,
-  PRETURI,
-  bucatiElement,
-  dimensiuni,
-  ePoarta,
   formatNr,
-  idModel,
-  infoPoarta,
   lei,
-  mpElement,
-  numeElement,
-  numeModel,
-  pretBani,
-  suprafete,
-  type Element,
+  mpPanou,
+  nrPanouri,
+  suprafata,
   type Grosime,
+  type Panou,
 } from "@/lib/gard";
+import type { Preturi } from "@/lib/oferta.functions";
 import { SITE } from "@/lib/site";
 
 export type DateOferta = {
   numar: string;
   data: Date;
   familie: string;
-  duo: boolean;
   grosime: Grosime;
   culoare: string;
-  elemente: Element[];
+  elemente: Panou[];
   nume: string;
+  telefon: string;
   localitate: string;
 };
 
@@ -44,7 +38,7 @@ const hex = (h: string) => {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] as const;
 };
 
-export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
+export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Promise<Uint8Array> {
   const { PDFDocument, rgb } = await import("pdf-lib");
   const fontkit = (await import("@pdf-lib/fontkit")).default;
   const ia = (u: string) => fetch(u).then((r) => {
@@ -58,6 +52,8 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
     ia("/fonts/InstrumentSans-SemiBold.ttf"),
     ia("/images/metallic-logo.png"),
   ]);
+  const fotoUrl = [...new Set(MODELE.map((m) => m.foto))];
+  const fotoBytes = await Promise.all(fotoUrl.map(ia));
 
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -66,13 +62,14 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
   const sans = await doc.embedFont(bSans, { subset: true });
   const sansB = await doc.embedFont(bSansB, { subset: true });
   const logo = await doc.embedPng(bLogo);
+  const poze = new Map(await Promise.all(fotoUrl.map(async (u, i) => [u, await doc.embedJpg(fotoBytes[i]!)] as const)));
 
-  const model = numeModel(o.familie, o.duo);
+  const model = FAMILII.find((f) => f.id === o.familie)!.nume;
   const culoare = culoareDupaId(o.culoare);
   const fam = FAMILII.find((f) => f.id === o.familie)!;
-  const s = suprafete(o.elemente);
-  const pretMp = PRETURI[idModel(o.familie, o.duo)]![o.grosime];
-  const total = pretBani(s.total, pretMp);
+  const mp = suprafata(o.elemente);
+  // Omul alege doar familia; în ofertă primește și varianta cu o față, și DUO.
+  const variante = MODELE.filter((m) => m.familie === o.familie).map((m) => ({ m, p: o.preturi.modele.find((x) => x.id === m.id)! }));
   const grosime = GROSIMI.find((g) => g.id === o.grosime)!.nume;
 
   doc.setTitle(`Oferta ${o.numar}, gard ${model}`);
@@ -152,23 +149,24 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
   scrie("Gard", M, y, 34, serif);
   scrie(model, M + serif.widthOfTextAtSize("Gard ", 34), y, 34, italic, AUR);
   y += 46;
-  scrie(`Tablă de ${grosime}  ·  ${culoare.nume}  ·  ${formatNr(s.total)} mp`, M, y, 10.5, sans, MUT);
+  const n = nrPanouri(o.elemente);
+  scrie(`${n} ${n === 1 ? "panou" : "panouri"}  ·  ${formatNr(mp)} mp  ·  ${culoare.nume}`, M, y, 10.5, sans, MUT);
   y += 18;
   const pentru = [o.nume.trim(), o.localitate.trim()].filter(Boolean).join(", ");
   if (pentru) {
-    scrie(`Pregătită pentru ${pentru}`, M, y, 10.5, sans, MUT);
+    scrie(`Pregătită pentru ${pentru}${o.telefon.trim() ? `  ·  tel. ${o.telefon.trim()}` : ""}`, M, y, 10.5, sans, MUT);
     y += 18;
   }
 
   // Schița gardului, la scară.
   y += 10;
   {
-    const bucati: { x: number; w: number; h: number; e: Element }[] = [];
+    const bucati: { x: number; w: number; h: number }[] = [];
     let x = 0.1;
     for (const e of o.elemente) {
-      for (let k = 0; k < bucatiElement(e) && bucati.length < 30; k++) {
-        bucati.push({ x, w: e.latime, h: e.inaltime, e });
-        x += e.latime + 0.1;
+      for (let k = 0; k < e.bucati && bucati.length < 30; k++) {
+        bucati.push({ x, w: e.lungime, h: e.inaltime });
+        x += e.lungime + 0.1;
       }
     }
     const latM = x;
@@ -194,9 +192,6 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
         pagina.drawRectangle({ x: bx, y: ly, width: bw, height: Math.max(0.4, pas * 0.16), color: umbra });
         pagina.drawRectangle({ x: bx, y: ly + pas * 0.16, width: bw, height: Math.max(0.25, pas * 0.06), color: lumina, opacity: 0.6 });
       }
-      if (ePoarta(bc.e)) {
-        pagina.drawRectangle({ x: bx + 1.5, y: sol + 1.5, width: bw - 3, height: bh - 3, borderColor: AUR_D, borderWidth: 1 });
-      }
     }
     for (const px of [...bucati.map((bc) => bc.x - 0.1), latM - 0.1]) {
       const h = Math.max(...bucati.map((bc) => bc.h)) * sc + 3;
@@ -205,19 +200,19 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
     pagina.drawLine({ start: { x: M + 16, y: sol - 2 }, end: { x: W - M - 16, y: sol - 2 }, thickness: 0.6, color: rgb(0.45, 0.44, 0.42) });
     y += cutieH;
   }
-  if (o.elemente.reduce((n, e) => n + bucatiElement(e), 0) > 30) {
+  if (n > 30) {
     y += 8;
-    scrie("În schiță apar primele 30 de bucăți. Toate sunt în lista de mai jos.", M, y, 8, sans, MUT);
+    scrie("În schiță apar primele 30 de panouri. Toate sunt în lista de mai jos.", M, y, 8, sans, MUT);
     y += 4;
   }
 
-  // Lista elementelor.
-  titlu("Gardul, de la stânga la dreapta");
-  const col = { nr: M, el: M + 26, dim: M + 250, buc: M + 380, mp: M + LAT - 70 };
+  // Cotele.
+  titlu("Cotele gardului");
+  const col = { nr: M, el: M + 26, dim: M + 210, buc: M + 360, mp: M + LAT - 70 };
   scrie("Nr.", col.nr, y, 8, sans, MUT);
   scrie("Element", col.el, y, 8, sans, MUT);
-  scrie("Înălțime × lățime", col.dim, y, 8, sans, MUT);
-  scrie("Buc.", col.buc, y, 8, sans, MUT);
+  scrie("Lungime × înălțime", col.dim, y, 8, sans, MUT);
+  scrie("Panouri", col.buc, y, 8, sans, MUT);
   scrie("Suprafață", col.mp, y, 8, sans, MUT, { latime: 70, aliniere: "dreapta" });
   y += 16;
   linie(y);
@@ -225,66 +220,43 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
     loc(26);
     y += 9;
     scrie(String(i + 1), col.nr, y, 10, sans, MUT);
-    scrie(ePoarta(e) ? infoPoarta(e.tip)!.nume : "Panou", col.el, y, 10, sans);
-    scrie(dimensiuni(e), col.dim, y, 10, sans);
-    scrie(String(bucatiElement(e)), col.buc, y, 10, sans);
-    scrie(`${formatNr(mpElement(e))} mp`, col.mp, y, 10, sans, INK, { latime: 70, aliniere: "dreapta" });
+    scrie("Panou", col.el, y, 10, sans);
+    scrie(cote(e), col.dim, y, 10, sans);
+    scrie(String(e.bucati), col.buc, y, 10, sans);
+    scrie(`${formatNr(mpPanou(e))} mp`, col.mp, y, 10, sans, INK, { latime: 70, aliniere: "dreapta" });
     y += 17;
     linie(y);
   });
-  if (s.porti > 0) {
-    y += 8;
-    y += paragraf(
-      `Din total, ${formatNr(s.panouri)} mp sunt panouri și ${formatNr(s.porti)} mp umplutura porților. Cadrul și accesoriile porților se stabilesc cu consultantul.`,
-      M, y, LAT, 8.5, sans, MUT,
-    );
-  }
+  y += 9;
+  scrie("Total", col.el, y, 10, sansB);
+  scrie(String(n), col.buc, y, 10, sansB);
+  scrie(`${formatNr(mp)} mp`, col.mp, y, 10, sansB, INK, { latime: 70, aliniere: "dreapta" });
+  y += 12;
 
-  // Prețul.
-  loc(150);
+  // Modelul ales, pe scurt; toate modelele sunt pe pagina următoare.
+  loc(130);
   y += 24;
-  const pH = 112;
+  const pH = 104;
   pagina.drawRectangle({ x: M, y: H - y - pH, width: LAT, height: pH, color: PIATRA });
   pagina.drawRectangle({ x: M, y: H - y - pH, width: 3, height: pH, color: AUR });
-  scrie("PREȚUL GARDULUI", M + 24, y + 20, 7.5, sansB, AUR);
-  scrie(`${formatNr(s.total)} mp × ${lei(pretMp * 100)} / mp`, M + 24, y + 40, 10.5, sans, MUT);
-  scrie(`${model}, tablă de ${grosime}`, M + 24, y + 58, 10.5, sans, MUT);
-  scrie("Total estimativ", M + 24, y + 82, 9, sans, MUT);
-  scrie(lei(total), M, y + 46, 38, serif, INK, { latime: LAT - 24, aliniere: "dreapta" });
+  scrie("MODELUL ALES DE TINE", M + 24, y + 20, 7.5, sansB, AUR);
+  scrie(`${model}, tablă de ${grosime}`, M + 24, y + 40, 10.5, sans, MUT);
+  scrie(`${formatNr(mp)} mp`, M + 24, y + 58, 10.5, sans, MUT);
+  scrie("Toate modelele, la 0,5 și 0,6 mm, pe pagina următoare", M + 24, y + 80, 8.5, sans, MUT);
+  // O coloană de preț pe variantă: o față și DUO, sau doar una la casetate.
+  variante.forEach(({ m, p }, i) => {
+    const cx = M + LAT - 24 - (variante.length - i) * 130;
+    const eticheta = m.duo ? "DUO, ambele fețe" : variante.length > 1 ? "O față finisată" : "Preț";
+    scrie(eticheta, cx, y + 24, 8.5, sans, MUT, { latime: 130, aliniere: "dreapta" });
+    scrie(lei(p.total[o.grosime]), cx, y + 42, 26, serif, INK, { latime: 130, aliniere: "dreapta" });
+    scrie(`${p.pretMp[o.grosime]} lei / mp`, cx, y + 78, 8.5, sans, MUT, { latime: 130, aliniere: "dreapta" });
+  });
   y += pH;
-
-  // Celelalte modele, ca să se poată compara pe aceeași dimensiune.
-  loc(40 + MODELE.length * 24);
-  titlu("Același gard, în toate modelele");
-  const c1 = M;
-  const c2 = M + LAT - 230;
-  const c3 = M + LAT - 110;
-  scrie("Model", c1, y, 8, sans, MUT);
-  scrie("Tablă 0,45 mm", c2, y, 8, sans, MUT, { latime: 110, aliniere: "dreapta" });
-  scrie("Tablă 0,50 mm", c3, y, 8, sans, MUT, { latime: 110, aliniere: "dreapta" });
-  y += 16;
-  linie(y);
-  for (const m of MODELE) {
-    const ales = m.id === idModel(o.familie, o.duo);
-    if (ales) pagina.drawRectangle({ x: M - 8, y: H - y - 24, width: LAT + 16, height: 24, color: PIATRA });
-    y += 7;
-    scrie(m.nume, c1, y, 10.5, ales ? sansB : sans);
-    for (const [g, cx] of [["0.45", c2], ["0.5", c3]] as const) {
-      const p = pretBani(s.total, PRETURI[m.id]![g]);
-      const marcat = ales && g === o.grosime;
-      scrie(lei(p), cx, y, 10.5, marcat ? sansB : sans, marcat ? AUR : INK, { latime: 110, aliniere: "dreapta" });
-    }
-    y += 17;
-    linie(y);
-  }
-  y += 8;
-  scrie(`DUO înseamnă gard finisat pe ambele fețe: arată la fel din curte și din stradă.`, M, y, 8.5, sans, MUT);
-  y += 6;
 
   // Ce urmează.
   titlu("Ce urmează");
   const pasi = [
-    "Ne trimiți oferta sau ne suni, iar un consultant Metallic Group verifică dimensiunile împreună cu tine.",
+    "Ne trimiți oferta sau ne suni, iar un consultant Metallic Group verifică cotele împreună cu tine.",
     "Gardul se produce în fabrica noastră, la dimensiunile confirmate, în culoarea aleasă.",
     "Îl livrăm la adresa ta. Montajul îl fac colaboratorii noștri certificați, la cerere.",
   ];
@@ -293,10 +265,45 @@ export async function genereazaOferta(o: DateOferta): Promise<Uint8Array> {
     scrie(String(i + 1).padStart(2, "0"), M, y - 2, 14, serif, AUR);
     y += paragraf(t, M + 30, y, LAT - 30, 10, sans) + 8;
   });
-  loc(40);
-  y += 4;
+  // Gardul tău, în toate modelele: poza, cu o față sau DUO, și prețul la 0,5 și la 0,6 mm.
+  pagNoua();
+  scrie("Gardul tău,", M, y, 30, serif);
+  scrie("în toate modelele", M + serif.widthOfTextAtSize("Gardul tău, ", 30), y, 30, italic, AUR);
+  y += 40;
+  scrie(`Aceleași cote, ${formatNr(mp)} mp, în fiecare model Metallic Group, la ambele grosimi de tablă.`, M, y, 10, sans, MUT);
+  y += 30;
+  const cP = M + 92;
+  const c05 = M + LAT - 210;
+  const c06 = M + LAT - 100;
+  scrie("Model", cP, y, 8, sans, MUT);
+  scrie("Tablă 0,5 mm", c05, y, 8, sans, MUT, { latime: 100, aliniere: "dreapta" });
+  scrie("Tablă 0,6 mm", c06, y, 8, sans, MUT, { latime: 100, aliniere: "dreapta" });
+  y += 14;
+  linie(y);
+  const RH = 70;
+  for (const m of MODELE) {
+    const p = o.preturi.modele.find((x) => x.id === m.id)!;
+    const eAles = m.familie === o.familie;
+    if (eAles) {
+      pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: LAT + 16, height: RH, color: PIATRA });
+      pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: 2.5, height: RH, color: AUR });
+    }
+    const poza = poze.get(m.foto)!;
+    pagina.drawImage(poza, { x: M, y: H - y - 7 - 56, width: 75, height: 56 });
+    scrie(m.nume, cP, y + 12, 17, serif);
+    scrie(m.duo ? "DUO, finisat pe ambele fețe" : FAMILII.find((f) => f.id === m.familie)!.areDuo ? "O față finisată" : "Gard casetat", cP, y + 35, 8.5, sans, MUT);
+    if (eAles) scrie("MODELUL ALES DE TINE", cP, y + 50, 7, sansB, AUR);
+    for (const [g, cx] of [["0.5", c05], ["0.6", c06]] as const) {
+      const marcat = eAles && g === o.grosime;
+      scrie(lei(p.total[g]), cx, y + 18, 12, marcat || eAles ? sansB : sans, marcat ? AUR : INK, { latime: 100, aliniere: "dreapta" });
+      scrie(`${p.pretMp[g]} lei / mp`, cx, y + 37, 8, sans, MUT, { latime: 100, aliniere: "dreapta" });
+    }
+    y += RH;
+    linie(y);
+  }
+  y += 14;
   paragraf(
-    "Prețuri de listă, calculate pe suprafața scrisă în configurator. Oferta are caracter informativ: prețul final se confirmă după verificarea dimensiunilor. Culorile din schiță sunt orientative.",
+    "DUO înseamnă gard finisat pe ambele fețe: arată la fel din curte și din stradă. Pozele arată modelul; culoarea gardului tău este cea aleasă în configurator. Prețuri de listă, calculate pe suprafața din cotele tale. Oferta are caracter informativ: prețul final se confirmă după verificarea cotelor.",
     M, y, LAT, 8.5, sans, MUT,
   );
 
@@ -325,21 +332,17 @@ export function descarca(bytes: Uint8Array, nume: string) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-/** Textul pentru WhatsApp: tot ce trebuie consultantului, fără PDF. */
+/** Textul pentru WhatsApp: configurația și cotele, fără prețuri; consultantul revine cu oferta. */
 export function mesajWhatsApp(o: DateOferta) {
-  const s = suprafete(o.elemente);
-  const model = numeModel(o.familie, o.duo);
-  const pretMp = PRETURI[idModel(o.familie, o.duo)]![o.grosime];
+  const model = FAMILII.find((f) => f.id === o.familie)!.nume;
   const culoare = culoareDupaId(o.culoare).nume;
-  const randuri = o.elemente.map((e, i) => `${i + 1}. ${numeElement(e)} ${dimensiuni(e)}`);
   return [
-    `Bună ziua! Am configurat un gard pe site (oferta ${o.numar}):`,
+    `Bună ziua! Am configurat un gard pe site (${o.numar}):`,
     `• Model: ${model}, tablă de ${GROSIMI.find((g) => g.id === o.grosime)!.nume}`,
     `• Culoare: ${culoare}`,
-    ...randuri.map((r) => `• ${r}`),
-    `• Suprafață: ${formatNr(s.total)} mp`,
-    `• Preț estimativ: ${lei(pretBani(s.total, pretMp))}`,
-    [o.nume.trim(), o.localitate.trim()].filter(Boolean).join(", "),
+    ...o.elemente.map((e) => `• ${e.bucati} ${e.bucati === 1 ? "panou" : "panouri"} de ${cote(e)}`),
+    `• Suprafață: ${formatNr(suprafata(o.elemente))} mp`,
+    [o.nume.trim(), o.telefon.trim(), o.localitate.trim()].filter(Boolean).join(", "),
   ]
     .filter(Boolean)
     .join("\n");

@@ -1,5 +1,4 @@
 import { useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowDown, ArrowUp, Check, FileDown, Loader2, MessageCircle, Phone, Plus, X } from "lucide-react";
 import { MetalButton } from "@/components/ui/metal-button";
 import { DesenGard, MAX_DESENATE } from "@/components/configurator/DesenGard";
@@ -13,53 +12,42 @@ import {
   type Finisaj,
   GROSIMI,
   LIMITE,
-  PORTI,
-  PRETURI,
   citesteNumar,
-  ePoarta,
   eroareBucati,
-  eroareDimensiune,
-  eroareLatimePoarta,
+  eroareCota,
+  eroareLocalitate,
+  eroareNume,
+  eroareTelefon,
   formatNr,
-  idModel,
-  infoPoarta,
-  lei,
-  numeModel,
-  pretBani,
-  suprafete,
-  type Element,
+  nrPanouri,
+  suprafata,
   type Grosime,
-  type TipPoarta,
+  type Panou,
 } from "@/lib/gard";
+import { calculeazaPreturi } from "@/lib/oferta.functions";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-type Rand = { key: number; tip: "panou" | TipPoarta; inaltime: string; latime: string; bucati: string };
-type Camp = "inaltime" | "latime" | "bucati";
+// Omul scrie cotele în centimetri; în calcul le trecem în metri.
+type Rand = { key: number; lungime: string; inaltime: string; bucati: string };
+type Camp = "lungime" | "inaltime" | "bucati";
 
-const citeste = (r: Rand): Element =>
-  r.tip === "panou"
-    ? { tip: "panou", inaltime: citesteNumar(r.inaltime), latime: citesteNumar(r.latime), bucati: citesteNumar(r.bucati) }
-    : { tip: r.tip, inaltime: citesteNumar(r.inaltime), latime: citesteNumar(r.latime) };
+const citeste = (r: Rand): Panou => ({
+  lungime: citesteNumar(r.lungime) / 100,
+  inaltime: citesteNumar(r.inaltime) / 100,
+  bucati: citesteNumar(r.bucati),
+});
 
-const eroriRand = (r: Rand): Record<Camp, string | null> => {
-  const e = citeste(r);
-  return {
-    inaltime: eroareDimensiune("inaltime", e.inaltime),
-    latime: r.tip === "panou" ? eroareDimensiune("latime", e.latime) : eroareLatimePoarta(r.tip, e.latime),
-    bucati: e.tip === "panou" ? eroareBucati(e.bucati) : null,
-  };
-};
+const eroriRand = (r: Rand): Record<Camp, string | null> => ({
+  lungime: eroareCota("lungime", citesteNumar(r.lungime)),
+  inaltime: eroareCota("inaltime", citesteNumar(r.inaltime)),
+  bucati: eroareBucati(citesteNumar(r.bucati)),
+});
 const eBun = (r: Rand) => !Object.values(eroriRand(r)).some(Boolean);
+const gol = (r: Rand) => !r.lungime.trim() && !r.inaltime.trim();
 
-const NUME_RAND = { panou: "Panou", pietonala: "Poartă pietonală", batanta: "Poartă batantă", culisanta: "Poartă culisantă" } as const;
-
-// Un exemplu obișnuit, ca schița să apară de la început; omul îl schimbă cu dimensiunile lui.
-const START: Rand[] = [
-  { key: 1, tip: "panou", inaltime: "1,80", latime: "2,50", bucati: "4" },
-  { key: 2, tip: "pietonala", inaltime: "1,80", latime: "1,00", bucati: "1" },
-  { key: 3, tip: "batanta", inaltime: "1,80", latime: "3,50", bucati: "1" },
-];
+// Nimic completat dinainte: omul își scrie singur cotele.
+const START: Rand[] = [{ key: 1, lungime: "", inaltime: "", bucati: "" }];
 
 const telefonWa = SITE.phoneHref.replace(/\D/g, "");
 
@@ -79,29 +67,38 @@ function Pas({ nr, titlu, ajutor, children }: { nr: string; titlu: string; ajuto
 
 export function Configurator() {
   const [familie, setFamilie] = useState<string>("mx25");
-  const [duo, setDuo] = useState(false);
-  const [grosime, setGrosime] = useState<Grosime>("0.45");
+  const [grosime, setGrosime] = useState<Grosime>("0.5");
   const [culoare, setCuloare] = useState(CULOARE_IMPLICITA);
   const [randuri, setRanduri] = useState<Rand[]>(START);
   const [atinse, setAtinse] = useState<Record<string, boolean>>({});
   const [nume, setNume] = useState("");
+  const [telefon, setTelefon] = useState("");
   const [localitate, setLocalitate] = useState("");
+  const [dateAtinse, setDateAtinse] = useState(false);
   const [stare, setStare] = useState<"gata" | "lucreaza" | "eroare">("gata");
   const cheie = useRef(START.length + 1);
   const numar = useRef<string | null>(null);
 
   const fam = FAMILII.find((f) => f.id === familie)!;
-  const cuDuo = duo && fam.areDuo;
-  const model = idModel(familie, cuDuo);
-  const pretMp = PRETURI[model]![grosime];
   const bune = randuri.filter(eBun).map(citeste);
   const toateBune = bune.length === randuri.length && bune.length > 0;
-  const s = suprafete(bune);
-  const total = pretBani(s.total, pretMp);
-  const panouri = bune.reduce((n, e) => n + (ePoarta(e) ? 0 : e.bucati), 0);
-  const porti = bune.filter(ePoarta).length;
-  const ascunse = Math.max(0, panouri + porti - MAX_DESENATE);
+  const nimic = randuri.every(gol);
+  const mp = suprafata(bune);
+  const panouri = nrPanouri(bune);
+  const ascunse = Math.max(0, panouri - MAX_DESENATE);
   const numeCuloare = culoareDupaId(culoare).nume;
+  const eroriDate = { nume: eroareNume(nume), telefon: eroareTelefon(telefon), localitate: eroareLocalitate(localitate) };
+  const dateBune = !Object.values(eroriDate).some(Boolean);
+  /** Fără nume, telefon și localitate nu generăm oferta: arăt ce lipsește și duc cursorul acolo. */
+  const cereDate = () => {
+    if (dateBune) return false;
+    setDateAtinse(true);
+    const id = eroriDate.nume ? "cfg-nume" : eroriDate.telefon ? "cfg-tel" : "cfg-loc";
+    const c = document.getElementById(id);
+    c?.scrollIntoView({ block: "center", behavior: "smooth" });
+    c?.focus({ preventScroll: true });
+    return true;
+  };
   const [finisaj, setFinisaj] = useState<Finisaj>(culoareDupaId(CULOARE_IMPLICITA).finisaj);
   /** La schimbarea finisajului păstrez nuanța RAL, dacă există și în noul finisaj. */
   const alegeFinisaj = (f: Finisaj) => {
@@ -119,13 +116,13 @@ export function Configurator() {
       return r;
     });
   const plin = randuri.length >= LIMITE.randuri;
-  const adauga = (tip: Rand["tip"]) => {
+  const adauga = () => {
     const k = cheie.current++;
     const inaltime = randuri.at(-1)?.inaltime ?? "";
-    setRanduri((rs) => [...rs, { key: k, tip, inaltime, latime: "", bucati: "1" }]);
-    // Înălțimea e preluată de la rândul de dinainte; cursorul merge direct la lățime.
+    setRanduri((rs) => [...rs, { key: k, lungime: "", inaltime, bucati: "1" }]);
+    // Înălțimea e preluată de la rândul de dinainte; cursorul merge direct la lungime.
     requestAnimationFrame(() => {
-      const c = document.getElementById(`g-${inaltime ? "latime" : "inaltime"}-${k}`);
+      const c = document.getElementById(`g-lungime-${k}`);
       c?.focus({ preventScroll: true });
       c?.closest("li")?.scrollIntoView({ block: "center", behavior: "smooth" });
     });
@@ -133,16 +130,20 @@ export function Configurator() {
 
   const date = () => {
     numar.current ??= numarOfertaSigur();
-    return { numar: numar.current, data: new Date(), familie, duo: cuDuo, grosime, culoare, elemente: bune, nume, localitate };
+    return { numar: numar.current, data: new Date(), familie, grosime, culoare, elemente: bune, nume, telefon, localitate };
   };
 
   async function pdf() {
-    if (!toateBune || stare === "lucreaza") return;
+    if (!toateBune || stare === "lucreaza" || cereDate()) return;
     setStare("lucreaza");
     try {
-      const { genereazaOferta, descarca } = await import("@/lib/oferta-pdf");
       const d = date();
-      descarca(await genereazaOferta(d), `Oferta-Metallic-${d.numar}.pdf`);
+      // Prețurile vin de pe server abia acum, pentru cotele scrise; pe pagină nu apar.
+      const [preturi, { genereazaOferta, descarca }] = await Promise.all([
+        calculeazaPreturi({ data: d.elemente }),
+        import("@/lib/oferta-pdf"),
+      ]);
+      descarca(await genereazaOferta({ ...d, preturi }), `Oferta-Metallic-${d.numar}.pdf`);
       setStare("gata");
     } catch (e) {
       console.error(e);
@@ -151,21 +152,41 @@ export function Configurator() {
   }
 
   async function whatsapp() {
-    if (!toateBune) return;
+    if (!toateBune || cereDate()) return;
     const { mesajWhatsApp } = await import("@/lib/oferta-pdf");
     window.open(`https://wa.me/${telefonWa}?text=${encodeURIComponent(mesajWhatsApp(date()))}`, "_blank", "noopener");
   }
 
-  const rezumat = [
-    `${panouri} ${panouri === 1 ? "panou" : "panouri"}`,
-    porti > 0 && `${porti} ${porti === 1 ? "poartă" : "porți"}`,
-  ].filter(Boolean).join(" și ");
+  const rezumat = `${panouri} ${panouri === 1 ? "panou" : "panouri"}`;
+
+  const Stare = () => (
+    <>
+      {!toateBune && (
+        <p className={cn("mt-4 text-sm", nimic ? "text-muted-foreground" : "text-destructive")} role="status">
+          {nimic ? "Scrie cotele gardului ca să generezi oferta." : "Completează corect toate panourile ca să generezi oferta."}
+        </p>
+      )}
+      {toateBune && !dateBune && (
+        <p className={cn("mt-4 text-sm", dateAtinse ? "text-destructive" : "text-muted-foreground")} role="status">
+          Mai trebuie numele, telefonul și localitatea, la pasul 05.
+        </p>
+      )}
+      {stare === "eroare" && (
+        <p className="mt-4 text-sm text-destructive" role="alert">
+          Oferta nu s-a putut genera. Mai încearcă o dată sau sună-ne la {SITE.phone}.
+        </p>
+      )}
+      <p className="mt-4 text-xs text-muted-foreground">
+        Prețul final se confirmă după verificarea cotelor cu un consultant.
+      </p>
+    </>
+  );
 
   const Actiuni = ({ compact = false }: { compact?: boolean }) => (
     <div className={cn("flex flex-col gap-3", !compact && "sm:flex-row sm:[&>*]:flex-1")}>
       <MetalButton size="lg" className="w-full" disabled={!toateBune || stare === "lucreaza"} onClick={pdf} arrow={false}>
         {stare === "lucreaza" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <FileDown className="h-4 w-4" aria-hidden />}
-        {stare === "lucreaza" ? "Se pregătește oferta" : "Descarcă oferta PDF"}
+        {stare === "lucreaza" ? "Se pregătește oferta" : "Generează oferta PDF"}
       </MetalButton>
       {!compact && (
         <button
@@ -183,7 +204,7 @@ export function Configurator() {
   return (
     <div className="wrap pb-32 lg:pb-24">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Schița și prețul, mereu la vedere pe desktop. */}
+        {/* Schița și rezumatul, mereu la vedere pe desktop. */}
         <div className="min-w-0 lg:col-span-7">
           <div className="space-y-4 lg:sticky lg:top-24">
             <div className="band-dark relative overflow-hidden rounded-[var(--radius-2xl)]">
@@ -192,7 +213,6 @@ export function Configurator() {
                   <p className="text-xs font-medium tracking-[0.16em] text-gold uppercase">Gardul tău</p>
                   <p className="mt-2 font-display text-3xl sm:text-4xl">
                     {fam.nume.replace(" casetat", "")}
-                    {cuDuo && <em className="text-gold"> DUO</em>}
                     {fam.tip === "casetat" && <span className="text-muted-foreground"> casetat</span>}
                   </p>
                 </div>
@@ -204,81 +224,51 @@ export function Configurator() {
               <div className="relative h-[8.5rem] px-4 pb-5 sm:h-[17rem] sm:px-8 lg:h-[19rem]">
                 <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[radial-gradient(ellipse_at_50%_100%,rgb(214_180_90/0.12),transparent_70%)]" />
                 {bune.length > 0 ? (
-                  <DesenGard elemente={bune} culoare={culoare} familie={familie} eticheta={`Schița gardului: ${rezumat}, ${formatNr(s.total)} metri pătrați, ${numeCuloare}`} />
+                  <DesenGard elemente={bune} culoare={culoare} familie={familie} eticheta={`Schița gardului: ${rezumat}, ${formatNr(mp)} metri pătrați, ${numeCuloare}`} />
                 ) : (
                   <p className="flex h-full items-center justify-center text-center text-muted-foreground">
-                    Scrie înălțimea și lățimea primului panou și gardul apare aici.
+                    Scrie cotele gardului la pasul 04 și schița apare aici.
                   </p>
                 )}
               </div>
               {ascunse > 0 && (
                 <p className="px-7 pb-5 text-xs text-muted-foreground">
-                  În schiță nu mai încap {ascunse} bucăți. Sunt toate în ofertă.
+                  În schiță nu mai încap {ascunse} panouri. Sunt toate în ofertă.
                 </p>
               )}
             </div>
 
             <div className="hidden rounded-[var(--radius-2xl)] border border-border bg-paper p-6 sm:p-8 lg:block">
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4" aria-live="polite">
+              <dl className="grid grid-cols-3 gap-x-6" aria-live="polite">
                 <div>
                   <dt className="text-xs text-muted-foreground">Suprafață</dt>
-                  <dd className="mt-1 font-display text-2xl">{formatNr(s.total)} m²</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">Preț pe m²</dt>
-                  <dd className="mt-1 font-display text-2xl">{lei(pretMp * 100)}</dd>
+                  <dd className="mt-1 font-display text-2xl">{bune.length ? `${formatNr(mp)} m²` : "—"}</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-muted-foreground">Panouri</dt>
-                  <dd className="mt-1 font-display text-2xl">{panouri}</dd>
+                  <dd className="mt-1 font-display text-2xl">{panouri || "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-foreground">Porți</dt>
-                  <dd className="mt-1 font-display text-2xl">{porti}</dd>
+                  <dt className="text-xs text-muted-foreground">Tablă</dt>
+                  <dd className="mt-1 font-display text-2xl">{GROSIMI.find((g) => g.id === grosime)!.nume}</dd>
                 </div>
               </dl>
               <div className="mt-6 flex flex-col gap-6 border-t border-border pt-6">
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    Total estimativ, {numeModel(familie, cuDuo)}, tablă de {GROSIMI.find((g) => g.id === grosime)!.nume}
-                  </p>
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.p
-                      key={total}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.25 }}
-                      className="mt-1 font-display text-5xl sm:text-6xl"
-                    >
-                      {toateBune ? lei(total) : "—"}
-                    </motion.p>
-                  </AnimatePresence>
-                </div>
+                <p className="text-[0.9375rem] text-muted-foreground">
+                  Oferta PDF îți arată gardul tău în toate cele 8 modele, cu fiecare în parte la 0,5 și la 0,6 mm, cu prețul lui.
+                </p>
                 <div className="hidden lg:block">
                   <Actiuni />
                 </div>
               </div>
-              {!toateBune && (
-                <p className="mt-4 text-sm text-destructive" role="status">
-                  Completează corect toate rândurile gardului ca să vezi prețul și să descarci oferta.
-                </p>
-              )}
-              {stare === "eroare" && (
-                <p className="mt-4 text-sm text-destructive" role="alert">
-                  Oferta nu s-a putut genera. Mai încearcă o dată sau sună-ne la {SITE.phone}.
-                </p>
-              )}
-              <p className="mt-4 text-xs text-muted-foreground">
-                Prețuri de listă. Prețul final se confirmă după verificarea dimensiunilor cu un consultant.
-              </p>
+              <Stare />
             </div>
           </div>
         </div>
 
         {/* Pașii. */}
         <div className="min-w-0 space-y-12 lg:col-span-5">
-          <Pas nr="01" titlu="Modelul" ajutor="Seria MX e gard tip jaluzea; MC e gard casetat.">
+          <Pas nr="01" titlu="Modelul" ajutor="Seria MX e gard tip jaluzea; MC e gard casetat. Modelele MX vin și în varianta DUO, finisată pe ambele fețe: în ofertă le primești pe amândouă.">
             <div className="grid gap-3" role="radiogroup" aria-label="Modelul">
               {FAMILII.map((f) => {
                 const ales = f.id === familie;
@@ -300,7 +290,7 @@ export function Configurator() {
                     <span className="min-w-0 flex-1">
                       <span className="block font-display text-2xl leading-tight">{f.nume}</span>
                       <span className="mt-0.5 block text-sm text-muted-foreground">
-                        {f.descriere}, de la {PRETURI[f.id]!["0.45"]} lei/m²
+                        {f.descriere}
                       </span>
                     </span>
                     <span
@@ -317,39 +307,6 @@ export function Configurator() {
               })}
             </div>
 
-            <div className="mt-6">
-              <p className="text-sm font-medium">Varianta</p>
-              <div className="mt-3 grid grid-cols-2 gap-1 rounded-full border border-border bg-secondary p-1" role="radiogroup" aria-label="Varianta">
-                {[
-                  { v: false, t: "O față finisată" },
-                  { v: true, t: "DUO, ambele fețe" },
-                ].map((o) => {
-                  const ales = cuDuo === o.v;
-                  const blocat = o.v && !fam.areDuo;
-                  return (
-                    <button
-                      key={String(o.v)}
-                      type="button"
-                      role="radio"
-                      aria-checked={ales}
-                      disabled={blocat}
-                      onClick={() => setDuo(o.v)}
-                      className={cn(
-                        "min-h-12 rounded-full px-4 text-[0.9375rem] transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-                        ales ? "bg-background font-medium shadow-sm" : "text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      {o.t}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {fam.areDuo
-                  ? "DUO arată la fel din curte și din stradă."
-                  : "Modelele casetate au o singură variantă."}
-              </p>
-            </div>
           </Pas>
 
           <Pas nr="02" titlu="Grosimea tablei">
@@ -370,7 +327,6 @@ export function Configurator() {
                   >
                     <span className="block font-display text-3xl">{g.nume}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{g.scurt}</span>
-                    <span className="mt-4 block text-[0.9375rem] font-medium">{PRETURI[model]![g.id]} lei/m²</span>
                   </button>
                 );
               })}
@@ -446,14 +402,14 @@ export function Configurator() {
           <Pas
             nr="04"
             titlu="Dimensiunile"
-            ajutor="Scrie gardul de la stânga la dreapta, în metri. Panourile la fel le treci pe un singur rând, la „Bucăți”."
+            ajutor="Introdu cotele în centimetri. Panourile la fel le treci pe un singur rând; dacă ai mai multe dimensiuni, adaugă un panou nou."
           >
             <ol className="space-y-3">
               {randuri.map((r, i) => {
                 const er = eroriRand(r);
                 const bun = !Object.values(er).some(Boolean);
                 const e = citeste(r);
-                const mpR = bun ? formatNr(e.inaltime * e.latime * (e.tip === "panou" ? e.bucati : 1)) : null;
+                const mpR = bun ? formatNr(suprafata([e])) : null;
                 const camp = (k: Camp, eticheta: string) => {
                   const id = `g-${k}-${r.key}`;
                   const mesaj = atinse[`${r.key}${k}`] ? er[k] : null;
@@ -466,16 +422,15 @@ export function Configurator() {
                       <input
                         id={id}
                         value={r[k]}
-                        inputMode={k === "bucati" ? "numeric" : "decimal"}
+                        inputMode="numeric"
                         autoComplete="off"
                         enterKeyHint="next"
-                        placeholder={k === "bucati" ? "1" : `ex. ${k === "inaltime" ? "1,80" : r.tip === "panou" ? "2,50" : formatNr(infoPoarta(r.tip)!.min)}`}
+                        placeholder={k === "bucati" ? "ex. 4" : `ex. ${k === "inaltime" ? "180" : "250"}`}
                         onChange={(x) => pune(i, { [k]: x.target.value })}
                         onBlur={(x) => {
                           const v = x.target.value.trim() !== "";
                           setAtinse((a) => ({ ...a, [`${r.key}${k}`]: v }));
                         }}
-                        onFocus={k === "bucati" ? (x) => x.target.select() : undefined}
                         aria-invalid={Boolean(mesaj) || undefined}
                         aria-describedby={mesaj ? `${id}-e` : undefined}
                         className={cn(
@@ -494,7 +449,7 @@ export function Configurator() {
                         {i + 1}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className={cn("font-medium", r.tip !== "panou" && "text-gold")}>{NUME_RAND[r.tip]}</span>
+                        <span className="font-medium">Panou</span>
                         {mpR && <span className="ml-2 text-sm text-muted-foreground">{mpR} m²</span>}
                       </span>
                       <span className="flex shrink-0 gap-1">
@@ -504,76 +459,72 @@ export function Configurator() {
                         <button type="button" onClick={() => muta(i, 1)} disabled={i === randuri.length - 1} aria-label={`Mută rândul ${i + 1} mai jos`} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground disabled:opacity-30">
                           <ArrowDown className="h-4 w-4" />
                         </button>
-                        <button type="button" onClick={() => setRanduri((rs) => rs.filter((_, j) => j !== i))} disabled={randuri.length === 1} aria-label={`Șterge rândul ${i + 1}, ${NUME_RAND[r.tip].toLowerCase()}`} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-destructive disabled:opacity-30">
+                        <button type="button" onClick={() => setRanduri((rs) => rs.filter((_, j) => j !== i))} disabled={randuri.length === 1} aria-label={`Șterge rândul ${i + 1}`} className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-destructive disabled:opacity-30">
                           <X className="h-4 w-4" />
                         </button>
                       </span>
                     </div>
-                    <div className={cn("mt-3 grid gap-3", r.tip === "panou" ? "grid-cols-[1fr_1fr_5rem]" : "grid-cols-2")}>
-                      {camp("inaltime", "Înălțime, m")}
-                      {camp("latime", "Lățime, m")}
-                      {r.tip === "panou" && camp("bucati", "Bucăți")}
+                    <div className="mt-3 grid grid-cols-[1fr_1fr_5.5rem] gap-3">
+                      {camp("lungime", "Lungime, cm")}
+                      {camp("inaltime", "Înălțime, cm")}
+                      {camp("bucati", "Panouri, buc")}
                     </div>
-                    {r.tip !== "panou" && (
-                      <p className="mt-2 text-xs text-muted-foreground">
-                        Lățime între {formatNr(infoPoarta(r.tip)!.min)} și {formatNr(infoPoarta(r.tip)!.max)} m. Calculul include umplutura porții.
-                      </p>
-                    )}
                   </li>
                 );
               })}
             </ol>
             {plin && (
               <p className="mt-3 text-sm text-muted-foreground">
-                Ai ajuns la {LIMITE.randuri} rânduri. Panourile la fel pune-le pe un singur rând, la „Bucăți”.
+                Ai ajuns la {LIMITE.randuri} rânduri. Panourile la fel pune-le pe un singur rând.
               </p>
             )}
-            <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label="Adaugă în gard">
-              <button type="button" disabled={plin} onClick={() => adauga("panou")} className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-dashed border-foreground/40 text-[0.9375rem] font-medium transition-colors hover:border-foreground hover:bg-foreground/[0.03] disabled:opacity-40">
-                <Plus className="h-4 w-4" aria-hidden /> Adaugă panou
-              </button>
-              {PORTI.map((p) => (
-                <button key={p.id} type="button" disabled={plin} onClick={() => adauga(p.id)} className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border border-border px-3 text-sm transition-colors hover:border-foreground/50 disabled:opacity-40 last:col-span-2 sm:last:col-span-1 sm:[&:nth-child(2)]:col-span-1">
-                  <Plus className="h-3.5 w-3.5" aria-hidden /> {p.nume}
-                </button>
-              ))}
-            </div>
+            <button type="button" disabled={plin} onClick={adauga} className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-dashed border-foreground/40 text-[0.9375rem] font-medium transition-colors hover:border-foreground hover:bg-foreground/[0.03] disabled:opacity-40">
+              <Plus className="h-4 w-4" aria-hidden /> Adaugă altă dimensiune de panou
+            </button>
           </Pas>
 
-          <Pas nr="05" titlu="Pentru cine e oferta" ajutor="Opțional. Numele și localitatea apar pe PDF.">
+          <Pas nr="05" titlu="Pentru cine e oferta" ajutor="Numele, telefonul și localitatea apar pe oferta PDF.">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="cfg-nume" className="block text-xs text-muted-foreground">Nume</label>
-                <input id="cfg-nume" value={nume} onChange={(e) => setNume(e.target.value)} maxLength={80} autoComplete="name" className="mt-1 min-h-12 w-full rounded-[var(--radius-lg)] border border-input bg-background px-3 text-base focus:border-foreground focus:outline-none" />
-              </div>
-              <div>
-                <label htmlFor="cfg-loc" className="block text-xs text-muted-foreground">Localitate</label>
-                <input id="cfg-loc" value={localitate} onChange={(e) => setLocalitate(e.target.value)} maxLength={80} autoComplete="address-level2" className="mt-1 min-h-12 w-full rounded-[var(--radius-lg)] border border-input bg-background px-3 text-base focus:border-foreground focus:outline-none" />
-              </div>
+              {(
+                [
+                  { id: "cfg-nume", k: "nume", eticheta: "Nume și prenume", v: nume, set: setNume, auto: "name", tip: "text", mod: "text" },
+                  { id: "cfg-tel", k: "telefon", eticheta: "Telefon", v: telefon, set: setTelefon, auto: "tel", tip: "tel", mod: "tel" },
+                  { id: "cfg-loc", k: "localitate", eticheta: "Localitate", v: localitate, set: setLocalitate, auto: "address-level2", tip: "text", mod: "text" },
+                ] as const
+              ).map((c) => {
+                const mesaj = dateAtinse ? eroriDate[c.k] : null;
+                return (
+                  <div key={c.id} className={c.k === "localitate" ? "sm:col-span-2" : undefined}>
+                    <label htmlFor={c.id} className="block text-xs text-muted-foreground">{c.eticheta}</label>
+                    <input
+                      id={c.id}
+                      type={c.tip}
+                      inputMode={c.mod}
+                      value={c.v}
+                      onChange={(e) => c.set(e.target.value)}
+                      maxLength={80}
+                      required
+                      autoComplete={c.auto}
+                      aria-invalid={Boolean(mesaj) || undefined}
+                      aria-describedby={mesaj ? `${c.id}-e` : undefined}
+                      className={cn(
+                        "mt-1 min-h-12 w-full rounded-[var(--radius-lg)] border bg-background px-3 text-base focus:border-foreground focus:outline-none",
+                        mesaj ? "border-destructive" : "border-input",
+                      )}
+                    />
+                    {mesaj && <span id={`${c.id}-e`} className="mt-1 block text-xs text-destructive">{mesaj}</span>}
+                  </div>
+                );
+              })}
             </div>
           </Pas>
 
           <div className="space-y-5 border-t border-border pt-8 lg:hidden">
-            <div>
-              <p className="text-sm text-muted-foreground">
-                Total estimativ, {numeModel(familie, cuDuo)}, {formatNr(s.total)} m² × {lei(pretMp * 100)}
-              </p>
-              <p className="mt-1 font-display text-5xl">{toateBune ? lei(total) : "—"}</p>
-            </div>
-            {!toateBune && (
-              <p className="text-sm text-destructive" role="status">
-                Completează corect toate rândurile gardului ca să vezi prețul și să descarci oferta.
-              </p>
-            )}
-            {stare === "eroare" && (
-              <p className="text-sm text-destructive" role="alert">
-                Oferta nu s-a putut genera. Mai încearcă o dată sau sună-ne la {SITE.phone}.
-              </p>
-            )}
-            <Actiuni />
-            <p className="text-xs text-muted-foreground">
-              Prețuri de listă. Prețul final se confirmă după verificarea dimensiunilor cu un consultant.
+            <p className="text-[0.9375rem] text-muted-foreground">
+              Oferta PDF îți arată gardul tău în toate cele 8 modele, cu fiecare în parte la 0,5 și la 0,6 mm, cu prețul lui.
             </p>
+            <Actiuni />
+            <Stare />
           </div>
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <Phone className="h-4 w-4 text-gold" aria-hidden /> Preferi să vorbești cu cineva?{" "}
@@ -582,14 +533,12 @@ export function Configurator() {
         </div>
       </div>
 
-      {/* Pe telefon, totalul și oferta stau mereu la îndemână. */}
+      {/* Pe telefon, oferta stă mereu la îndemână. */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-xs text-muted-foreground">
-              {numeModel(familie, cuDuo)} · {formatNr(s.total)} m²
-            </p>
-            <p className="font-display text-2xl leading-tight">{toateBune ? lei(total) : "—"}</p>
+            <p className="truncate text-xs text-muted-foreground">{fam.nume}</p>
+            <p className="font-display text-2xl leading-tight">{bune.length ? `${formatNr(mp)} m²` : "Fără cote"}</p>
           </div>
           <MetalButton disabled={!toateBune || stare === "lucreaza"} onClick={pdf} arrow={false} className="shrink-0">
             {stare === "lucreaza" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <FileDown className="h-4 w-4" aria-hidden />}
