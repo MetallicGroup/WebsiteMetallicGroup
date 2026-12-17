@@ -1,5 +1,5 @@
-// Configuratorul de gard: modele, prețuri, limite și calculul suprafeței.
-// Tot ce se schimbă des (prețuri, culori, limite) stă aici, într-un singur loc.
+// Configuratorul de gard: modele, culori, limite și calculul suprafeței.
+// Prețurile NU stau aici: sunt doar pe server, în src/lib/preturi.server.ts, și ajung la om numai în oferta PDF.
 
 export type Familie = {
   id: "mx15" | "mx25" | "mx60" | "mc75" | "mc105";
@@ -43,8 +43,8 @@ export const FAMILII: Familie[] = [
 ];
 
 export const GROSIMI = [
-  { id: "0.45", nume: "0,45 mm", scurt: "Standard" },
-  { id: "0.5", nume: "0,50 mm", scurt: "Tablă mai groasă și mai rigidă" },
+  { id: "0.5", nume: "0,5 mm", scurt: "Standard" },
+  { id: "0.6", nume: "0,6 mm", scurt: "Tablă mai groasă și mai rigidă" },
 ] as const;
 export type Grosime = (typeof GROSIMI)[number]["id"];
 
@@ -55,27 +55,18 @@ export const numeModel = (familie: string, duo: boolean) => {
   return f ? `${f.nume}${duo && f.areDuo ? " DUO" : ""}` : familie;
 };
 
-/**
- * Lei pe mp, prețuri de listă din tabelul Metallic Group (10 decembrie 2026).
- * Primul preț e pentru tabla de 0,45 mm, al doilea pentru 0,50 mm.
- */
-export const PRETURI: Record<string, Record<Grosime, number>> = {
-  mx15: { "0.45": 320, "0.5": 350 },
-  "mx15-duo": { "0.45": 450, "0.5": 520 },
-  mx25: { "0.45": 250, "0.5": 300 },
-  "mx25-duo": { "0.45": 400, "0.5": 460 },
-  mx60: { "0.45": 265, "0.5": 320 },
-  "mx60-duo": { "0.45": 425, "0.5": 480 },
-  mc75: { "0.45": 380, "0.5": 420 },
-  mc105: { "0.45": 360, "0.5": 400 },
-};
+export type Model = { id: string; nume: string; familie: Familie["id"]; duo: boolean; foto: string };
 
-/** Toate cele 8 modele, în ordinea din ofertă. */
-export const MODELE = FAMILII.flatMap((f) =>
-  f.areDuo
-    ? [{ id: f.id, nume: f.nume, familie: f.id, duo: false }, { id: `${f.id}-duo`, nume: `${f.nume} DUO`, familie: f.id, duo: true }]
-    : [{ id: f.id, nume: f.nume, familie: f.id, duo: false }],
-);
+/** Cele 8 modele din ofertă. Poza din PDF e deocamdată aceeași la o față și la DUO; vin poze separate de la Metallic. */
+export const MODELE: Model[] = FAMILII.flatMap((f) => {
+  const foto = `/images/oferta/${f.id}.jpg`;
+  return f.areDuo
+    ? [
+        { id: f.id, nume: f.nume, familie: f.id, duo: false, foto },
+        { id: `${f.id}-duo`, nume: `${f.nume} DUO`, familie: f.id, duo: true, foto },
+      ]
+    : [{ id: f.id, nume: f.nume, familie: f.id, duo: false, foto }];
+});
 
 export const FINISAJE = [
   { id: "mat", nume: "Mat" },
@@ -149,28 +140,18 @@ export const CULORI: Culoare[] = [
 export const CULOARE_IMPLICITA = "ral-7016-mat";
 export const culoare = (id: string) => CULORI.find((c) => c.id === id) ?? CULORI.find((c) => c.id === CULOARE_IMPLICITA)!;
 
-// Opresc greșeli de tipul 143 în loc de 1,43.
+// Cotele se scriu în centimetri, ca în aplicația de ofertă Metallic Group.
 export const LIMITE = {
-  inaltime: { min: 0.3, max: 2.5 },
-  latime: { min: 0.3, max: 4 },
-  bucati: { min: 1, max: 60 },
+  inaltime: { min: 30, max: 250 },
+  lungime: { min: 30, max: 400 },
+  bucati: { min: 1, max: 100 },
   randuri: 20,
 } as const;
 
-export type TipPoarta = "pietonala" | "batanta" | "culisanta";
-export const PORTI: { id: TipPoarta; nume: string; scurt: string; min: number; max: number }[] = [
-  { id: "pietonala", nume: "Poartă pietonală", scurt: "Pietonală", min: 0.7, max: 1.2 },
-  { id: "batanta", nume: "Poartă batantă", scurt: "Batantă", min: 2, max: 5 },
-  { id: "culisanta", nume: "Poartă culisantă", scurt: "Culisantă", min: 2, max: 7 },
-];
-export const infoPoarta = (t: string) => PORTI.find((p) => p.id === t);
+/** Un rând de panouri la fel. Lungimea și înălțimea sunt în metri; omul le scrie în centimetri. */
+export type Panou = { lungime: number; inaltime: number; bucati: number };
 
-export type Panou = { tip: "panou"; inaltime: number; latime: number; bucati: number };
-export type Poarta = { tip: TipPoarta; inaltime: number; latime: number };
-export type Element = Panou | Poarta;
-export const ePoarta = (e: Element): e is Poarta => e.tip !== "panou";
-
-/** Acceptă „1,43” și „1.43”. Orice altceva e NaN, ca să nu ghicim o dimensiune. */
+/** Acceptă „180”, „180,5” și „180.5”. Orice altceva e NaN, ca să nu ghicim o cotă. */
 export function citesteNumar(v: string): number {
   const t = v.trim().replace(",", ".");
   return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
@@ -178,48 +159,34 @@ export function citesteNumar(v: string): number {
 
 export const formatNr = (n: number, zecimale = 2) =>
   n.toLocaleString("ro-RO", { minimumFractionDigits: zecimale, maximumFractionDigits: zecimale });
+/** Metri în centimetri, fără zecimale inutile: 1,8 devine „180”. */
+export const cm = (m: number) => (Math.round(m * 1000) / 10).toLocaleString("ro-RO", { maximumFractionDigits: 1 });
 
 /** Din bani: 742050 devine „7.420,50 lei”; zecimalele apar doar când există. */
 export const lei = (bani: number) =>
   `${(bani / 100).toLocaleString("ro-RO", { minimumFractionDigits: bani % 100 ? 2 : 0, maximumFractionDigits: 2 })} lei`;
 
-export function eroareDimensiune(camp: "inaltime" | "latime", n: number): string | null {
+/** Verifică o cotă scrisă în centimetri. */
+export function eroareCota(camp: "inaltime" | "lungime", n: number): string | null {
   const l = LIMITE[camp];
-  if (Number.isNaN(n)) return "În metri, ex. 1,43";
-  return n < l.min || n > l.max ? `Între ${formatNr(l.min)} și ${formatNr(l.max)} m` : null;
-}
-export function eroareLatimePoarta(tip: string, n: number): string | null {
-  const p = infoPoarta(tip);
-  if (!p) return "Alege tipul porții";
-  if (Number.isNaN(n)) return "În metri, ex. 3,50";
-  return n < p.min || n > p.max ? `Între ${formatNr(p.min)} și ${formatNr(p.max)} m` : null;
+  if (Number.isNaN(n)) return `În centimetri, ex. ${camp === "inaltime" ? "180" : "250"}`;
+  return n < l.min || n > l.max ? `Între ${l.min} și ${l.max} cm` : null;
 }
 export function eroareBucati(n: number): string | null {
   const l = LIMITE.bucati;
   return Number.isInteger(n) && n >= l.min && n <= l.max ? null : `Între ${l.min} și ${l.max}`;
 }
 
-const mm2 = (e: Element) =>
-  Math.round(e.inaltime * 1000) * Math.round(e.latime * 1000) * (ePoarta(e) ? 1 : e.bucati);
-/** În mm întregi, rotunjit la două zecimale: 2 × 1,43 dă exact 2,86. */
-const mp = (l: Element[]) => Math.round(l.reduce((s, e) => s + mm2(e), 0) / 10_000) / 100;
+/** Un panou trimis la server e bun doar dacă se încadrează în limite (cotele în metri). */
+export const panouValid = (p: Panou) =>
+  [p.lungime, p.inaltime, p.bucati].every((n) => typeof n === "number" && Number.isFinite(n)) &&
+  !eroareCota("lungime", p.lungime * 100) &&
+  !eroareCota("inaltime", p.inaltime * 100) &&
+  !eroareBucati(p.bucati);
 
-export const suprafete = (l: Element[]) => {
-  const panouri = mp(l.filter((e) => !ePoarta(e)));
-  const porti = mp(l.filter(ePoarta));
-  return { panouri, porti, total: Math.round((panouri + porti) * 100) / 100 };
-};
-
-/** Prețul în bani pentru o suprafață și un preț pe mp. */
-export const pretBani = (suprafata: number, pretMp: number) => Math.round(suprafata * pretMp * 100);
-
-export const pretModel = (model: string, grosime: Grosime, suprafata: number) => {
-  const p = PRETURI[model]?.[grosime];
-  return p === undefined ? null : { pretMp: p, total: pretBani(suprafata, p) };
-};
-
-export const numeElement = (e: Element) =>
-  ePoarta(e) ? infoPoarta(e.tip)!.nume : e.bucati === 1 ? "Panou" : `${e.bucati} panouri`;
-export const dimensiuni = (e: Element) => `${formatNr(e.inaltime)} × ${formatNr(e.latime)} m`;
-export const bucatiElement = (e: Element) => (ePoarta(e) ? 1 : e.bucati);
-export const mpElement = (e: Element) => mp([e]);
+/** Suprafața în mp, calculată în mm întregi și rotunjită la două zecimale: 2 × 1,43 dă exact 2,86. */
+export const mpPanou = (p: Panou) =>
+  Math.round((Math.round(p.inaltime * 1000) * Math.round(p.lungime * 1000) * p.bucati) / 10_000) / 100;
+export const suprafata = (l: Panou[]) => Math.round(l.reduce((s, p) => s + mpPanou(p) * 100, 0)) / 100;
+export const nrPanouri = (l: Panou[]) => l.reduce((n, p) => n + p.bucati, 0);
+export const cote = (p: Panou) => `${cm(p.lungime)} × ${cm(p.inaltime)} cm`;

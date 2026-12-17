@@ -5,9 +5,9 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { Configurator } from "@/components/configurator/Configurator";
 
-const TITLE = "Configurator gard metalic, preț pe loc | Metallic Group";
+const TITLE = "Configurator gard metalic, ofertă PDF pe loc | Metallic Group";
 const DESC =
-  "Alege modelul MX 15, MX 25, MX 60, varianta DUO sau gardul casetat MC 75 și MC 105, culoarea și dimensiunile. Vezi prețul pe loc și descarcă oferta PDF.";
+  "Alege modelul MX 15, MX 25, MX 60, varianta DUO sau gardul casetat MC 75 și MC 105, culoarea și dimensiunile. Scrie cotele și primești oferta PDF cu prețul gardului în toate modelele, la 0,5 și 0,6 mm.";
 
 export const Route = createFileRoute("/configurator")({
   component: () => (
@@ -19,11 +19,11 @@ export const Route = createFileRoute("/configurator")({
             <p className="eyebrow">Configurator</p>
             <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end">
               <h1 className="title-xl lg:col-span-8">
-                Configurează-ți gardul și vezi <em className="text-gold">prețul pe loc</em>
+                Configurează-ți gardul și primește <em className="text-gold">oferta pe loc</em>
               </h1>
               <p className="lead lg:col-span-4">
-                Alegi modelul, grosimea, culoarea și dimensiunile. La final descarci oferta PDF sau ne-o
-                trimiți pe WhatsApp.
+                Alegi modelul, grosimea și culoarea, apoi scrii cotele. Primești oferta PDF cu prețul
+                gardului tău în toate modelele, la 0,5 și la 0,6 mm.
               </p>
             </div>
           </header>

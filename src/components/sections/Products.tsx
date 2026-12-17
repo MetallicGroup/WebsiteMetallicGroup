@@ -90,7 +90,7 @@ function Rand({ s, i }: { s: Sistem; i: number }) {
               href="/configurator"
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-foreground/25 px-5 text-[0.9375rem] font-medium transition-colors hover:border-foreground/60 hover:bg-foreground/[0.04]"
             >
-              Calculează prețul în configurator
+              Primește oferta din configurator
             </a>
           )}
         </div>

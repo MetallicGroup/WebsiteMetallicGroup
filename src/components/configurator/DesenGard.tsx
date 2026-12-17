@@ -1,19 +1,19 @@
 import { useId } from "react";
-import { culoare as culoareDupaId, FAMILII, ePoarta, formatNr, infoPoarta, type Element } from "@/lib/gard";
+import { culoare as culoareDupaId, cm, FAMILII, type Panou } from "@/lib/gard";
 
 const STALP = 10; // cm
 export const MAX_DESENATE = 30;
 
-type Bucata = { e: Element; rand: number; x: number; w: number; h: number };
+type Bucata = { rand: number; x: number; w: number; h: number };
 
-/** Gardul văzut din față, la scară (1 unitate = 1 cm), în ordinea rândurilor, cu porțile la locul lor. */
+/** Gardul văzut din față, la scară (1 unitate = 1 cm), în ordinea rândurilor. */
 export function DesenGard({
   elemente,
   culoare,
   familie,
   eticheta,
 }: {
-  elemente: Element[];
+  elemente: Panou[];
   culoare: string;
   familie: string;
   eticheta: string;
@@ -27,9 +27,9 @@ export function DesenGard({
   const bucati: Bucata[] = [];
   let x = STALP;
   elemente.forEach((e, rand) => {
-    for (let k = 0; k < (ePoarta(e) ? 1 : e.bucati) && bucati.length < MAX_DESENATE; k++) {
-      bucati.push({ e, rand, x, w: e.latime * 100, h: e.inaltime * 100 });
-      x += e.latime * 100 + STALP;
+    for (let k = 0; k < e.bucati && bucati.length < MAX_DESENATE; k++) {
+      bucati.push({ rand, x, w: e.lungime * 100, h: e.inaltime * 100 });
+      x += e.lungime * 100 + STALP;
     }
   });
   if (!bucati.length) return null;
@@ -45,10 +45,10 @@ export function DesenGard({
     if (!ale.length) return [];
     const x1 = ale[0]!.x;
     const x2 = ale.at(-1)!.x + ale[0]!.w;
-    const lung = `${ePoarta(e) ? `${infoPoarta(e.tip)!.scurt} ` : e.bucati > 1 ? `${e.bucati} × ` : ""}${formatNr(e.inaltime)} × ${formatNr(e.latime)}`;
-    // Pe un element îngust nu încape toată cota: rămâne lățimea, restul e în listă.
-    const text = (x2 - x1) / (lung.length * 0.6) >= font * 0.55 ? lung : formatNr(e.latime);
-    return [{ x1, x2, y: sus + inalt - ale[0]!.h - 14 * scara, text, poarta: ePoarta(e) }];
+    const lung = `${e.bucati > 1 ? `${e.bucati} × ` : ""}${cm(e.lungime)} × ${cm(e.inaltime)} cm`;
+    // Pe un panou îngust nu încape toată cota: rămâne lungimea, restul e în listă.
+    const text = (x2 - x1) / (lung.length * 0.6) >= font * 0.55 ? lung : cm(e.lungime);
+    return [{ x1, x2, y: sus + inalt - ale[0]!.h - 14 * scara, text }];
   });
 
   return (
@@ -99,15 +99,6 @@ export function DesenGard({
             {c.lemn && <rect x={b.x} y={y} width={b.w} height={b.h} fill={`url(#w${uid})`} />}
             <rect x={b.x} y={y} width={b.w} height={b.h} fill={`url(#l${uid})`} />
             <rect x={b.x} y={y} width={b.w} height={b.h} fill={`url(#g${uid})`} />
-            {ePoarta(b.e) && (
-              <>
-                <rect x={b.x + 3} y={y + 3} width={b.w - 6} height={b.h - 6} fill="none" stroke={c.hex} strokeWidth="8" />
-                <rect x={b.x + 3} y={y + 3} width={b.w - 6} height={b.h - 6} fill="none" stroke="#fff" strokeOpacity="0.2" strokeWidth="1.5" />
-                {b.e.tip === "batanta" && <path d={`M${b.x + b.w / 2} ${y}v${b.h}`} stroke="#000" strokeOpacity="0.65" strokeWidth="3" />}
-                {b.e.tip === "culisanta" && <path d={`M${b.x + 12} ${y + b.h + 4}H${b.x + b.w - 12}`} stroke="#000" strokeOpacity="0.55" strokeWidth="3" />}
-                <rect x={b.e.tip === "batanta" ? b.x + b.w / 2 + 5 : b.x + 12} y={y + b.h * 0.52} width="4" height="16" fill="#d6b45a" />
-              </>
-            )}
           </g>
         );
       })}
@@ -121,14 +112,14 @@ export function DesenGard({
         );
       })}
       {grupe.map((g, i) => (
-        <g key={`c${i}`} stroke={g.poarta ? "#d6b45a" : "rgba(243,240,234,0.55)"} strokeWidth={1.6 * scara} fill="none">
+        <g key={`c${i}`} stroke="rgba(243,240,234,0.55)" strokeWidth={1.6 * scara} fill="none">
           <path d={`M${g.x1} ${g.y}H${g.x2}M${g.x1} ${g.y - 6 * scara}v${12 * scara}M${g.x2} ${g.y - 6 * scara}v${12 * scara}`} />
           <text
             x={(g.x1 + g.x2) / 2}
             y={g.y - 12 * scara}
             textAnchor="middle"
             stroke="none"
-            fill={g.poarta ? "#d6b45a" : "rgba(243,240,234,0.85)"}
+            fill="rgba(243,240,234,0.85)"
             fontFamily="Instrument Sans, system-ui, sans-serif"
             fontSize={Math.min(font, (g.x2 - g.x1) / (g.text.length * 0.6))}
           >
