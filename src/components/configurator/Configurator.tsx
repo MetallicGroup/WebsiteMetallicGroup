@@ -15,9 +15,11 @@ import {
   citesteNumar,
   eroareBucati,
   eroareCota,
+  eroareLocalitate,
+  eroareNume,
+  eroareTelefon,
   formatNr,
   nrPanouri,
-  numeModel,
   suprafata,
   type Grosime,
   type Panou,
@@ -65,19 +67,19 @@ function Pas({ nr, titlu, ajutor, children }: { nr: string; titlu: string; ajuto
 
 export function Configurator() {
   const [familie, setFamilie] = useState<string>("mx25");
-  const [duo, setDuo] = useState(false);
   const [grosime, setGrosime] = useState<Grosime>("0.5");
   const [culoare, setCuloare] = useState(CULOARE_IMPLICITA);
   const [randuri, setRanduri] = useState<Rand[]>(START);
   const [atinse, setAtinse] = useState<Record<string, boolean>>({});
   const [nume, setNume] = useState("");
+  const [telefon, setTelefon] = useState("");
   const [localitate, setLocalitate] = useState("");
+  const [dateAtinse, setDateAtinse] = useState(false);
   const [stare, setStare] = useState<"gata" | "lucreaza" | "eroare">("gata");
   const cheie = useRef(START.length + 1);
   const numar = useRef<string | null>(null);
 
   const fam = FAMILII.find((f) => f.id === familie)!;
-  const cuDuo = duo && fam.areDuo;
   const bune = randuri.filter(eBun).map(citeste);
   const toateBune = bune.length === randuri.length && bune.length > 0;
   const nimic = randuri.every(gol);
@@ -85,6 +87,18 @@ export function Configurator() {
   const panouri = nrPanouri(bune);
   const ascunse = Math.max(0, panouri - MAX_DESENATE);
   const numeCuloare = culoareDupaId(culoare).nume;
+  const eroriDate = { nume: eroareNume(nume), telefon: eroareTelefon(telefon), localitate: eroareLocalitate(localitate) };
+  const dateBune = !Object.values(eroriDate).some(Boolean);
+  /** Fără nume, telefon și localitate nu generăm oferta: arăt ce lipsește și duc cursorul acolo. */
+  const cereDate = () => {
+    if (dateBune) return false;
+    setDateAtinse(true);
+    const id = eroriDate.nume ? "cfg-nume" : eroriDate.telefon ? "cfg-tel" : "cfg-loc";
+    const c = document.getElementById(id);
+    c?.scrollIntoView({ block: "center", behavior: "smooth" });
+    c?.focus({ preventScroll: true });
+    return true;
+  };
   const [finisaj, setFinisaj] = useState<Finisaj>(culoareDupaId(CULOARE_IMPLICITA).finisaj);
   /** La schimbarea finisajului păstrez nuanța RAL, dacă există și în noul finisaj. */
   const alegeFinisaj = (f: Finisaj) => {
@@ -116,11 +130,11 @@ export function Configurator() {
 
   const date = () => {
     numar.current ??= numarOfertaSigur();
-    return { numar: numar.current, data: new Date(), familie, duo: cuDuo, grosime, culoare, elemente: bune, nume, localitate };
+    return { numar: numar.current, data: new Date(), familie, grosime, culoare, elemente: bune, nume, telefon, localitate };
   };
 
   async function pdf() {
-    if (!toateBune || stare === "lucreaza") return;
+    if (!toateBune || stare === "lucreaza" || cereDate()) return;
     setStare("lucreaza");
     try {
       const d = date();
@@ -138,7 +152,7 @@ export function Configurator() {
   }
 
   async function whatsapp() {
-    if (!toateBune) return;
+    if (!toateBune || cereDate()) return;
     const { mesajWhatsApp } = await import("@/lib/oferta-pdf");
     window.open(`https://wa.me/${telefonWa}?text=${encodeURIComponent(mesajWhatsApp(date()))}`, "_blank", "noopener");
   }
@@ -150,6 +164,11 @@ export function Configurator() {
       {!toateBune && (
         <p className={cn("mt-4 text-sm", nimic ? "text-muted-foreground" : "text-destructive")} role="status">
           {nimic ? "Scrie cotele gardului ca să generezi oferta." : "Completează corect toate panourile ca să generezi oferta."}
+        </p>
+      )}
+      {toateBune && !dateBune && (
+        <p className={cn("mt-4 text-sm", dateAtinse ? "text-destructive" : "text-muted-foreground")} role="status">
+          Mai trebuie numele, telefonul și localitatea, la pasul 05.
         </p>
       )}
       {stare === "eroare" && (
@@ -194,7 +213,6 @@ export function Configurator() {
                   <p className="text-xs font-medium tracking-[0.16em] text-gold uppercase">Gardul tău</p>
                   <p className="mt-2 font-display text-3xl sm:text-4xl">
                     {fam.nume.replace(" casetat", "")}
-                    {cuDuo && <em className="text-gold"> DUO</em>}
                     {fam.tip === "casetat" && <span className="text-muted-foreground"> casetat</span>}
                   </p>
                 </div>
@@ -250,7 +268,7 @@ export function Configurator() {
 
         {/* Pașii. */}
         <div className="min-w-0 space-y-12 lg:col-span-5">
-          <Pas nr="01" titlu="Modelul" ajutor="Seria MX e gard tip jaluzea; MC e gard casetat.">
+          <Pas nr="01" titlu="Modelul" ajutor="Seria MX e gard tip jaluzea; MC e gard casetat. Modelele MX vin și în varianta DUO, finisată pe ambele fețe: în ofertă le primești pe amândouă.">
             <div className="grid gap-3" role="radiogroup" aria-label="Modelul">
               {FAMILII.map((f) => {
                 const ales = f.id === familie;
@@ -289,39 +307,6 @@ export function Configurator() {
               })}
             </div>
 
-            <div className="mt-6">
-              <p className="text-sm font-medium">Varianta</p>
-              <div className="mt-3 grid grid-cols-2 gap-1 rounded-full border border-border bg-secondary p-1" role="radiogroup" aria-label="Varianta">
-                {[
-                  { v: false, t: "O față finisată" },
-                  { v: true, t: "DUO, ambele fețe" },
-                ].map((o) => {
-                  const ales = cuDuo === o.v;
-                  const blocat = o.v && !fam.areDuo;
-                  return (
-                    <button
-                      key={String(o.v)}
-                      type="button"
-                      role="radio"
-                      aria-checked={ales}
-                      disabled={blocat}
-                      onClick={() => setDuo(o.v)}
-                      className={cn(
-                        "min-h-12 rounded-full px-4 text-[0.9375rem] transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-                        ales ? "bg-background font-medium shadow-sm" : "text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      {o.t}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {fam.areDuo
-                  ? "DUO arată la fel din curte și din stradă."
-                  : "Modelele casetate au o singură variantă."}
-              </p>
-            </div>
           </Pas>
 
           <Pas nr="02" titlu="Grosimea tablei">
@@ -498,16 +483,39 @@ export function Configurator() {
             </button>
           </Pas>
 
-          <Pas nr="05" titlu="Pentru cine e oferta" ajutor="Opțional. Numele și localitatea apar pe PDF.">
+          <Pas nr="05" titlu="Pentru cine e oferta" ajutor="Numele, telefonul și localitatea apar pe oferta PDF.">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="cfg-nume" className="block text-xs text-muted-foreground">Nume</label>
-                <input id="cfg-nume" value={nume} onChange={(e) => setNume(e.target.value)} maxLength={80} autoComplete="name" className="mt-1 min-h-12 w-full rounded-[var(--radius-lg)] border border-input bg-background px-3 text-base focus:border-foreground focus:outline-none" />
-              </div>
-              <div>
-                <label htmlFor="cfg-loc" className="block text-xs text-muted-foreground">Localitate</label>
-                <input id="cfg-loc" value={localitate} onChange={(e) => setLocalitate(e.target.value)} maxLength={80} autoComplete="address-level2" className="mt-1 min-h-12 w-full rounded-[var(--radius-lg)] border border-input bg-background px-3 text-base focus:border-foreground focus:outline-none" />
-              </div>
+              {(
+                [
+                  { id: "cfg-nume", k: "nume", eticheta: "Nume și prenume", v: nume, set: setNume, auto: "name", tip: "text", mod: "text" },
+                  { id: "cfg-tel", k: "telefon", eticheta: "Telefon", v: telefon, set: setTelefon, auto: "tel", tip: "tel", mod: "tel" },
+                  { id: "cfg-loc", k: "localitate", eticheta: "Localitate", v: localitate, set: setLocalitate, auto: "address-level2", tip: "text", mod: "text" },
+                ] as const
+              ).map((c) => {
+                const mesaj = dateAtinse ? eroriDate[c.k] : null;
+                return (
+                  <div key={c.id} className={c.k === "localitate" ? "sm:col-span-2" : undefined}>
+                    <label htmlFor={c.id} className="block text-xs text-muted-foreground">{c.eticheta}</label>
+                    <input
+                      id={c.id}
+                      type={c.tip}
+                      inputMode={c.mod}
+                      value={c.v}
+                      onChange={(e) => c.set(e.target.value)}
+                      maxLength={80}
+                      required
+                      autoComplete={c.auto}
+                      aria-invalid={Boolean(mesaj) || undefined}
+                      aria-describedby={mesaj ? `${c.id}-e` : undefined}
+                      className={cn(
+                        "mt-1 min-h-12 w-full rounded-[var(--radius-lg)] border bg-background px-3 text-base focus:border-foreground focus:outline-none",
+                        mesaj ? "border-destructive" : "border-input",
+                      )}
+                    />
+                    {mesaj && <span id={`${c.id}-e`} className="mt-1 block text-xs text-destructive">{mesaj}</span>}
+                  </div>
+                );
+              })}
             </div>
           </Pas>
 
@@ -529,7 +537,7 @@ export function Configurator() {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-xs text-muted-foreground">{numeModel(familie, cuDuo)}</p>
+            <p className="truncate text-xs text-muted-foreground">{fam.nume}</p>
             <p className="font-display text-2xl leading-tight">{bune.length ? `${formatNr(mp)} m²` : "Fără cote"}</p>
           </div>
           <MetalButton disabled={!toateBune || stare === "lucreaza"} onClick={pdf} arrow={false} className="shrink-0">

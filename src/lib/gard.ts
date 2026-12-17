@@ -189,4 +189,14 @@ export const mpPanou = (p: Panou) =>
   Math.round((Math.round(p.inaltime * 1000) * Math.round(p.lungime * 1000) * p.bucati) / 10_000) / 100;
 export const suprafata = (l: Panou[]) => Math.round(l.reduce((s, p) => s + mpPanou(p) * 100, 0)) / 100;
 export const nrPanouri = (l: Panou[]) => l.reduce((n, p) => n + p.bucati, 0);
+/** Datele omului, obligatorii pentru ofertă. */
+export const eroareNume = (v: string) => (v.trim().length >= 3 ? null : "Scrie numele și prenumele");
+export const eroareLocalitate = (v: string) => (v.trim().length >= 2 ? null : "Scrie localitatea");
+/** Număr de mobil sau fix din România: 07xx xxx xxx, 02xx…, cu sau fără +40. */
+export function eroareTelefon(v: string): string | null {
+  const c = v.replace(/[\s.\-()]/g, "");
+  if (!c) return "Scrie numărul de telefon";
+  return /^(\+40|0040|0)[237]\d{8}$/.test(c) ? null : "Un număr valid, ex. 0722 123 456";
+}
+
 export const cote = (p: Panou) => `${cm(p.lungime)} × ${cm(p.inaltime)} cm`;

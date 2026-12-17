@@ -8,11 +8,9 @@ import {
   GROSIMI,
   MODELE,
   formatNr,
-  idModel,
   lei,
   mpPanou,
   nrPanouri,
-  numeModel,
   suprafata,
   type Grosime,
   type Panou,
@@ -24,11 +22,11 @@ export type DateOferta = {
   numar: string;
   data: Date;
   familie: string;
-  duo: boolean;
   grosime: Grosime;
   culoare: string;
   elemente: Panou[];
   nume: string;
+  telefon: string;
   localitate: string;
 };
 
@@ -66,11 +64,12 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
   const logo = await doc.embedPng(bLogo);
   const poze = new Map(await Promise.all(fotoUrl.map(async (u, i) => [u, await doc.embedJpg(fotoBytes[i]!)] as const)));
 
-  const model = numeModel(o.familie, o.duo);
+  const model = FAMILII.find((f) => f.id === o.familie)!.nume;
   const culoare = culoareDupaId(o.culoare);
   const fam = FAMILII.find((f) => f.id === o.familie)!;
   const mp = suprafata(o.elemente);
-  const ales = o.preturi.modele.find((m) => m.id === idModel(o.familie, o.duo))!;
+  // Omul alege doar familia; în ofertă primește și varianta cu o față, și DUO.
+  const variante = MODELE.filter((m) => m.familie === o.familie).map((m) => ({ m, p: o.preturi.modele.find((x) => x.id === m.id)! }));
   const grosime = GROSIMI.find((g) => g.id === o.grosime)!.nume;
 
   doc.setTitle(`Oferta ${o.numar}, gard ${model}`);
@@ -155,7 +154,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
   y += 18;
   const pentru = [o.nume.trim(), o.localitate.trim()].filter(Boolean).join(", ");
   if (pentru) {
-    scrie(`Pregătită pentru ${pentru}`, M, y, 10.5, sans, MUT);
+    scrie(`Pregătită pentru ${pentru}${o.telefon.trim() ? `  ·  tel. ${o.telefon.trim()}` : ""}`, M, y, 10.5, sans, MUT);
     y += 18;
   }
 
@@ -242,9 +241,16 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
   pagina.drawRectangle({ x: M, y: H - y - pH, width: 3, height: pH, color: AUR });
   scrie("MODELUL ALES DE TINE", M + 24, y + 20, 7.5, sansB, AUR);
   scrie(`${model}, tablă de ${grosime}`, M + 24, y + 40, 10.5, sans, MUT);
-  scrie(`${formatNr(mp)} mp × ${lei(ales.pretMp[o.grosime] * 100)} / mp`, M + 24, y + 58, 10.5, sans, MUT);
+  scrie(`${formatNr(mp)} mp`, M + 24, y + 58, 10.5, sans, MUT);
   scrie("Toate modelele, la 0,5 și 0,6 mm, pe pagina următoare", M + 24, y + 80, 8.5, sans, MUT);
-  scrie(lei(ales.total[o.grosime]), M, y + 42, 34, serif, INK, { latime: LAT - 24, aliniere: "dreapta" });
+  // O coloană de preț pe variantă: o față și DUO, sau doar una la casetate.
+  variante.forEach(({ m, p }, i) => {
+    const cx = M + LAT - 24 - (variante.length - i) * 130;
+    const eticheta = m.duo ? "DUO, ambele fețe" : variante.length > 1 ? "O față finisată" : "Preț";
+    scrie(eticheta, cx, y + 24, 8.5, sans, MUT, { latime: 130, aliniere: "dreapta" });
+    scrie(lei(p.total[o.grosime]), cx, y + 42, 26, serif, INK, { latime: 130, aliniere: "dreapta" });
+    scrie(`${p.pretMp[o.grosime]} lei / mp`, cx, y + 78, 8.5, sans, MUT, { latime: 130, aliniere: "dreapta" });
+  });
   y += pH;
 
   // Ce urmează.
@@ -277,7 +283,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
   const RH = 70;
   for (const m of MODELE) {
     const p = o.preturi.modele.find((x) => x.id === m.id)!;
-    const eAles = m.id === ales.id;
+    const eAles = m.familie === o.familie;
     if (eAles) {
       pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: LAT + 16, height: RH, color: PIATRA });
       pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: 2.5, height: RH, color: AUR });
@@ -286,7 +292,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi }): Pro
     pagina.drawImage(poza, { x: M, y: H - y - 7 - 56, width: 75, height: 56 });
     scrie(m.nume, cP, y + 12, 17, serif);
     scrie(m.duo ? "DUO, finisat pe ambele fețe" : FAMILII.find((f) => f.id === m.familie)!.areDuo ? "O față finisată" : "Gard casetat", cP, y + 35, 8.5, sans, MUT);
-    if (eAles) scrie("ALES DE TINE", cP, y + 50, 7, sansB, AUR);
+    if (eAles) scrie("MODELUL ALES DE TINE", cP, y + 50, 7, sansB, AUR);
     for (const [g, cx] of [["0.5", c05], ["0.6", c06]] as const) {
       const marcat = eAles && g === o.grosime;
       scrie(lei(p.total[g]), cx, y + 18, 12, marcat || eAles ? sansB : sans, marcat ? AUR : INK, { latime: 100, aliniere: "dreapta" });
@@ -328,7 +334,7 @@ export function descarca(bytes: Uint8Array, nume: string) {
 
 /** Textul pentru WhatsApp: configurația și cotele, fără prețuri; consultantul revine cu oferta. */
 export function mesajWhatsApp(o: DateOferta) {
-  const model = numeModel(o.familie, o.duo);
+  const model = FAMILII.find((f) => f.id === o.familie)!.nume;
   const culoare = culoareDupaId(o.culoare).nume;
   return [
     `Bună ziua! Am configurat un gard pe site (${o.numar}):`,
@@ -336,7 +342,7 @@ export function mesajWhatsApp(o: DateOferta) {
     `• Culoare: ${culoare}`,
     ...o.elemente.map((e) => `• ${e.bucati} ${e.bucati === 1 ? "panou" : "panouri"} de ${cote(e)}`),
     `• Suprafață: ${formatNr(suprafata(o.elemente))} mp`,
-    [o.nume.trim(), o.localitate.trim()].filter(Boolean).join(", "),
+    [o.nume.trim(), o.telefon.trim(), o.localitate.trim()].filter(Boolean).join(", "),
   ]
     .filter(Boolean)
     .join("\n");
