@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { MetalButton } from "@/components/ui/metal-button";
 import { useLead } from "@/components/lead/LeadContext";
-import { CTA } from "@/lib/site";
+import { CTA, SITE } from "@/lib/site";
 
 const FAPTE = [
   { cifra: "14+", text: "ani de experiență" },
   { cifra: "20.000+", text: "proiecte finalizate" },
-  { cifra: "4", text: "puncte de lucru" },
+  { cifra: String(SITE.locations.length), text: "puncte de lucru" },
   { cifra: "Rate", text: "plată eșalonată" },
 ];
 
@@ -35,7 +35,7 @@ export function Hero() {
           transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
           className="h-full w-full object-cover"
         >
-          <source src="/hero-video.mp4" type="video/mp4" />
+          <source src="/hero-gard.mp4" type="video/mp4" />
         </motion.video>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_20_22/0.55)_0%,rgb(18_20_22/0.15)_35%,rgb(18_20_22/0.55)_62%,rgb(18_20_22/0.94)_100%)]" />
       </div>

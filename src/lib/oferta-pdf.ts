@@ -40,8 +40,8 @@ const hex = (h: string) => {
 
 /** Imaginile 3D, făcute în browser din modelele Metallic Group; fără ele rămân schița și pozele. */
 export type Imagini3D = { gard: Uint8Array; modele: Record<string, Uint8Array> };
-/** Mărimea în pixeli la care se randează imaginile 3D (de 3 ori mărimea din PDF, ca să fie clare la tipar). */
-export const MARIME_3D = { gard: { w: 1497, h: 390 }, model: { w: 300, h: 224 } };
+/** Mărimea în pixeli la care se randează imaginile 3D (de câteva ori mărimea din PDF, ca să fie clare la tipar). */
+export const MARIME_3D = { gard: { w: 1497, h: 390 }, model: { w: 450, h: 336 } };
 
 export async function genereazaOferta(o: DateOferta & { preturi: Preturi; imagini?: Imagini3D | undefined }): Promise<Uint8Array> {
   const { PDFDocument, rgb } = await import("pdf-lib");
@@ -183,7 +183,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi; imagin
       }
     }
     const latM = x;
-    const inaltM = Math.max(...bucati.map((b) => b.h), 0.6);
+    const inaltM = Math.max(...bucati.map((b) => b.h));
     // Cutia se strânge pe gard: un gard lung nu lasă un gol mare deasupra.
     const sc = Math.min((LAT - 48) / latM, 150 / inaltM);
     const cutieH = Math.max(96, inaltM * sc + 52);
@@ -199,15 +199,18 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi; imagin
       const bx = x0 + bc.x * sc;
       const bw = bc.w * sc;
       const bh = bc.h * sc;
-      pagina.drawRectangle({ x: bx, y: sol, width: bw, height: bh, color: vopsea });
+      // Aliniate sus, ca la montaj; diferența de înălțime rămâne jos, în soclu.
+      const jos = sol + (inaltM - bc.h) * sc;
+      if (jos > sol) pagina.drawRectangle({ x: bx, y: sol, width: bw, height: jos - sol, color: rgb(0.62, 0.6, 0.56) });
+      pagina.drawRectangle({ x: bx, y: jos, width: bw, height: bh, color: vopsea });
       const pas = fam.pas * sc;
-      for (let ly = sol + bh - pas; ly > sol; ly -= pas) {
+      for (let ly = jos + bh - pas; ly > jos; ly -= pas) {
         pagina.drawRectangle({ x: bx, y: ly, width: bw, height: Math.max(0.4, pas * 0.16), color: umbra });
         pagina.drawRectangle({ x: bx, y: ly + pas * 0.16, width: bw, height: Math.max(0.25, pas * 0.06), color: lumina, opacity: 0.6 });
       }
     }
     for (const px of [...bucati.map((bc) => bc.x - 0.1), latM - 0.1]) {
-      const h = Math.max(...bucati.map((bc) => bc.h)) * sc + 3;
+      const h = inaltM * sc + 3;
       pagina.drawRectangle({ x: x0 + px * sc, y: sol - 2, width: Math.max(1.5, 0.1 * sc), height: h, color: stalp });
     }
     pagina.drawLine({ start: { x: M + 16, y: sol - 2 }, end: { x: W - M - 16, y: sol - 2 }, thickness: 0.6, color: rgb(0.45, 0.44, 0.42) });
@@ -266,18 +269,25 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi; imagin
   });
   y += pH;
 
-  // Ce urmează.
-  titlu("Ce urmează");
+  // Ce urmează: trei coloane, ținute împreună, ca oferta cu câteva dimensiuni să rămână pe două pagini.
+  // Blocul are vreo 71 pt și are voie până aproape de subsol.
+  if (y + 71 > H - 72) pagNoua();
+  y += 18;
+  scrie("CE URMEAZĂ", M, y, 7.5, sansB, AUR);
+  y += 16;
   const pasi = [
     "Ne trimiți oferta sau ne suni, iar un consultant Metallic Group verifică cotele împreună cu tine.",
     "Gardul se produce în fabrica noastră, la dimensiunile confirmate, în culoarea aleasă.",
     "Îl livrăm la adresa ta. Montajul îl fac colaboratorii noștri certificați, la cerere.",
   ];
-  pasi.forEach((t, i) => {
-    loc(34);
-    scrie(String(i + 1).padStart(2, "0"), M, y - 2, 14, serif, AUR);
-    y += paragraf(t, M + 30, y, LAT - 30, 10, sans) + 8;
-  });
+  const latCol = (LAT - 36) / 3;
+  y += Math.max(
+    ...pasi.map((t, i) => {
+      const cx = M + i * (latCol + 18);
+      scrie(String(i + 1).padStart(2, "0"), cx, y - 1, 14, serif, AUR);
+      return paragraf(t, cx + 22, y, latCol - 22, 8.5, sans);
+    }),
+  );
   // Gardul tău, în toate modelele: poza, cu o față sau DUO, și prețul la 0,5 și la 0,6 mm.
   pagNoua();
   scrie("Gardul tău,", M, y, 30, serif);
@@ -301,7 +311,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi; imagin
       pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: LAT + 16, height: RH, color: PIATRA });
       pagina.drawRectangle({ x: M - 8, y: H - y - RH, width: 2.5, height: RH, color: AUR });
     }
-    const poza = modele3d.get(m.familie) ?? poze.get(m.foto)!;
+    const poza = modele3d.get(m.id) ?? poze.get(m.foto)!;
     pagina.drawImage(poza, { x: M, y: H - y - 7 - 56, width: 75, height: 56 });
     scrie(m.nume, cP, y + 12, 17, serif);
     scrie(m.duo ? "DUO, finisat pe ambele fețe" : FAMILII.find((f) => f.id === m.familie)!.areDuo ? "O față finisată" : "Gard casetat", cP, y + 35, 8.5, sans, MUT);
@@ -316,7 +326,7 @@ export async function genereazaOferta(o: DateOferta & { preturi: Preturi; imagin
   }
   y += 14;
   paragraf(
-    `DUO înseamnă gard finisat pe ambele fețe: arată la fel din curte și din stradă. ${gard3d ? `Imaginile arată gardul din față, în ${culoare.nume}.` : "Pozele arată modelul; culoarea gardului tău este cea aleasă în configurator."} Prețuri de listă, calculate pe suprafața din cotele tale. Oferta are caracter informativ: prețul final se confirmă după verificarea cotelor.`,
+    `DUO înseamnă gard finisat pe ambele fețe: arată la fel din curte și din stradă. ${gard3d ? `Imaginile arată fiecare model din profil, tăiat la capăt, în ${culoare.nume}.` : "Pozele arată modelul; culoarea gardului tău este cea aleasă în configurator."} Prețuri de listă, calculate pe suprafața din cotele tale. Oferta are caracter informativ: prețul final se confirmă după verificarea cotelor.`,
     M, y, LAT, 8.5, sans, MUT,
   );
 

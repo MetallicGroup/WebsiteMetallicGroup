@@ -8,6 +8,7 @@ import {
   CULORI,
   FAMILII,
   FINISAJE,
+  MODELE,
   culoare as culoareDupaId,
   type Culoare,
   type Finisaj,
@@ -67,9 +68,9 @@ function Pas({ nr, titlu, ajutor, children }: { nr: string; titlu: string; ajuto
 }
 
 /**
- * Imaginile 3D pentru ofertă: gardul omului în modelul ales și câte un panou de-al lui în fiecare model.
- * DUO arată la fel din față, așa că folosește imaginea modelului cu o față. Dacă 3D-ul nu merge pe
- * telefonul omului, oferta iese cu schița și cu pozele.
+ * Imaginile 3D pentru ofertă: gardul omului în modelul ales, din față, și fiecare model din profil, unde
+ * se vede forma lamelei și a doua față la DUO. Dacă 3D-ul nu merge pe telefonul omului, oferta iese cu
+ * schița și cu pozele.
  */
 async function imagini3D(
   d: { familie: string; culoare: string; elemente: Panou[] },
@@ -78,13 +79,11 @@ async function imagini3D(
   try {
     const { imagini } = await import("@/lib/gard3d");
     const culoare = culoareDupaId(d.culoare);
-    const primul = d.elemente[0]!;
-    const unPanou = [{ ...primul, bucati: 1 }];
     const [gard, ...modele] = await imagini([
       { familie: d.familie, culoare, elemente: d.elemente, ...marime.gard },
-      ...FAMILII.map((f) => ({ familie: f.id, culoare, elemente: unPanou, ...marime.model })),
+      ...MODELE.map((m) => ({ profil: m.id, culoare, ...marime.model })),
     ]);
-    return { gard: gard!, modele: Object.fromEntries(FAMILII.map((f, i) => [f.id, modele[i]!])) };
+    return { gard: gard!, modele: Object.fromEntries(MODELE.map((m, i) => [m.id, modele[i]!])) };
   } catch (e) {
     console.error(e);
     return undefined;
@@ -585,15 +584,13 @@ function numarOfertaSigur() {
   return `MG-${String(d.getFullYear()).slice(2)}${z(d.getMonth() + 1)}${z(d.getDate())}-${[...v].map((n) => lit[n % lit.length]).join("")}`;
 }
 
-/** Mostra arată și finisajul: lucios cu reflexie, briliant cu sclipire, Neo cu textură fină, lemn cu fibră. */
+/** Mostra arată și finisajul: lucios cu reflexie, briliant cu sclipire, lemn cu fibră. */
 function fundalMostra(c: Culoare) {
   if (c.lemn)
     return `repeating-linear-gradient(170deg, ${c.hex} 0 6px, color-mix(in srgb, ${c.hex} 78%, black) 6px 9px, color-mix(in srgb, ${c.hex} 88%, white) 9px 14px)`;
   if (c.finisaj === "lucios") return `linear-gradient(145deg, rgb(255 255 255 / 0.42), transparent 48%), ${c.hex}`;
   if (c.finisaj === "briliant")
     return `radial-gradient(circle at 30% 26%, rgb(255 255 255 / 0.55), transparent 32%), radial-gradient(circle at 70% 75%, rgb(255 255 255 / 0.14), transparent 40%), ${c.hex}`;
-  if (c.finisaj === "neo")
-    return `repeating-radial-gradient(circle at 0 0, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px), ${c.hex}`;
   return c.hex;
 }
 

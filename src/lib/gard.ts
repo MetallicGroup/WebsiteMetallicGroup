@@ -72,7 +72,6 @@ export const FINISAJE = [
   { id: "mat", nume: "Mat" },
   { id: "lucios", nume: "Lucios" },
   { id: "briliant", nume: "Briliant" },
-  { id: "neo", nume: "Neo" },
   { id: "lemn", nume: "Lemn" },
 ] as const;
 export type Finisaj = (typeof FINISAJE)[number]["id"];
@@ -92,19 +91,10 @@ export type Culoare = {
 
 // Aproximări pentru ecran ale culorilor RAL. Numele vin din lista Metallic Group.
 const NUANTE: Record<string, [string, string]> = {
-  "1015": ["Bej", "#e6d690"],
-  "3000": ["Roșu aprins", "#a72920"],
   "3005": ["Vișiniu", "#5e2129"],
   "3011": ["Roșu", "#781f19"],
-  "3018": ["Roz", "#d36e70"],
   "5008": ["Albastru gri", "#2b3a44"],
-  "5010": ["Albastru", "#0e4c8a"],
-  "5024": ["Albastru pastel", "#5d9b9b"],
-  "6005": ["Verde", "#114232"],
-  "6019": ["Verde pastel", "#b9ceac"],
   "6020": ["Verde închis", "#2e3a23"],
-  "6027": ["Verde deschis", "#84c3be"],
-  "7001": ["Gri silver", "#8a9597"],
   "7016": ["Gri închis", "#383e42"],
   "7024": ["Gri grafit", "#474a51"],
   "8004": ["Cărămiziu", "#8e402a"],
@@ -116,13 +106,12 @@ const NUANTE: Record<string, [string, string]> = {
 };
 
 const PE_FINISAJ: Record<Exclude<Finisaj, "lemn">, string[]> = {
-  lucios: ["9002", "9006", "3005", "3011", "7016", "8017", "5010"],
-  mat: ["1015", "3000", "3018", "6019", "3005", "3011", "5010", "7001", "6020", "7016", "7024", "8004", "8017", "8019", "9005"],
-  briliant: ["3005", "3011", "5008", "6005", "6020", "7024", "7016", "8004", "8017", "8019", "9005", "6019", "6027", "5024"],
-  neo: ["3005", "3011", "5008", "6005", "6020", "7024", "8004", "8017", "8019", "9005"],
+  lucios: ["9002", "9006", "3005", "3011", "7016", "8017"],
+  mat: ["3005", "3011", "6020", "7016", "7024", "8004", "8017", "8019", "9005"],
+  briliant: ["3005", "3011", "5008", "6020", "7016", "8004", "8017", "8019", "9005"],
 };
 
-const NUME_FINISAJ: Record<Finisaj, string> = { mat: "mat", lucios: "lucios", briliant: "briliant", neo: "Neo", lemn: "" };
+const NUME_FINISAJ: Record<Finisaj, string> = { mat: "mat", lucios: "lucios", briliant: "briliant", lemn: "" };
 
 export const CULORI: Culoare[] = [
   ...(Object.entries(PE_FINISAJ) as [Exclude<Finisaj, "lemn">, string[]][]).flatMap(([finisaj, coduri]) =>
@@ -134,7 +123,6 @@ export const CULORI: Culoare[] = [
   { id: "mahon", ral: "", scurt: "Mahon", nume: "Imprimeu lemn mahon", finisaj: "lemn", hex: "#6a2f1f", lemn: true },
   { id: "stejar-auriu", ral: "", scurt: "Stejar auriu", nume: "Imprimeu lemn stejar auriu", finisaj: "lemn", hex: "#a8692e", lemn: true },
   { id: "mesteacan", ral: "", scurt: "Mesteacăn", nume: "Imprimeu lemn mesteacăn", finisaj: "lemn", hex: "#c9a574", lemn: true },
-  { id: "graphite", ral: "", scurt: "Graphite", nume: "Imprimeu Graphite", finisaj: "lemn", hex: "#3a3c3f", lemn: true },
 ];
 
 export const CULOARE_IMPLICITA = "ral-7016-mat";

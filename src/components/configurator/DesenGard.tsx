@@ -34,7 +34,8 @@ export function DesenGard({
   });
   if (!bucati.length) return null;
   const lat = x;
-  const inalt = Math.max(...bucati.map((b) => b.h), 60);
+  // Panourile sunt aliniate sus; cel mai înalt ajunge până jos, la celelalte rămâne soclu.
+  const inalt = Math.max(...bucati.map((b) => b.h));
   const scara = Math.max(lat / 900, 0.45);
   const font = 22 * scara;
   const sus = 62 * scara;
@@ -48,7 +49,7 @@ export function DesenGard({
     const lung = `${e.bucati > 1 ? `${e.bucati} × ` : ""}${cm(e.lungime)} × ${cm(e.inaltime)} cm`;
     // Pe un panou îngust nu încape toată cota: rămâne lungimea, restul e în listă.
     const text = (x2 - x1) / (lung.length * 0.6) >= font * 0.55 ? lung : cm(e.lungime);
-    return [{ x1, x2, y: sus + inalt - ale[0]!.h - 14 * scara, text }];
+    return [{ x1, x2, y: sus - 14 * scara, text }];
   });
 
   return (
@@ -92,9 +93,10 @@ export function DesenGard({
         </linearGradient>
       </defs>
       {bucati.map((b, i) => {
-        const y = sus + inalt - b.h;
+        const y = sus;
         return (
           <g key={i}>
+            {b.h < inalt && <rect x={b.x} y={y + b.h} width={b.w} height={inalt - b.h + 8} fill="#b9b3a8" />}
             <rect x={b.x} y={y} width={b.w} height={b.h} fill={c.hex} style={{ transition: "fill .4s ease" }} />
             {c.lemn && <rect x={b.x} y={y} width={b.w} height={b.h} fill={`url(#w${uid})`} />}
             <rect x={b.x} y={y} width={b.w} height={b.h} fill={`url(#l${uid})`} />
@@ -103,7 +105,7 @@ export function DesenGard({
         );
       })}
       {[...bucati.map((b) => b.x - STALP), lat - STALP].map((px, i) => {
-        const h = Math.max(bucati[i - 1]?.h ?? 0, bucati[i]?.h ?? 0) + 4;
+        const h = inalt + 4;
         return (
           <g key={`s${i}`}>
             <rect x={px} y={sus + inalt - h} width={STALP} height={h + 8} fill={c.lemn ? "#2c2f33" : c.hex} />

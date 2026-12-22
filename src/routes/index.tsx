@@ -57,8 +57,8 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "PostalAddress",
-              streetAddress: "Strada Aurel Vlaicu 135",
-              addressLocality: "Constanța",
+              streetAddress: "Șoseaua București 126",
+              addressLocality: "Giurgiu",
               addressCountry: "RO",
             },
           ],

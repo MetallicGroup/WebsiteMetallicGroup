@@ -11,8 +11,6 @@ export const SITE = {
   cel: "https://www.cel.ro/marketplace/metallic-group/a6z8/oferte",
   locations: [
     { city: "București", address: "Șoseaua Alexandriei 236" },
-    { city: "Constanța", address: "Strada Aurel Vlaicu 135" },
     { city: "Giurgiu", address: "Șoseaua București 126" },
-    { city: "Alexandria", address: "Strada Alexandru Ghica 60" },
   ],
 } as const;
