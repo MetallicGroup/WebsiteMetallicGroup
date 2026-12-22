@@ -34,7 +34,7 @@ type Sablon = {
 };
 type Bloc = { geo: THREE.BufferGeometry; L: number; H: number; A: number };
 
-let incarcare: Promise<{ sabloane: Map<string, Sablon>; stalp: Bloc; fundatie: Bloc }> | null = null;
+let incarcare: Promise<{ sabloane: Map<string, Sablon>; stalp: Bloc; fundatie: Bloc; randuri: Bloc }> | null = null;
 
 /** Încarcă o singură dată toate modelele; apelurile următoare primesc aceeași promisiune. */
 export function incarca() {
@@ -45,12 +45,26 @@ export function incarca() {
     const sabloane = new Map<string, Sablon>();
     FISIERE.slice(0, 5).forEach((f, i) => sabloane.set(f, sablon(piese(scene[i]!))));
     const stalp = bloc(piese(scene[5]!));
-    const fundatie = bloc(piese(scene[6]!));
+    const { fundatie, randuri } = soclu(piese(scene[6]!));
     SOCLU = fundatie.H;
-    return { sabloane, stalp, fundatie };
+    return { sabloane, stalp, fundatie, randuri };
   })();
   incarcare.catch(() => (incarcare = null));
   return incarcare;
+}
+
+const profile = new Map<string, Promise<Sablon>>();
+/** Modelele DUO au nevoie de fișierul lor doar la vederea din profil; din față arată ca modelul cu o față. */
+function sablonProfil(model: string): Promise<Sablon> {
+  let p = profile.get(model);
+  if (!p) {
+    p = model.endsWith("-duo")
+      ? new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`/models/gard/${model}.glb`).then((g) => sablon(piese(g.scene)))
+      : incarca().then(({ sabloane }) => sabloane.get(model)!);
+    p.catch(() => profile.delete(model));
+    profile.set(model, p);
+  }
+  return p;
 }
 
 /** Piesele unui model, cu transformările aplicate, mutate ca să înceapă din (0, 0) și centrate în adâncime. */
@@ -101,6 +115,23 @@ function bloc(p: Piesa[]): Bloc {
   return { geo, L: s.x, H: s.y, A: s.z };
 }
 
+/**
+ * Soclul: rândurile de boltari și capacul de deasupra. În model capacul nu ajunge până la stâlpi, așa că
+ * îl întindem; rândurile rămân și separat, ca soclul să crească la panourile mai scunde.
+ */
+function soclu(p: Piesa[]) {
+  const eCapac = (x: Piesa) => x.box.min.y > 0.3;
+  const randuri = bloc(p.filter((x) => !eCapac(x)));
+  const capac = bloc(p.filter(eCapac));
+  const b = capac.geo.boundingBox!;
+  capac.geo.translate(-b.min.x, 0, 0);
+  capac.geo.scale(randuri.L / capac.L, 1, 1);
+  const geo = mergeGeometries([randuri.geo, capac.geo])!;
+  geo.computeBoundingBox();
+  const s = geo.boundingBox!.getSize(new THREE.Vector3());
+  return { randuri, fundatie: { geo, L: s.x, H: s.y, A: s.z } };
+}
+
 const centruY = (b: THREE.Box3) => (b.min.y + b.max.y) / 2;
 const inaltime = (b: THREE.Box3) => b.max.y - b.min.y;
 const latime = (b: THREE.Box3) => b.max.x - b.min.x;
@@ -128,11 +159,8 @@ function sablon(p: Piesa[]): Sablon {
 
 const panouriCache = new Map<string, { geo: THREE.BufferGeometry; H: number }>();
 
-/** Un panou la lungimea și înălțimea cerute (metri), ca o singură geometrie. */
-function panou(familie: string, s: Sablon, L: number, H: number) {
-  const cheie = `${familie}|${L.toFixed(3)}|${H.toFixed(3)}`;
-  const gata = panouriCache.get(cheie);
-  if (gata) return gata;
+/** Piesele unui panou la lungimea și înălțimea cerute (metri), de la șablonul modelului. */
+function piesePanou(s: Sablon, L: number, H: number) {
   let K = s.pas ? Math.round((H - s.H0) / s.pas) : 0;
   K = Math.max(K, -(s.subTaietura - 1));
   const Hn = s.pas ? s.H0 + K * s.pas : H;
@@ -165,6 +193,15 @@ function panou(familie: string, s: Sablon, L: number, H: number) {
       if (K > 0 && cy >= s.taietura - s.pas) for (let k = 1; k <= K; k++) pune(x, k * s.pas);
     }
   }
+  return { out, H: Hn };
+}
+
+/** Un panou la lungimea și înălțimea cerute (metri), ca o singură geometrie. */
+function panou(familie: string, s: Sablon, L: number, H: number) {
+  const cheie = `${familie}|${L.toFixed(3)}|${H.toFixed(3)}`;
+  const gata = panouriCache.get(cheie);
+  if (gata) return gata;
+  const { out, H: Hn } = piesePanou(s, L, H);
   const geo = mergeGeometries(out)!;
   out.forEach((g) => g.dispose());
   const rez = { geo, H: Hn };
@@ -173,13 +210,35 @@ function panou(familie: string, s: Sablon, L: number, H: number) {
   return rez;
 }
 
+/** Panoul desfăcut pentru montajul animat: rama, lamelele de jos în sus și șina de sus. */
+export async function panouDesfacut(familie: string, L: number, H: number) {
+  const { sabloane, stalp, fundatie } = await incarca();
+  const { out, H: Hn } = piesePanou(sabloane.get(familie)!, L, H);
+  const rama: THREE.BufferGeometry[] = [];
+  const sina: THREE.BufferGeometry[] = [];
+  const mici: { g: THREE.BufferGeometry; y: number }[] = [];
+  const lamele: { y: number; g: THREE.BufferGeometry[] }[] = [];
+  for (const g of out) {
+    g.computeBoundingBox();
+    const b = g.boundingBox!;
+    if (inaltime(b) > 0.5 * Hn) rama.push(g);
+    else if (b.max.y > Hn - 0.03) sina.push(g);
+    else if (latime(b) > 0.5 * L) lamele.push({ y: centruY(b), g: [g] });
+    else mici.push({ g, y: centruY(b) });
+  }
+  lamele.sort((a, b) => a.y - b.y);
+  // Șuruburile și capetele merg cu lamela lor.
+  for (const m of mici) lamele.reduce((a, b) => (Math.abs(b.y - m.y) < Math.abs(a.y - m.y) ? b : a)).g.push(m.g);
+  const uneste = (l: THREE.BufferGeometry[]) => mergeGeometries(l)!;
+  return { rama: uneste(rama), lamele: lamele.map((l) => uneste(l.g)), sina: uneste(sina), H: Hn, stalp, fundatie, SOCLU, PESTE };
+}
+
 /** Vopseaua: culoarea RAL aleasă, cu luciul finisajului; imprimeurile lemn primesc fibră. */
-function vopsea(c: Culoare) {
+export function vopsea(c: Culoare) {
   const FIN: Record<Culoare["finisaj"], [number, number]> = {
     mat: [0.25, 0.62],
     lucios: [0.3, 0.28],
     briliant: [0.55, 0.32],
-    neo: [0.3, 0.5],
     lemn: [0.05, 0.7],
   };
   const [metalness, roughness] = FIN[c.finisaj];
@@ -228,7 +287,7 @@ export class Scena {
   private gard = new THREE.Group();
   private soare: THREE.DirectionalLight;
   private sol: THREE.Mesh;
-  private beton = new THREE.MeshStandardMaterial({ color: "#cdc8be", roughness: 0.92, metalness: 0 });
+  private beton = new THREE.MeshStandardMaterial({ color: "#cdc8be", roughness: 0.92, metalness: 0, clippingPlanes: [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)] });
   private material: THREE.MeshStandardMaterial | null = null;
   private cote3d: { x1: number; x2: number; y: number; text: string }[] = [];
 
@@ -237,6 +296,7 @@ export class Scena {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
+    this.renderer.localClippingEnabled = true;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     if (opt.fundal) this.scene.background = new THREE.Color(opt.fundal);
@@ -259,7 +319,7 @@ export class Scena {
 
   /** Construiește gardul; întoarce false dacă nu e nimic de arătat. */
   async seteaza(v: Vedere) {
-    const { sabloane, stalp, fundatie } = await incarca();
+    const { sabloane, stalp, fundatie, randuri } = await incarca();
     const s = sabloane.get(v.familie) ?? sabloane.get("mx25")!;
     this.gard.clear();
     this.material?.map?.dispose();
@@ -269,10 +329,18 @@ export class Scena {
     const max = v.maxPanouri ?? MAX_PANOURI_3D;
     let x = 0;
     let n = 0;
-    let hAnterior = 0;
-    const stalpLa = (h: number) => {
+    // Panourile sunt aliniate sus, cum se montează; diferența de înălțime rămâne jos, în soclu.
+    const inalte: number[] = [];
+    for (const e of v.elemente) {
+      if (inalte.length >= max) break;
+      const h = panou(v.familie, s, e.lungime, e.inaltime).H;
+      for (let k = 0; k < e.bucati && inalte.length < max; k++) inalte.push(h);
+    }
+    const hMax = Math.max(0, ...inalte);
+    const sus = SOCLU + hMax;
+    const stalpLa = () => {
       const m = new THREE.Mesh(stalp.geo, this.beton);
-      m.scale.y = (SOCLU + h + PESTE) / stalp.H;
+      m.scale.y = (sus + PESTE) / stalp.H;
       m.position.set(x, 0, 0);
       m.castShadow = m.receiveShadow = true;
       this.gard.add(m);
@@ -280,28 +348,83 @@ export class Scena {
     };
     for (const e of v.elemente) {
       const x1 = x + stalp.L;
-      let hRand = 0;
       for (let k = 0; k < e.bucati && n < max; k++, n++) {
         const p = panou(v.familie, s, e.lungime, e.inaltime);
-        stalpLa(Math.max(hAnterior, p.H));
+        stalpLa();
+        const jos = sus - p.H;
         const f = new THREE.Mesh(fundatie.geo, this.beton);
         f.scale.x = e.lungime / fundatie.L;
-        f.position.set(x, 0, 0);
+        f.position.set(x, jos - fundatie.H, 0);
         f.castShadow = f.receiveShadow = true;
         const m = new THREE.Mesh(p.geo, this.material);
-        m.position.set(x, SOCLU, 0);
+        m.position.set(x, jos, 0);
         m.castShadow = m.receiveShadow = true;
         this.gard.add(f, m);
+        // Sub un panou mai scund mai vin rânduri de boltari, la mărimea lor; ce trece de sol e tăiat.
+        for (let y = jos - fundatie.H; y > 0.005; y -= randuri.H) {
+          const b = new THREE.Mesh(randuri.geo, this.beton);
+          b.scale.x = e.lungime / randuri.L;
+          b.position.set(x, y - randuri.H, 0);
+          b.castShadow = b.receiveShadow = true;
+          this.gard.add(b);
+        }
         x += e.lungime;
-        hAnterior = p.H;
-        hRand = Math.max(hRand, p.H);
       }
-      if (hRand) this.cote3d.push({ x1, x2: x, y: SOCLU + hRand + PESTE, text: `${e.bucati > 1 ? `${e.bucati} × ` : ""}${cm(e.lungime)} × ${cm(e.inaltime)} cm` });
+      if (x > x1) this.cote3d.push({ x1, x2: x, y: sus + PESTE, text: `${e.bucati > 1 ? `${e.bucati} × ` : ""}${cm(e.lungime)} × ${cm(e.inaltime)} cm` });
       if (n >= max) break;
     }
     if (!n) return false;
-    stalpLa(hAnterior);
+    stalpLa();
     return true;
+  }
+
+  /**
+   * O bucată de panou văzută din profil, fără rama din capăt: se vede forma lamelei, distanța dintre
+   * lamele și, la DUO, a doua față. Toate modelele sunt la aceeași scară, ca să se poată compara.
+   */
+  async seteazaProfil(model: string, culoare: Culoare) {
+    const s = await sablonProfil(model);
+    this.gard.clear();
+    this.material?.map?.dispose();
+    this.material?.dispose();
+    this.material = vopsea(culoare);
+    this.material.side = THREE.DoubleSide;
+    this.cote3d = [];
+    const L = 1.1;
+    const out: THREE.BufferGeometry[] = [];
+    for (const x of s.piese) {
+      if (latime(x.box) < 0.5 * s.L0) continue; // rama verticală și șuruburile
+      const g = x.geo.clone();
+      g.applyMatrix4(new THREE.Matrix4().makeScale(L / s.L0, 1, 1));
+      out.push(g);
+    }
+    const geo = mergeGeometries(out)!;
+    out.forEach((g) => g.dispose());
+    geo.translate(-L, -s.H0, 0); // capătul tăiat e în x = 0
+    this.gard.add(new THREE.Mesh(geo, this.material));
+  }
+
+  /** Randează bucata din profil: camera stă aproape de capătul panoului, puțin spre față. */
+  randeazaProfil(w: number, h: number, unghi = 56, inaltScena = 0.36) {
+    this.renderer.setPixelRatio(1);
+    this.renderer.setSize(w, h, false);
+    const cam = this.camera;
+    cam.aspect = w / h;
+    const dist = inaltScena / 2 / Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2);
+    const a = THREE.MathUtils.degToRad(unghi);
+    const y = -inaltScena * 0.42;
+    // Capătul tăiat stă în dreapta cadrului, fața gardului pleacă spre stânga.
+    const x = -0.13;
+    cam.position.set(x + Math.sin(a) * dist, y + dist * 0.14, Math.cos(a) * dist);
+    cam.lookAt(x, y, 0);
+    cam.near = dist / 20;
+    cam.far = dist * 4;
+    cam.updateProjectionMatrix();
+    this.soare.position.set(1.2, 2.2, 2.6);
+    this.soare.target.position.set(0, y, 0);
+    this.sol.visible = false;
+    this.renderer.render(this.scene, cam);
+    this.sol.visible = true;
   }
 
   /** Încadrează gardul în cadru, din față, și randează; întoarce cotele în pixeli CSS. */
@@ -309,6 +432,7 @@ export class Scena {
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     const box = new THREE.Box3().setFromObject(this.gard);
+    box.min.y = Math.max(0, box.min.y); // boltarii tăiați la sol nu contează la încadrare
     const size = box.getSize(new THREE.Vector3());
     const c = box.getCenter(new THREE.Vector3());
     const cam = this.camera;
@@ -358,15 +482,23 @@ export class Scena {
   }
 }
 
-/** O imagine JPEG a gardului, pentru oferta PDF. */
-export async function imagini(cereri: (Vedere & { w: number; h: number })[], fundal = "#ece8e1") {
+/** Ce se randează pentru PDF: un gard văzut din față sau o bucată de panou văzută din profil. */
+export type CerereImagine = { w: number; h: number } & (Vedere | { profil: string; culoare: Culoare });
+
+/** Imagini JPEG pentru oferta PDF. */
+export async function imagini(cereri: CerereImagine[], fundal = "#ece8e1") {
   const cv = document.createElement("canvas");
   const sc = new Scena(cv, { fundal, pastreaza: true });
   try {
     const rez: Uint8Array[] = [];
     for (const c of cereri) {
-      await sc.seteaza(c);
-      sc.randeaza(c.w, c.h, 1, 0.07, false);
+      if ("profil" in c) {
+        await sc.seteazaProfil(c.profil, c.culoare);
+        sc.randeazaProfil(c.w, c.h);
+      } else {
+        await sc.seteaza(c);
+        sc.randeaza(c.w, c.h, 1, 0.07, false);
+      }
       const blob = await new Promise<Blob | null>((ok) => cv.toBlob(ok, "image/jpeg", 0.9));
       if (!blob) throw new Error("Imaginea 3D nu s-a putut face");
       rez.push(new Uint8Array(await blob.arrayBuffer()));

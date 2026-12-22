@@ -1,133 +1,154 @@
-import React, { useEffect, useRef, useState, type ComponentType, type MutableRefObject, type ReactNode } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Hand, X, ZoomIn } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { MoveHorizontal } from "lucide-react";
+import type { Montaj } from "@/lib/montaj3d";
 
-type SceneProps = { progressRef: MutableRefObject<number>; interactive?: boolean };
-
-function SceneErrorBoundary({ children }: { children: ReactNode }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) {
-    return <div className="absolute inset-0 bg-black" aria-hidden />;
-  }
-  return (
-    <ErrorBoundaryInner onError={() => setFailed(true)}>{children}</ErrorBoundaryInner>
-  );
-}
-
-class ErrorBoundaryInner extends React.Component<
-  { children: ReactNode; onError: () => void },
-  { hasError: boolean }
-> {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  componentDidCatch() {
-    this.props.onError();
-  }
-  render() {
-    if (this.state.hasError) return null;
-    return this.props.children;
-  }
-}
-
+/**
+ * Gardul MX 60 care se montează la derulare, apoi se poate roti cu degetul sau cu mouse-ul.
+ * Rotirea nu blochează derularea paginii: pe telefon doar mișcarea pe orizontală întoarce gardul.
+ */
 export function FenceAssembly() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const progressRef = useRef(0);
-  const [Scene, setScene] = useState<ComponentType<SceneProps> | null>(null);
-  const [canPlay, setCanPlay] = useState(false);
-  const [playing, setPlaying] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    progressRef.current = v;
-    setCanPlay(v > 0.93);
-    if (v < 0.9) setPlaying(false);
-  });
+  const sectiune = useRef<HTMLElement>(null);
+  const cutie = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [stare, setStare] = useState<"incarca" | "gata" | "eroare">("incarca");
 
   useEffect(() => {
-    let alive = true;
-    void import("./FenceScene3D").then((mod) => {
-      if (alive) setScene(() => mod.default);
-    });
+    const sec = sectiune.current!;
+    const el = cutie.current!;
+    const cv = canvas.current!;
+    const fix = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let viu = true;
+    let montaj: Montaj | null = null;
+    let cadru = 0;
+    let vizibil = false;
+    let p = fix ? 1 : 0;
+    let rot = 0;
+    let rotTinta = 0;
+    let rotMax = 0.75;
+    let desenat = "";
+
+    const tinta = () => {
+      if (fix) return 1;
+      const r = sec.getBoundingClientRect();
+      // Începe când secțiunea ajunge la jumătatea ecranului și se termină puțin înainte să plece.
+      const start = window.innerHeight * 0.5;
+      const lung = r.height - window.innerHeight + start;
+      return Math.min(1, Math.max(0, (start - r.top) / (lung * 0.88)));
+    };
+    const pas = () => {
+      cadru = 0;
+      if (!viu || !montaj || !vizibil) return;
+      const t = tinta();
+      p += (t - p) * 0.14;
+      rot += (rotTinta - rot) * 0.16;
+      if (Math.abs(t - p) < 0.0005) p = t;
+      if (Math.abs(rotTinta - rot) < 0.0005) rot = rotTinta;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const cheie = `${p}|${rot}|${w}|${h}`;
+      if (cheie !== desenat && w > 10 && h > 10) {
+        desenat = cheie;
+        montaj.randeaza(w, h, p, rot);
+      }
+      // Când nimic nu se mai mișcă, nu mai consumăm baterie până la următoarea derulare.
+      if (p !== t || rot !== rotTinta) cere();
+    };
+    const cere = () => {
+      if (!cadru) cadru = requestAnimationFrame(pas);
+    };
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        vizibil = e!.isIntersecting;
+        if (!vizibil) return;
+        if (!montaj && !cv.dataset["pornit"]) {
+          cv.dataset["pornit"] = "1";
+          import("@/lib/montaj3d")
+            .then(async ({ Montaj, ROTIRE_MAX }) => {
+              rotMax = ROTIRE_MAX;
+              const m = await Montaj.porneste(cv);
+              if (!viu) return m.dispose();
+              montaj = m;
+              setStare("gata");
+              cere();
+            })
+            .catch((err) => {
+              console.error(err);
+              if (viu) setStare("eroare");
+            });
+        }
+        cere();
+      },
+      { rootMargin: "60% 0px" },
+    );
+    io.observe(sec);
+    const ro = new ResizeObserver(cere);
+    ro.observe(el);
+    window.addEventListener("scroll", cere, { passive: true });
+
+    let x0: number | null = null;
+    let rot0 = 0;
+    const jos = (e: PointerEvent) => {
+      x0 = e.clientX;
+      rot0 = rotTinta;
+      el.setPointerCapture(e.pointerId);
+    };
+    const misca = (e: PointerEvent) => {
+      if (x0 === null) return;
+      rotTinta = Math.min(rotMax * 1.6, Math.max(-rotMax * 0.6, rot0 + ((e.clientX - x0) / el.clientWidth) * 2.2));
+      cere();
+    };
+    const sus = () => (x0 = null);
+    el.addEventListener("pointerdown", jos);
+    el.addEventListener("pointermove", misca);
+    el.addEventListener("pointerup", sus);
+    el.addEventListener("pointercancel", sus);
+
     return () => {
-      alive = false;
+      viu = false;
+      delete cv.dataset["pornit"];
+      cancelAnimationFrame(cadru);
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener("scroll", cere);
+      el.removeEventListener("pointerdown", jos);
+      el.removeEventListener("pointermove", misca);
+      el.removeEventListener("pointerup", sus);
+      el.removeEventListener("pointercancel", sus);
+      montaj?.dispose();
     };
   }, []);
 
-  const barScale = scrollYProgress;
-
   return (
-    <section id="asamblare" ref={sectionRef} className="band-dark relative h-[230vh] bg-black">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {Scene ? (
-          <SceneErrorBoundary>
-            <Scene progressRef={progressRef} interactive={playing} />
-          </SceneErrorBoundary>
-        ) : (
-          <div className="absolute inset-0 bg-black" />
-        )}
-
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-gradient-to-b from-[#121416]/90 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#121416]/90 to-transparent" />
-
-        <AnimatePresence>
-          {canPlay && !playing ? (
-            <motion.button
-              key="play-hint"
-              type="button"
-              onClick={() => setPlaying(true)}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              className="absolute inset-x-0 top-1/2 z-30 mx-auto flex w-max -translate-y-1/2 items-center gap-3 rounded-full border border-primary/40 bg-black/70 px-5 py-3 text-sm font-medium backdrop-blur-sm transition hover:border-primary hover:bg-black/85"
-            >
-              <motion.span
-                animate={{ rotate: [-12, 12, -12], y: [0, -3, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                className="text-primary"
-              >
-                <Hand className="h-5 w-5" />
-              </motion.span>
-              Atinge modelul — rotește-l și dă zoom
-            </motion.button>
-          ) : null}
-
-          {playing ? (
-            <motion.div
-              key="play-bar"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-x-0 bottom-24 z-30 flex justify-center px-4"
-            >
-              <div className="flex items-center gap-3 rounded-full border border-border bg-black/70 px-4 py-2 text-xs text-muted-foreground backdrop-blur-sm">
-                <span className="flex items-center gap-1.5">
-                  <Hand className="h-4 w-4 text-primary" /> trage pentru rotire
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <ZoomIn className="h-4 w-4 text-primary" /> scroll / pinch pentru zoom
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPlaying(false)}
-                  className="ml-1 flex items-center gap-1 rounded-full bg-primary px-3 py-1 font-medium text-primary-foreground"
-                >
-                  <X className="h-3.5 w-3.5" /> Ieși
-                </button>
-              </div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
-
-
-        <div className="absolute bottom-8 left-1/2 z-20 h-px w-44 -translate-x-1/2 overflow-hidden bg-border">
-          <motion.div style={{ scaleX: barScale }} className="h-full origin-left bg-primary" />
+    <section id="asamblare" ref={sectiune} className="relative h-[210vh] bg-secondary motion-reduce:h-auto">
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden bg-[radial-gradient(120%_90%_at_50%_35%,#fbfaf7_0%,#efebe3_55%,#ddd6c9_100%)] pt-24 pb-6 sm:pt-28">
+        <div className="wrap grid gap-3 lg:grid-cols-12 lg:items-end lg:gap-6">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Cum e făcut</p>
+            <h2 className="title-lg mt-4">Lamelă cu lamelă</h2>
+          </div>
+          <p className="text-muted-foreground lg:col-span-5">
+            Modelul MX 60, în gri închis RAL 7016 mat, montat între stâlpi, pe soclu.
+          </p>
         </div>
+
+        <div
+          ref={cutie}
+          role="img"
+          aria-label="Gard metalic MX 60 gri închis, între stâlpi, pe soclu"
+          className="relative mt-2 min-h-0 flex-1 cursor-grab touch-pan-y select-none [mask-image:linear-gradient(180deg,transparent_0,#000_9%)] active:cursor-grabbing"
+        >
+          <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
+          {stare === "eroare" && (
+            <img src="/images/portfolio-mx60-2.png" alt="" className="absolute inset-0 h-full w-full object-contain p-6" />
+          )}
+        </div>
+
+        {stare !== "eroare" && (
+          <p className="pointer-events-none flex items-center justify-center gap-2 text-sm text-muted-foreground max-sm:pb-16">
+            <MoveHorizontal className="h-4 w-4 text-gold" aria-hidden /> Trage de gard ca să-l rotești
+          </p>
+        )}
       </div>
     </section>
   );

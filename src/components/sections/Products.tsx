@@ -1,7 +1,12 @@
 import { Reveal } from "@/components/Reveal";
 import { MetalButton } from "@/components/ui/metal-button";
 import { useLead, type ProjectType } from "@/components/lead/LeadContext";
+import { CULORI } from "@/lib/gard";
 import { cn } from "@/lib/utils";
+
+// Numărate din configurator, ca textul să rămână corect când se schimbă lista de culori.
+const NR_RAL = new Set(CULORI.filter((c) => c.ral).map((c) => c.ral)).size;
+const NR_LEMN = CULORI.filter((c) => c.lemn).length;
 
 type Sistem = {
   nr: string;
@@ -24,9 +29,9 @@ const SISTEME: Sistem[] = [
     alt: "Panou de gard metalic tip jaluzea, gri antracit, între stâlpi de boltari",
     varianta: { img: "/images/produs-duo.webp", alt: "Gard metalic DUO în culoarea roșu vișiniu" },
     puncte: [
-      "Modele MX 15, MX 25 și MX 60, DUO și casetate",
-      "21 de culori RAL, în finisaj mat, lucios, briliant sau Neo, plus 4 imprimeuri lemn",
-      "Tablă zincată, cu strat de protecție",
+      "Modele MX 15, MX 25, MX 60 și casetat",
+      `${NR_RAL} culori RAL, în finisaj mat, lucios sau briliant, plus ${NR_LEMN} imprimeuri lemn`,
+      "Tablă zincată și prevopsită",
       "Producție proprie, livrare în toată țara",
     ],
     cta: "Cere ofertă pentru gard",
@@ -106,7 +111,7 @@ export function Products() {
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow">Produse</p>
-            <h2 className="title-lg mt-5">Garduri și acoperișuri din aceeași fabrică</h2>
+            <h2 className="title-lg mt-5">Garduri și acoperișuri metalice, pe măsura casei tale</h2>
           </div>
           <p className="lead lg:col-span-5">
             Alegi sistemul, culoarea și finisajul. Noi îl producem la dimensiunile casei tale și ți-l
