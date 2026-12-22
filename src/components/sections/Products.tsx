@@ -45,6 +45,7 @@ const SISTEME: Sistem[] = [
     alt: "Foaie de țiglă metalică Briliant, roșu cărămiziu",
     varianta: { img: "/images/produs-canto.webp", alt: "Tablă click Canto, roșu cărămiziu" },
     puncte: [
+      "Lucrăm cu toți producătorii de acoperișuri metalice",
       "Sisteme complete, cu accesorii originale",
       "Montaj rapid, greutate mică pe șarpantă",
       "Rezistă la intemperii și nu se decolorează",
@@ -114,8 +115,8 @@ export function Products() {
             <h2 className="title-lg mt-5">Garduri și acoperișuri metalice, pe măsura casei tale</h2>
           </div>
           <p className="lead lg:col-span-5">
-            Alegi sistemul, culoarea și finisajul. Noi îl producem la dimensiunile casei tale și ți-l
-            aducem acasă.
+            Alegi modelul, culoarea și finisajul. Gardul îl producem noi, la dimensiunile tale, iar
+            acoperișul îl alegem împreună, de la toți producătorii.
           </p>
         </Reveal>
 
