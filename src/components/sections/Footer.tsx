@@ -48,7 +48,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <img src="/images/metallic-logo.png" alt="Metallic Group" className="h-9 w-auto object-contain" />
             <p className="mt-5 max-w-sm text-[0.9375rem] text-muted-foreground">
-              Producem garduri metalice, țiglă metalică și tablă click. Peste 14 ani de experiență
+              Producem garduri metalice și lucrăm cu toți producătorii de țiglă metalică și tablă click. Peste 14 ani de experiență
               și peste 20.000 de proiecte finalizate.
             </p>
             <a href={`mailto:${SITE.email}`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] hover:text-gold">

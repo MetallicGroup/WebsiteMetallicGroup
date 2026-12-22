@@ -37,12 +37,13 @@ export function Hero() {
         >
           <source src="/hero-gard.mp4" type="video/mp4" />
         </motion.video>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_20_22/0.55)_0%,rgb(18_20_22/0.15)_35%,rgb(18_20_22/0.55)_62%,rgb(18_20_22/0.94)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_20_22/0.55)_0%,rgb(18_20_22/0.4)_30%,rgb(18_20_22/0.6)_62%,rgb(18_20_22/0.94)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(18_20_22/0.6)_0%,rgb(18_20_22/0.45)_40%,rgb(18_20_22/0)_72%)]" />
       </div>
 
       <div className="wrap flex flex-1 flex-col justify-end pt-28 pb-8 sm:pt-32 sm:pb-14">
         <motion.p {...intra(0.1)} className="eyebrow">
-          Producție proprie, livrare în toată țara
+          Garduri din producție proprie, livrare în toată țara
         </motion.p>
 
         <motion.h1 {...intra(0.2)} className="title-xl mt-5 max-w-[19ch] sm:mt-6">
@@ -51,8 +52,8 @@ export function Hero() {
 
         <motion.div {...intra(0.35)} className="mt-6 grid gap-7 sm:mt-8 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <p className="lead max-w-[46ch] text-foreground/80 max-sm:text-base">
-            Garduri tip jaluzea MX, DUO și casetate, țiglă metalică și tablă click, făcute în fabrica
-            noastră. Te ajutăm cu alegerea, aducem materialele la tine și le montăm.
+            Garduri tip jaluzea MX, DUO și casetate, făcute în fabrica noastră. Țiglă metalică și tablă
+            click de la toți producătorii. Te ajutăm cu alegerea, aducem materialele la tine și le montăm.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <MetalButton size="lg" onClick={() => openForm()}>

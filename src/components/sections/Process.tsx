@@ -10,8 +10,8 @@ const PASI = [
     text: "Primești o ofertă clară, cu produsele, cantitățile, culorile RAL și termenul de livrare.",
   },
   {
-    titlu: "Producție",
-    text: "Facem gardul sau sistemul de acoperiș la dimensiunile tale, în fabrica noastră.",
+    titlu: "Producție și comandă",
+    text: "Gardul îl facem în fabrica noastră, la dimensiunile tale. Acoperișul îl comandăm la producătorul ales.",
   },
   {
     titlu: "Livrare și montaj",
